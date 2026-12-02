@@ -90,6 +90,8 @@ input[type=text]{width:100%;background:#0f1218;border:1px solid var(--line);bord
 @keyframes fl{from{opacity:1}to{opacity:.35}}
 .policeFlash{animation:pf .3s infinite alternate;background:linear-gradient(90deg,#ef4444 0 50%,#3b82f6 50% 100%);color:#fff;font-weight:900;text-align:center;padding:6px;border-radius:10px;letter-spacing:.2em}
 @keyframes pf{from{filter:brightness(1)}to{filter:brightness(1.8)}}
+.typhoonFlash{animation:tf .4s infinite alternate;background:linear-gradient(90deg,#16a34a 0 50%,#facc15 50% 100%);color:#111;font-weight:900;text-align:center;padding:6px;border-radius:10px;letter-spacing:.15em}
+@keyframes tf{from{filter:brightness(1)}to{filter:brightness(1.6)}}
 .boxShake{animation:sh .18s 6}
 .boxGlow{box-shadow:0 0 44px rgba(250,204,21,.85)!important;border-color:var(--gold)!important}
 .msgRow{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
@@ -135,7 +137,7 @@ a{color:var(--sky)}
       <div class="bar" style="max-width:420px;margin:18px auto"><i id="loadBar" style="width:5%;background:var(--orange)"></i></div>
       <p class="tiny" id="loadTxt">Cargando Okinawa…</p>
       <button class="btn orange" style="max-width:340px;margin:10px auto" onclick="startFlow()">▶ &nbsp;JUGAR</button>
-      <p class="tiny">Sin login · Guardado automático · Cap. 1 completo · Okinawa + Tokio · v2</p>
+      <p class="tiny">Sin login · Guardado automático · Cap. 1 completo · Cap. 2 OSAKA · v3</p>
     </div>
   </section>
 
@@ -183,6 +185,10 @@ a{color:var(--sky)}
       <button class="btn sky" onclick="show('s-tienda');renderTienda()">🛒 TIENDA</button>
       <button class="btn gold" onclick="show('s-boxes');renderBoxes()">🎁 CAJAS</button>
       <button class="btn sky" onclick="show('s-meet');renderMeet()">📸 CAR MEET</button>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <button class="btn gold" id="btnCap2" onclick="openOsaka()">🌆 CAP. 2 — OSAKA</button>
+      <button class="btn gold" onclick="if(cap2Unlocked()){show('s-bp2');renderBP2();}else toast('🔒 Pase S2 Osaka: ganale a EL FANTASMA primero')">🎫 PASE OSAKA · TEMPORADA 2</button>
     </div>
     <div class="grid g3" style="margin-top:12px">
       <button class="btn ghost" onclick="show('s-mercado');renderMercado()">🏪 MERCADO</button>
@@ -252,6 +258,7 @@ a{color:var(--sky)}
       <div id="baches"></div>
     </div>
     <div id="policeFlash" class="policeFlash" style="display:none;margin-top:8px">🚨 ¡POLICÍA! 🚨</div>
+    <div id="typhoonBanner" class="typhoonFlash" style="display:none;margin-top:8px">🌪️ ¡TIFÓN DE OSAKA! 🌪️</div>
     <div class="grid g3" style="margin-top:10px">
       <div><div class="small">🛞 GOMAS <span id="rTireTxt"></span></div><div class="bar"><i id="rTireBar" style="background:#22c55e"></i></div></div>
       <div><div class="small">🌡️ TEMP. MOTOR <span id="rTempTxt"></span></div><div class="bar"><i id="rTempBar" style="background:#22c55e"></i></div></div>
@@ -375,6 +382,101 @@ a{color:var(--sky)}
     <p class="small">Diseño, Arte y Programación: STUDIO FURUKAWA · Sonido: STUDIO FURUKAWA<br>© 2026 STUDIO FURUKAWA — Todos los derechos reservados · Un juego de STUDIO FURUKAWA</p></div>
     <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
 
+
+  <!-- CAP 2 — SALTO TEMPORAL -->
+  <section class="screen" id="s-timeskip">
+    <div class="center" style="padding:20px 10px">
+      <div class="small" style="letter-spacing:.3em">STUDIO FURUKAWA · CAPÍTULO 2</div>
+      <h2 style="font-size:34px">3 AÑOS DESPUÉS…</h2>
+      <div class="card" style="max-width:640px;margin:14px auto;text-align:left">
+        <p>Le ganaste a El Fantasma y recuperaste el taller. Pero el drag no se detiene. <b>Tres años después</b>, todo cambió:</p>
+        <div class="kv"><span>Tío Joe</span><b>58 años · sigue en el taller</b></div>
+        <div class="kv"><span>Paco</span><b>59 años · casado, con un hijo · trabaja en TU taller</b></div>
+        <div class="kv"><span>Lucía</span><b>27 años · tiene un bar en Osaka y maneja las clandestinas</b></div>
+        <div class="kv"><span>Mía</span><b>29 años · DESAPARECIÓ · nadie sabe dónde está</b></div>
+        <div class="kv"><span>Kai</span><b>32 años · volvió a Japón buscándola</b></div>
+        <div class="kv"><span>Sofía</span><b>33 años · tiene su propio taller en Kioto</b></div>
+        <div class="kv"><span>El Fantasma</span><b>45 años · ahora es el REY DE OSAKA</b></div>
+        <div class="kv"><span>Don Rafa</span><b>73 años · la leyenda sigue mirando</b></div>
+        <p class="small">Tu celular de tapita está rayado, con una calcomanía de <b>STUDIO FURUKAWA</b>. Y un mensaje nuevo de Lucía:</p>
+        <div class="bubble" style="background:#facc15"><b>Lucía:</b> “Volvé. Osaka te necesita.”</div>
+      </div>
+      <button class="btn gold" style="max-width:340px;margin:0 auto" onclick="acceptTimeskip()">🌆 VOLVER A OSAKA →</button>
+    </div>
+  </section>
+
+  <!-- CAP 2 — HUB OSAKA -->
+  <section class="screen" id="s-osaka">
+    <h2>🌆 OSAKA — CAPÍTULO 2 <span class="small">Osaka · Kioto · Nagoya · Kobe · Neón amarillo y verde</span></h2>
+    <div id="osakaBody"></div>
+    <div class="grid g3" style="margin-top:12px">
+      <button class="btn orange" onclick="openRaceSelect2()">🏁 JEFES DE OSAKA</button>
+      <button class="btn sky" onclick="show('s-tech');renderTech()">📱 TECH OSAKA</button>
+      <button class="btn teal" onclick="show('s-shops');renderShops()">🏪 TIENDAS OSAKA</button>
+      <button class="btn lime" onclick="show('s-tunes');renderTunes()">⚙️ TUNES Y PRESETS</button>
+      <button class="btn gold" onclick="show('s-bp2');renderBP2()">🎫 PASE OSAKA · TEMPORADA 2</button>
+      <button class="btn sky" onclick="show('s-mia');renderMia()">🔍 BUSCAR A MÍA</button>
+    </div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button>
+  </section>
+
+  <!-- CAP 2 — SELECT RIVAL -->
+  <section class="screen" id="s-select2">
+    <h2>🏁 ELEGÍ RIVAL — Serie Cap. 2 · OSAKA</h2>
+    <p class="small">Mismas reglas que Cap. 1: serie al mejor de N, ganás el auto de jefe único. Osaka usa neón amarillo y verde, no azul y rosa como Tokio.</p>
+    <div class="grid g2" id="rivalGrid2"></div>
+    <div class="card" style="margin-top:12px"><b>Modo de manejo</b><p class="small">Distinto de la dificultad (que es fija). AUTO 100% · SEMI 120% · MANUAL 150% + 20% EXP de premio.</p><div class="modeSw" id="modeSw2"></div></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-osaka');renderOsaka()">← OSAKA</button>
+  </section>
+
+  <!-- TECH OSAKA -->
+  <section class="screen" id="s-tech"><h2>📱 TECH OSAKA — Celulares con ventajas REALES</h2>
+    <p class="small">Tu celular de tapita está rayado. Si la policía te atrapa y NO pagás la fianza, perdés el celular por 1 día y volvés al de tapita.</p>
+    <div class="grid g2" id="techGrid"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-osaka');renderOsaka()">← OSAKA</button></section>
+
+  <!-- TIENDAS OSAKA -->
+  <section class="screen" id="s-shops"><h2>🏪 TIENDAS DE OSAKA · Kioto · Nagoya · Kobe</h2>
+    <div id="shopsBody"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-osaka');renderOsaka()">← OSAKA</button></section>
+
+  <!-- TUNES -->
+  <section class="screen" id="s-tunes"><h2>⚙️ TUNES — Altura · Volante · Escape</h2>
+    <p class="small">Silencioso −10% chance de policía · Bestia +10% likes en Car Meet pero +10% chance de policía.</p>
+    <div id="tunesBody"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-osaka');renderOsaka()">← OSAKA</button></section>
+
+  <!-- PASE S2 -->
+  <section class="screen" id="s-bp2"><h2>🎫 PASE DE BATALLA — TEMPORADA 2: OSAKA</h2>
+    <p class="small">30 días · 30 premios FREE · GOLD duplica. Auto final exclusivo <b>nunca vuelve</b>: OSAKA BAY VENOM.</p>
+    <div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b id="bp2LevelTxt"></b><span id="bp2GoldTxt"></span></div><div class="bar" style="margin-top:8px"><i id="bp2Fill2" style="background:linear-gradient(90deg,#facc15,#22c55e)"></i></div>
+    <button class="btn gold" style="margin-top:8px" onclick="buyGoldPass2()">👑 COMPRAR PASE GOLD S2 · 2.500 Oro (duplica premios)</button></div>
+    <div class="grid g2" id="bp2Grid"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-osaka');renderOsaka()">← OSAKA</button></section>
+
+  <!-- LUCÍA — TRAICIÓN -->
+  <section class="screen" id="s-lucia"><div class="center" style="padding:16px">
+    <h2 style="color:#f87171">⚡ LUCÍA TE TRAICIONÓ</h2>
+    <div class="card" style="max-width:560px;margin:14px auto;text-align:left" id="luciaBody"></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn gold" style="width:auto" onclick="forgiveLucia()">💛 PERDONARLA</button>
+      <button class="btn red" style="width:auto" onclick="dontForgiveLucia()">😡 NO PERDONARLA</button>
+    </div>
+    <p class="tiny">La decisión es PERMANENTE y queda guardada.</p></div></section>
+
+  <!-- BUSCAR A MÍA -->
+  <section class="screen" id="s-mia"><h2>🔍 BUSCAR A MÍA — con Kai (32 años)</h2>
+    <p class="small">Mía desapareció. Kai volvió a Japón buscándola. 3 pistas: templo de Kioto, hospital de Kobe, puerto de Nagoya. Completá las 3 y encontrás su auto escondido en Kioto. Mía NO aparece en Cap. 2.</p>
+    <div class="grid g3" id="miaBody"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-osaka');renderOsaka()">← OSAKA</button></section>
+
+  <!-- FINAL CAP 2 -->
+  <section class="screen" id="s-finale"><div class="center" style="padding:20px 10px">
+    <h2 style="font-size:30px">🎬 FINAL DEL CAPÍTULO 2</h2>
+    <div class="card" style="max-width:640px;margin:14px auto;text-align:left" id="finaleBody"></div>
+    <button class="btn gold" style="max-width:340px;margin:0 auto" onclick="show('s-menu')">🏠 MENÚ</button>
+    <p class="tiny" style="margin-top:10px">Capítulo 3 — Estados Unidos. Próximamente. STUDIO FURUKAWA.</p></div></section>
+
   <footer><span class="tiny">© 2026 STUDIO FURUKAWA — Todos los derechos reservados</span><span class="tiny">Un juego de STUDIO FURUKAWA · Guardado automático 💾 <span id="saveTxt"></span></span></footer>
 </div></div>
 
@@ -404,7 +506,42 @@ var CARS={
  SAMURAI_R34:{name:"SAMURAI R34 - EL SAMURAI",type:"Deportivo N4 · JEFE",hp:280,color:"#f8fafc",price:0,boss:true,owner:"Kai",bonus:"Tokio +10% velocidad",desc:"Blanca y roja samurai. MEDIA, SLICK, Caja Corta, Motor N4."},
  HALCON_INGENIERA:{name:"HALCÓN - LA INGENIERA",type:"Deportivo N3 · JEFE",hp:240,color:"#facc15",price:0,boss:true,owner:"Sofía",bonus:"Motor Dorado N3 +20 HP · nunca se calienta",desc:"BLANDA, SLICK, Motor Dorado N3, Radiador N3."},
  CABALLO_FANTASMA:{name:"CABALLO NEGRO - EL FANTASMA",type:"Super N5 · JEFE",hp:320,color:"#0f172a",price:0,boss:true,owner:"El Fantasma",bonus:"Estadio Final +20% velocidad",desc:"Negro mate. BLANDA, SLICK, Turbo N5, Nitro Morado, Radiador N3."},
- ZENITH_LEYENDA:{name:"ZENITH - LA LEYENDA",type:"Hiper N6 · JEFE",hp:750,color:"#facc15",price:0,boss:true,owner:"Don Rafa",bonus:"Verde leyenda con corona dorada · Car Meet doble likes",desc:"Motor N6 750 HP, todo dorado. La corona del drag."}
+ ZENITH_LEYENDA:{name:"ZENITH - LA LEYENDA",type:"Hiper N6 · JEFE",hp:750,color:"#facc15",price:0,boss:true,owner:"Don Rafa",bonus:"Verde leyenda con corona dorada · Car Meet doble likes",desc:"Motor N6 750 HP, todo dorado. La corona del drag."},
+ /* ---- AUTOS OSAKA (Cap. 2 — 20, ninguno de Tokio) ---- */
+ KAIJU:{name:"KAIJU",type:"Kaiju N2",hp:140,color:"#16a34a",price:6000,osaka:true,desc:"Monstruo de Osaka. Verde neón, rugido grave."},
+ TAKO:{name:"TAKO",type:"Compact N2",hp:150,color:"#f97316",price:7500,osaka:true,desc:"Pulpo de Dotonbori. Ágil entre los puestos."},
+ DOTON:{name:"DOTON",type:"Hatch N2",hp:160,color:"#eab308",price:9000,osaka:true,desc:"Nacido en Dotonbori. Amarillo neón."},
+ KUROMON:{name:"KUROMON",type:"Sedán N2",hp:170,color:"#dc2626",price:10500,osaka:true,desc:"Del mercado Kuromon. Rojo mercado."},
+ SHINSAIBASHI_GT:{name:"SHINSAIBASHI GT",type:"GT N3",hp:190,color:"#ec4899",price:13000,osaka:true,desc:"GT de Shinsaibashi. Rosa neón."},
+ UMEDA:{name:"UMEDA",type:"Sedán N3",hp:200,color:"#38bdf8",price:15000,osaka:true,desc:"Elegante de Umeda. Azul cielo."},
+ KOBE_PORT:{name:"KOBE PORT",type:"GT N3",hp:210,color:"#0ea5e9",price:17000,osaka:true,desc:"Del puerto de Kobe. Azul puerto."},
+ NARA:{name:"NARA",type:"Compact N3",hp:180,color:"#a16207",price:12000,osaka:true,desc:"Ciervo de Nara. Marrón ciervo."},
+ SAKAI:{name:"SAKAI BLADE",type:"Deportivo N3",hp:220,color:"#94a3b8",price:19000,osaka:true,desc:"Filo de Sakai. Gris acero."},
+ TENNOJI:{name:"TENNOJI TOWER",type:"GT N4",hp:230,color:"#f59e0b",price:21000,osaka:true,desc:"Torre de Tennoji. Dorado torre."},
+ NAGOYA_CASTLE:{name:"NAGOYA CASTLE GT",type:"GT N4",hp:240,color:"#7c3aed",price:23000,osaka:true,desc:"Castillo de Nagoya. Violeta castillo."},
+ ATSUTA:{name:"ATSUTA FALCON",type:"Deportivo N4",hp:250,color:"#ef4444",price:25000,osaka:true,desc:"Halcón de Atsuta. Rojo santuario."},
+ OSAKA_BAY:{name:"OSAKA BAY VENOM",type:"Super N5",hp:270,color:"#22c55e",price:28000,osaka:true,desc:"Veneno de la bahía. Verde veneno."},
+ KIOTO_TEMPLE:{name:"KIOTO TEMPLE ZEN",type:"Deportivo N4",hp:260,color:"#f8fafc",price:26000,osaka:true,desc:"Zen del templo. Blanco templo."},
+ KANSAI_JET:{name:"KANSAI AIRPORT JET",type:"Super N5",hp:290,color:"#67e8f9",price:32000,osaka:true,desc:"Jet del aeropuerto. Celeste jet."},
+ MIDOUSUJI:{name:"MIDOUSUJI LINE",type:"Super N5",hp:300,color:"#facc15",price:35000,osaka:true,desc:"La línea Midousuji. Amarillo línea."},
+ YODO:{name:"YODO RIVER PANTHER",type:"Super N5",hp:280,color:"#0f766e",price:30000,osaka:true,desc:"Pantera del río Yodo. Verde río."},
+ BIWA:{name:"BIWA LAKE SAMURAI",type:"Super N6",hp:330,color:"#1d4ed8",price:0,noSell:true,osaka:true,unlock:"Solo sale de la CAJA DORADA en Cap. 2, Nivel 15+",desc:"Samurai del lago Biwa. Azul lago. Solo Caja Dorada Cap. 2 · Nv 15+."},
+ WAKAYAMA:{name:"WAKAYAMA ORANGE",type:"Super N5",hp:310,color:"#fb923c",price:0,noSell:true,osaka:true,unlock:"Solo en el FESTIVAL DE OSAKA (7 días)",desc:"Naranja de Wakayama. Solo Festival de Osaka."},
+ KOBE_BEEF:{name:"KOBE BEEF BULL",type:"Hiper N6",hp:340,color:"#7f1d1d",price:0,noSell:true,osaka:true,unlock:"Solo con 4-0 perfecto contra TARO",desc:"Toro de Kobe. Solo 4-0 perfecto vs Taro."},
+ /* ---- AUTOS DE JEFE CAP. 2 (únicos: no se venden, no se compran, la policía no te los quita) ---- */
+ TIGRE_REINA:{name:"TIGRE - LA REINA DE OSAKA",type:"Hatch N2 · JEFE",hp:280,color:"#facc15",price:0,boss:true,owner:"Yuki",bonus:"Osaka Noche +10% velocidad",desc:"La corona de Dotonbori. Amarilla y negra."},
+ CONDOR_EXPOLICIA:{name:"CÓNDOR - EL EX POLICÍA",type:"Sedán N3 · JEFE",hp:300,color:"#1e3a8a",price:0,boss:true,owner:"Ryu",bonus:"Con policía +10% velocidad",desc:"Azul patrulla. Conoce todos los atajos."},
+ FENIX_SILENCIOSA:{name:"FENIX - LA SILENCIOSA",type:"Kei N2 · JEFE",hp:260,color:"#e5e7eb",price:0,boss:true,owner:"Hana",bonus:"Kioto Templo +15% agarre",desc:"Blanca y silenciosa. No hace ruido, vuela."},
+ LEON_LOCO:{name:"LEÓN - EL LOCO",type:"Sedán N3 · JEFE",hp:320,color:"#f97316",price:0,boss:true,owner:"Kenji",bonus:"Nagoya +10% velocidad",desc:"Naranja fuego. Motor que escupe llamas."},
+ DRAGON_DOCTORA:{name:"DRAGON S - LA DOCTORA",type:"Deportivo N4 · JEFE",hp:310,color:"#f9a8d4",price:0,boss:true,owner:"Aiko",bonus:"Kobe +15% agarre · Lluvia +10%",desc:"Rosa hospital. Cura motores y gana carreras."},
+ FALCON_GIGANTE:{name:"FALCON GT - EL GIGANTE",type:"GT N5 · JEFE",hp:340,color:"#78350f",price:0,boss:true,owner:"Taro",bonus:"Con 5 baches +20% agarre",desc:"Marrón gigante. Los baches no lo mueven."},
+ HALCON_FANTASMA_KIOTO:{name:"HALCÓN - LA FANTASMA DE KIOTO",type:"Deportivo N4 · JEFE",hp:300,color:"#a78bfa",price:0,boss:true,owner:"Sora",bonus:"Noche lluvia niebla +15% velocidad",desc:"Violeta niebla. Aparece y desaparece."},
+ SAMURAI_HIJO:{name:"SAMURAI R34 - EL HIJO",type:"Deportivo N5 · JEFE",hp:330,color:"#dc2626",price:0,boss:true,owner:"Daiki",bonus:"Nagoya +10% · Clandestina +10%",desc:"Rojo y blanco. La sangre del Fantasma."},
+ HALCON_INGENIERA_V2:{name:"HALCÓN - LA INGENIERA V2",type:"Deportivo N5 · JEFE",hp:350,color:"#fde047",price:0,boss:true,owner:"Sofía V2",bonus:"Kioto Taller +20% velocidad · Motor 100%",desc:"Amarillo ingeniera. OTRO auto, distinto al de Tokio."},
+ CABALLO_REY_OSAKA:{name:"CABALLO NEGRO V2 - EL REY DE OSAKA",type:"Super N6 · JEFE",hp:380,color:"#111827",price:0,boss:true,owner:"El Fantasma V2",bonus:"Estadio Osaka +20% velocidad",desc:"Negro V2. El Rey de Osaka."},
+ TIGRE_TRAIDORA:{name:"TIGRE - LA TRAIDORA",type:"Hatch N3 · JEFE",hp:290,color:"#7f1d1d",price:0,boss:true,owner:"Lucía (traidora)",bonus:"Osaka Noche +15% velocidad",desc:"Rojo oscuro. La traición tiene precio."},
+ TIGRE_PERDONADA:{name:"TIGRE - LA PERDONADA",type:"Hatch N3 · JEFE",hp:290,color:"#fde68a",price:0,boss:true,owner:"Lucía (perdonada)",bonus:"Osaka +10% Oro",desc:"Amarillo perdón. El bar de Lucía paga 500 Oro/día."},
+ DRAGON_FANTASMA_ESCONDIDA:{name:"DRAGON S - LA FANTASMA ESCONDIDA",type:"Deportivo N5 · JEFE",hp:360,color:"#4c1d95",price:0,boss:true,owner:"Mía",bonus:"Kioto +15% velocidad · Lluvia +20%",desc:"El auto escondido de Mía, en Kioto. Ella no aparece en Cap. 2."}
 };
 var RIVALS=[
  {id:"paco",n:1,name:"PACO — El Chatarra",age:56,car:"PUMA_CHATARRA",opp:30,series:1,oro:1000,item:"Turbo N1",itemKey:"turboN1",bossCar:"PUMA_CHATARRA",cap:6,quote:"“Mi PUMA oxidado todavía muerde, pibe.”",prize:"1.000 Oro + Turbo N1 + Auto PUMA - EL CHATARRA",races:[{track:"Ciudad Noche",bumps:0,weather:"Noche"}]},
@@ -435,8 +572,18 @@ function defState(){return{name:"",diff:"NORMAL",oro:1500,plata:1200,billetes:0,
  sponsors:{active:null,offers:[],week:0,progress:0,deadlineDay:0},
  boxes:{racesToday:0,freeClaimed:0,lastDay:0,opened:{}},
  meet:{likes:0,shownDay:0,lastLikes:0,lastOro:0},
- lastPhoto:null,policeTaken:null,pendingPolice:false};}
-var CARLVL={FENIX:1,PUMA:1,TIGRE:1,CONDOR:2,LEON:2,DRAGON:3,HALCON:3,FALCON:4,SAMURAI:4,PANTERA:4,CABALLO:5,LEON_HABANA:3,ZENITH:6,PUMA_CHATARRA:1,TIGRE_RELAMPAGO:1,CONDOR_PROFESOR:2,LEON_REINA:2,FALCON_TORO:4,DRAGON_FANTASMA:3,SAMURAI_R34:4,HALCON_INGENIERA:3,CABALLO_FANTASMA:5,ZENITH_LEYENDA:6};
+ lastPhoto:null,policeTaken:null,pendingPolice:false,
+ osaka:{unlocked:false,timeskipSeen:false,garages:{osaka:true,kioto:false,nagoya:false},garageCity:"Osaka",
+ phone:"FLIP",phoneBefore:"FLIP",phoneLost:false,phoneLostUntil:0,
+ lucia:{rigged:false,riggedUsed:false,choice:null,stolen:false,barDay:0},
+ mia:{templo:false,hospital:false,puerto:false,done:false},
+ friendship:{},fame:0,food:{type:null,racesLeft:0,untilDay:0},pet:null,clothes:[],music:"Rock",
+ tunes:{altura:"Normal",volante:"Normal",escape:"Ronco",preset:null},
+ upgrades:{turboV2:false,nitroFrio:false,frenosCeramica:false,cajaInteligente:false,blindaje:false,neonPiso:false},
+ festival:{active:false,day:0,progress:0,earned:false},
+ bp2:{xp:0,gold:false,claimedF:[],claimedG:[]},
+ finale:{done:false},lastTyphoon:false}};}
+var CARLVL={FENIX:1,PUMA:1,TIGRE:1,CONDOR:2,LEON:2,DRAGON:3,HALCON:3,FALCON:4,SAMURAI:4,PANTERA:4,CABALLO:5,LEON_HABANA:3,ZENITH:6,PUMA_CHATARRA:1,TIGRE_RELAMPAGO:1,CONDOR_PROFESOR:2,LEON_REINA:2,FALCON_TORO:4,DRAGON_FANTASMA:3,SAMURAI_R34:4,HALCON_INGENIERA:3,CABALLO_FANTASMA:5,ZENITH_LEYENDA:6,KAIJU:2,TAKO:2,DOTON:2,KUROMON:2,SHINSAIBASHI_GT:3,UMEDA:3,KOBE_PORT:3,NARA:3,SAKAI:3,TENNOJI:4,NAGOYA_CASTLE:4,ATSUTA:4,OSAKA_BAY:5,KIOTO_TEMPLE:4,KANSAI_JET:5,MIDOUSUJI:5,YODO:5,BIWA:6,WAKAYAMA:5,KOBE_BEEF:6,TIGRE_REINA:2,CONDOR_EXPOLICIA:3,FENIX_SILENCIOSA:2,LEON_LOCO:3,DRAGON_DOCTORA:4,FALCON_GIGANTE:5,HALCON_FANTASMA_KIOTO:4,SAMURAI_HIJO:5,HALCON_INGENIERA_V2:5,CABALLO_REY_OSAKA:6,TIGRE_TRAIDORA:3,TIGRE_PERDONADA:3,DRAGON_FANTASMA_ESCONDIDA:5};
 function carLevel(k){return CARLVL[k]||1;}
 var BAIL={1:2000,2:3500,3:5000,4:10000,5:15000,6:30000};
 function save(){try{localStorage.setItem("draglegends_v1",JSON.stringify(S));var e=document.getElementById("saveTxt");if(e)e.textContent=new Date().toLocaleTimeString();}catch(e){}}
@@ -447,7 +594,7 @@ function migrate(){var d=defState();for(var k in d){if(S[k]===undefined)S[k]=d[k
  var mig={paco:"PUMA_CHATARRA",lucia:"TIGRE_RELAMPAGO",diego:"CONDOR_PROFESOR"};
  for(var id in mig){if(S.beaten[id]&&!S.bossCars[mig[id]]){var rn=RIVALS.filter(function(x){return x.id===id})[0];S.bossCars[mig[id]]={from:rn.name.split(" — ")[0].replace("JEFE ",""),date:"—",paintOriginal:true};if(S.owned.indexOf(mig[id])<0)S.owned.push(mig[id]);}}
 }
-function seriesNeed(r){return Math.floor(r.series/2)+1;}
+function seriesNeed(r){return r.needAll?r.series:Math.floor(r.series/2)+1;}
 function bossCount(){return Object.keys(CARS).filter(function(k){return CARS[k].boss&&S.owned.indexOf(k)>=0;}).length;}
 function collBonus(){var n=bossCount();return n>=10?0.20:n>=6?0.10:n>=3?0.05:0;}
 function bossBonus(key,cfg){var out={speed:1,grip:1,oro:1,heat:1};if(!key||!CARS[key]||!CARS[key].boss)return out;var rec=S.bossCars[key];if(rec&&rec.paintOriginal===false)return out; /* repintado: pierde el bonus */
@@ -460,12 +607,26 @@ function bossBonus(key,cfg){var out={speed:1,grip:1,oro:1,heat:1};if(!key||!CARS
  if(key==="SAMURAI_R34"&&t.indexOf("Tokio")>=0)out.speed=1.10;
  if(key==="HALCON_INGENIERA")out.heat=0.4;
  if(key==="CABALLO_FANTASMA"&&t.indexOf("Estadio Final")>=0)out.speed=1.20;
+ /* ---- Cap. 2 Osaka ---- */
+ if(key==="TIGRE_REINA"&&t.indexOf("Osaka Noche")>=0)out.speed=1.10;
+ if(key==="CONDOR_EXPOLICIA"&&cfg.police)out.speed=1.10;
+ if(key==="FENIX_SILENCIOSA"&&t.indexOf("Kioto Templo")>=0)out.grip=1.15;
+ if(key==="LEON_LOCO"&&t.indexOf("Nagoya")>=0)out.speed=1.10;
+ if(key==="DRAGON_DOCTORA"&&t.indexOf("Kobe")>=0)out.grip=1.15;
+ if(key==="FALCON_GIGANTE"&&cfg.bumps>=5)out.grip=1.20;
+ if(key==="HALCON_FANTASMA_KIOTO"&&w.indexOf("Noche")>=0&&w.indexOf("Lluvia")>=0)out.speed=1.15;
+ if(key==="SAMURAI_HIJO"&&t.indexOf("Nagoya")>=0)out.speed=1.10;
+ if(key==="HALCON_INGENIERA_V2"&&t.indexOf("Kioto Taller")>=0)out.speed=1.20;
+ if(key==="CABALLO_REY_OSAKA"&&t.indexOf("Estadio Osaka")>=0)out.speed=1.20;
+ if(key==="TIGRE_TRAIDORA"&&t.indexOf("Osaka Noche")>=0)out.speed=1.15;
+ if(key==="TIGRE_PERDONADA"&&t.indexOf("Osaka")>=0)out.oro=1.10;
+ if(key==="DRAGON_FANTASMA_ESCONDIDA"&&t.indexOf("Kioto")>=0)out.speed=1.15;
  return out;}
 function carSVG(c,scale){var col=CARS[c]?CARS[c].color:"#888";return '<svg viewBox="0 0 320 92" width="'+(scale||210)+'" aria-label="Auto '+c+' de perfil mirando a la derecha"><ellipse cx="160" cy="84" rx="140" ry="6" fill="rgba(0,0,0,.45)"/><path d="M12 62 L38 58 L62 34 Q70 26 92 25 L168 24 Q196 24 214 38 L238 52 L292 56 Q308 58 308 66 L308 72 L12 72 Z" fill="'+col+'" stroke="#0b0d12" stroke-width="2"/><path d="M78 32 L100 28 L150 28 L150 50 L74 52 Z M158 28 L182 28 Q198 30 208 42 L214 50 L158 50 Z" fill="#cbd5e1" opacity=".85" stroke="#111" stroke-width="1.5"/><rect x="18" y="58" width="26" height="6" rx="3" fill="#fef08a"/><rect x="282" y="58" width="18" height="6" rx="3" fill="#f87171"/><circle cx="72" cy="72" r="17" fill="#111" stroke="#6b7280" stroke-width="3"/><circle cx="248" cy="72" r="17" fill="#111" stroke="#6b7280" stroke-width="3"/><g stroke="#9ca3af" stroke-width="2"><line x1="72" y1="60" x2="72" y2="84"/><line x1="60" y1="72" x2="84" y2="72"/><line x1="248" y1="60" x2="248" y2="84"/><line x1="236" y1="72" x2="260" y2="72"/></g></svg>';}
 function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById(id).classList.add("on");syncTop();window.scrollTo(0,0);}
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600);}
 function syncTop(){if(!S)return;dailyReset();uiOro.textContent=S.oro;uiPlata.textContent=S.plata;uiBil.textContent=S.billetes;uiNv.textContent=S.nivel;var d=uiDiff;d.textContent=S.diff||"—";d.style.borderColor=S.diff==="FACIL"?"#22c55e":S.diff==="DIFICIL"?"#ef4444":S.diff==="LEYENDA"?"#facc15":"#3B82F6";var mn=document.getElementById("menuName");if(mn)mn.textContent=S.name||"Corredor";
- var ms=document.getElementById("menuSub");if(ms){var nx=RIVALS.filter(function(r){return !S.beaten[r.id]})[0];var bc=bossCount();ms.innerHTML="Cap. 1: <b>"+bc+"/10 jefes</b> · Bonus colección +"+Math.round(collBonus()*100)+"% Oro · "+(S.title?("🏆 "+S.title+" · "):"")+(nx?("Próximo jefe: "+nx.name+" ("+nx.age+" años)"):("🎉 ¡CAP. 1 COMPLETO!"))+" · Sponsor: <b style='color:var(--gold)'>"+S.sponsor+"</b>";}
+ var ms=document.getElementById("menuSub");if(ms){var nx=RIVALS.filter(function(r){return !S.beaten[r.id]})[0];var bc=bossCount();ms.innerHTML="Cap. 1: <b>"+bc+"/10 jefes</b>"+(S.osaka&&S.osaka.unlocked?" · 🌆 Cap. 2: "+bossCount2()+"/11 jefes":"")+" · Bonus colección +"+Math.round(collBonus()*100)+"% Oro · "+(S.title?("🏆 "+S.title+" · "):"")+(nx?("Próximo jefe: "+nx.name+" ("+nx.age+" años)"):("🎉 ¡CAP. 1 COMPLETO!"))+" · Sponsor: <b style='color:var(--gold)'>"+S.sponsor+"</b>";}
  var hc=document.getElementById("heroCar");if(hc&&S.car)hc.innerHTML='<div class="small">TU AUTO ACTUAL · '+CARS[S.car].type+' · '+CARS[S.car].hp+' HP · Suspensión '+S.susp+' · Gomas '+S.tireType+' '+Math.round(S.tires)+'%'+(S.livery?' · <span class="liveryTag">'+S.livery+'</span>':'')+'</div><div class="center">'+carSVG(S.car,300)+'</div><div class="center"><b style="font-size:22px">'+S.car+'</b> <span class="small">'+CARS[S.car].desc+'</span></div>';renderTut();
  /* FASE 2: barra del Pase + punto rojo del celular */
  var bpt=document.getElementById("bpTxt");if(bpt)bpt.textContent="Nv "+bpTier()+"/30 · "+S.bp.xp+" XP"+(S.bp.gold?" 👑 GOLD":"");
@@ -479,8 +640,8 @@ function toDiff(){var v=inpName.value.trim();if(!v){toast("Poné tu nombre de co
 function pickDiff(d){if(d==="LEYENDA"){toast("🔒 LEYENDA se desbloquea en Nivel 20 + ganarle a Mia");return}S.diff=d;save();renderJunk();show("s-junk");toast("Dificultad FIJA: "+d+" — queda para todo el perfil");}
 function renderJunk(){junkGrid.innerHTML=["FENIX","PUMA","TIGRE"].map(function(k){var c=CARS[k];return '<div class="card center"><b style="color:'+c.color+';font-size:20px">'+c.name+'</b><div class="small">'+c.type+' · '+c.hp+' HP · N1</div>'+carSVG(k,230)+'<p class="small">'+c.desc+'</p><p class="tiny">Chocado: abollado, vidrio roto, rueda pinchada. Se repara en el Taller.</p><button class="btn orange" onclick="pickCar(\''+k+'\')">ELEGIR '+c.name+'</button></div>'}).join("");}
 function pickCar(k){S.car=k;if(S.owned.indexOf(k)<0)S.owned.push(k);S.tut.junk=true;S.tut.race=true;save();show("s-menu");toast("🚗 ¡"+k+" es tuyo! Tío Joe lo dejó como nuevo en el Taller.");}
-function renderGarage(){var bc=bossCount();bossColl.textContent=bc+"/10";
- var gl=document.getElementById("garageLvTxt");if(gl)gl.textContent="Nivel "+S.garageLv+" · "+GARAGE_LV[S.garageLv-1].name+" · Guardás "+garageSlots()+" autos ("+ownedNormalCount()+" en uso) + Vitrina de Leyendas para los 10 autos de jefe (no ocupan lugar)";
+function renderGarage(){var bc=bossCount();bossColl.textContent=bc+"/10 Cap. 1 · "+bossCount2()+"/11 Cap. 2";
+ var gl=document.getElementById("garageLvTxt");if(gl)gl.textContent="Nivel "+S.garageLv+" · "+GARAGE_LV[S.garageLv-1].name+" · Guardás "+garageSlots()+" autos ("+ownedNormalCount()+" en uso) + Vitrina de Leyendas para los autos de jefe (no ocupan lugar)"+(S.osaka.pet==="dog"?" · 🐶 Tu perro duerme en el garaje":S.osaka.pet==="cat"?" · 🐱 Tu gato duerme en el garaje":"")+" · 🎵 "+S.osaka.music;
  var up=document.getElementById("garageUp");if(up)up.innerHTML=garageUpgradesHtml();
  garageGrid.innerHTML=Object.keys(CARS).map(function(k){var c=CARS[k],own=S.owned.indexOf(k)>=0;var rec=S.bossCars[k];
   var label=c.boss?c.name+" (de "+(rec?rec.from:c.owner)+")":c.name;
@@ -493,11 +654,11 @@ function renderGarage(){var bc=bossCount();bossColl.textContent=bc+"/10";
   else{btns='<button class="btn ghost" onclick="buyCar(\''+k+'\')">COMPRAR · '+c.price+' Oro</button>';}
   return '<div class="card center '+(S.car===k?"sel":"")+'" style="'+(own?"":"opacity:.6")+";"+(c.boss&&own?"border-color:var(--gold)":"")+'"><b style="color:'+c.color+'">'+label+'</b><div class="small">'+sub+'</div>'+carSVG(k,210)+'<p class="small">'+(own?c.desc:"🔒 Se consigue en Concesionario / ganándole a su dueño")+'</p>'+btns+'</div>';}).join("");}
 function repaintBoss(k){var rec=S.bossCars[k];if(!rec)return;rec.paintOriginal=!rec.paintOriginal;save();renderGarage();toast(rec.paintOriginal?"🎨 Pintura original restaurada — bonus activo de nuevo":"⚠️ Repintaste el auto de jefe: perdió su bonus. Restaurá la pintura para recuperarlo");}
-function buyCar(k){var c=CARS[k];if(c.boss){toast("🔒 Los autos de jefe no se venden en Concesionario — hay que ganarlos en la pista");return}if(ownedNormalCount()>=garageSlots()){toast("🚗 Garaje lleno ("+garageSlots()+" autos) — subí el nivel del Garaje para guardar más");return}if(S.oro<c.price){toast("Te falta Oro 🪙");return}S.oro-=c.price;S.owned.push(k);S.spent[k]=c.price;S.car=k;save();renderGarage();syncTop();toast("🚗 Compraste "+k+" en DRAG MOTORS");}
+function buyCar(k){var c=CARS[k];if(c.boss){toast("🔒 Los autos de jefe no se venden en Concesionario — hay que ganarlos en la pista");return}if(c.unlock){toast("🔒 "+c.unlock);return}if(ownedNormalCount()>=garageSlots()){toast("🚗 Garaje lleno ("+garageSlots()+" autos) — subí el nivel del Garaje para guardar más");return}if(S.oro<c.price){toast("Te falta Oro 🪙");return}S.oro-=c.price;S.owned.push(k);S.spent[k]=c.price;S.car=k;save();renderGarage();syncTop();toast("🚗 Compraste "+k+" en DRAG MOTORS");}
 function tireState(p){return p>=80?["NUEVO","#22c55e"]:p>=50?["USADO −5% agarre","#eab308"]:p>=25?["GASTADO −15% agarre","#f97316"]:p>0?["PELADO −30% agarre","#ef4444"]:["REVENTADO","#ef4444"];}
 function renderTaller(){var ts=tireState(S.tires);tTireTxt.textContent=Math.round(S.tires)+"% · "+S.tireType+" · "+ts[0];tTireBar.style.width=S.tires+"%";tTireBar.style.background=ts[1];tMotorTxt.textContent=Math.round(S.motor)+"%";tMotorBar.style.width=S.motor+"%";tSuspTxt.textContent=S.susp;tSuspWear.textContent=Math.round(S.suspWear)+"%";turboVal.textContent=S.turbo+"%";turboRange.value=S.turbo;
  var tl=document.getElementById("tallerLvTxt");if(tl)tl.textContent="Taller Nv "+S.workshopLv+" · "+WORKSHOP_LV[S.workshopLv-1].name+" · Reparación "+Math.round((1-repMult())*100)+"% más barata"+(S.workshopLv>=4?" · Sofía trabaja acá 🔧":"");
- var rm=document.getElementById("tRepMotor"),rs=document.getElementById("tRepSusp");if(rm)rm.textContent="REPARAR MOTOR · "+(S.tallerRec?200:400)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");if(rs)rs.textContent="REPARAR SUSPENSIÓN · "+(S.tallerRec?150:300)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");var car=CARS[S.car];dynoTxt.innerHTML='<div class="kv"><span>Auto</span><b>'+S.car+' · '+car.hp+' HP</b></div><div class="kv"><span>0–100 estimado</span><b>'+(9.5-car.hp/60-S.turbo/50).toFixed(1)+' s</b></div><div class="kv"><span>1/4 milla (402 m)</span><b>'+(15.5-car.hp/55).toFixed(1)+' s</b></div><div class="kv"><span>Motor aguanta a Turbo '+S.turbo+'%</span><b>'+Math.max(4,Math.round(22-S.turbo/6+(S.radiator-1)*6))+' seg</b></div><div class="kv"><span>En Desierto con BLANDA</span><b>−0,3 s por bache · Con DURA −0,1 s</b></div><div class="kv"><span>Se levanta al acelerar</span><b>'+Math.round(car.hp/38)+'°</b></div>';}
+ var rm=document.getElementById("tRepMotor"),rs=document.getElementById("tRepSusp");if(rm)rm.textContent="REPARAR MOTOR · "+(S.tallerRec?200:400)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");if(rs)rs.textContent="REPARAR SUSPENSIÓN · "+(S.tallerRec?150:300)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");var car=CARS[S.car];dynoTxt.innerHTML='<div class="kv"><span>Auto</span><b>'+S.car+' · '+car.hp+' HP</b></div><div class="kv"><span>0–100 estimado</span><b>'+(9.5-car.hp/60-S.turbo/50).toFixed(1)+' s</b></div><div class="kv"><span>1/4 milla (402 m)</span><b>'+(15.5-car.hp/55).toFixed(1)+' s</b></div><div class="kv"><span>Motor aguanta a Turbo '+S.turbo+'%</span><b>'+Math.max(4,Math.round(22-S.turbo/6+(S.radiator-1)*6))+' seg</b></div><div class="kv"><span>En Desierto con BLANDA</span><b>−0,3 s por bache · Con DURA −0,1 s</b></div><div class="kv"><span>Se levanta al acelerar</span><b>'+Math.round(car.hp/38)+'°</b></div>'+(phoneStats().weatherExact?'<div class="kv"><span>🌤️ Clima exacto (Tech Osaka)</span><b>'+(S.osaka.lastTyphoon?"TIFÓN en Osaka — viento + lluvia + niebla":"Osaka despejado, 24°C — sin tifón")+'</b></div>':"")+'</div>';}
 function buyTires(t){var cost=t==="CALLE"?300:t==="SLICK"?800:600;if(S.plata<cost){toast("Te falta Plata 🥈");return}S.plata-=cost;S.tireType=t;S.tires=100;save();renderTaller();syncTop();toast("🛞 Gomas "+t+" nuevas — 100%");}
 function setSusp(s){S.susp=s;save();renderTaller();toast("Suspensión "+s+" instalada");}
 function repair(w){var mult=(S.tallerRec?0.5:1)*repMult();if(w==="motor"){var cm=Math.round(400*mult);if(S.plata<cm)return toast("Te falta Plata");S.plata-=cm;S.motor=100;if(S.sponsors.active&&S.sponsors.active.brand==="TALLER JOE"){S.sponsors.progress++;if(S.sponsors.progress>=S.sponsors.active.need)completeSponsor();}}else{var cs=Math.round(300*mult);if(S.plata<cs)return toast("Te falta Plata");S.plata-=cs;S.suspWear=100;if(S.sponsors.active&&S.sponsors.active.brand==="TALLER JOE"){S.sponsors.progress++;if(S.sponsors.progress>=S.sponsors.active.need)completeSponsor();}}save();renderTaller();syncTop();toast("🔧 Reparado al 100%"+(S.tallerRec?" · Taller recuperado: 50% de descuento":"")+(repMult()<1?" · Descuento Garaje/Taller aplicado":""));}
@@ -516,15 +677,19 @@ function openRaceSelect(){renderModes();rivalGrid.innerHTML=RIVALS.map(function(
  var serHtml=ser?("<p style='color:var(--gold)'><b>📊 Serie en curso: "+ser.wins+"–"+ser.losses+" · faltan "+(seriesNeed(r)-ser.wins)+" victoria(s) · próxima: carrera "+(ser.wins+ser.losses+1)+"</b></p>"):"";
  var beatenHtml=S.beaten[r.id]?'<p style="color:#22c55e"><b>✔ YA LE GANASTE — su auto es tuyo</b> · Si le volvés a ganar, te llevás 5.000 Oro en vez del auto</p>':"";
  return '<div class="card" style="'+(locked?"opacity:.6":"")+'"><b style="font-size:18px">JEFE '+r.n+' · '+r.name+'</b> <span class="pill">'+r.age+' años</span><p class="small">Auto: '+CARS[r.car].name+' · Serie: '+r.series+' carrera(s) · Gana quien llegue a '+seriesNeed(r)+' victorias · Si perdés la serie, empezás de cero</p><p>'+r.quote+'</p>'+racesHtml+serHtml+beatenHtml+'<p class="small">🏆 '+r.prize+'</p>'+(lockMsg?'<p style="color:#f87171"><b>'+lockMsg+'</b></p>':"")+'<button class="btn orange" '+(locked?"disabled":"")+' onclick="startRace(\''+r.id+'\')">'+(ser?"▶ CONTINUAR SERIE — CARRERA "+(ser.wins+ser.losses+1):"🏁 CORRER VS "+CARS[r.car].name)+'</button></div>'}).join("");show("s-select");}
-function startRace(rid){var rv=RIVALS.filter(function(x){return x.id===rid})[0];if(S.day<=S.police.noRaceDay){toast("🚫 No podés correr hoy — la policía te dejó sin correr 1 día");return;}
+function startRace(rid){var rv=(RIVALS.concat(RIVALS2)).filter(function(x){return x.id===rid})[0];if(!rv){toast("Rival no encontrado");return;}if(S.day<=S.police.noRaceDay){toast("🚫 No podés correr hoy — la policía te dejó sin correr 1 día");return;}
  if(S.tires<=0){toast("🛞 ¡Gomas reventadas! Cambialas en el Taller");show("s-taller");renderTaller();return}
  if(S.series&&S.series.rival!==rid&&(S.series.wins+S.series.losses)>0){toast("⚠️ Dejaste la serie vs "+S.series.rival.toUpperCase()+" — si volvés, empezás de cero");}
  if(!S.series||S.series.rival!==rid)S.series={rival:rid,wins:0,losses:0};
  var idx=S.series.wins+S.series.losses;var cfg=rv.races[Math.min(idx,rv.races.length-1)];
+ /* FASE 3: Tifón de Osaka — 25% en pistas de Kansai */
+ if(isOsakaTrack(cfg.track)&&Math.random()<0.25){cfg=Object.assign({},cfg);cfg.typhoon=true;cfg.weather="Tifón 🌪️";S.osaka.lastTyphoon=true;}
+ else if(isOsakaTrack(cfg.track)){S.osaka.lastTyphoon=false;}
+ if(cfg.typhoon){var tb=document.getElementById("typhoonBanner");if(tb)tb.style.display="block";toast("🌪️ ¡TIFÓN DE OSAKA! Lluvia + viento + niebla — zona verde más chica, baches más duros, policía más lenta");}
  var mode=S.mode;if(cfg.manual){mode="MANUAL";toast("⚔️ Esta carrera es SOLO MANUAL — como un samurai");}
  R={rv:rv,cfg:cfg,mode:mode,t:0,dist:0,opp:0,speed:0,oppSpeed:0,rpm:0,gear:0,started:false,over:false,nitro:100,temp:18,perfect:0,clutch:false,gas:false,bumpIdx:0,startBonus:0,police:!!cfg.police,policeWarned:false,bumpPos:[]};
  show("s-race");raceTitle.textContent="VS "+rv.name+" · Carrera "+(idx+1)+"/"+rv.series+" · Serie "+S.series.wins+"–"+S.series.losses+" · "+cfg.track;raceWeather.textContent=cfg.weather+(cfg.police?" · 🚨 POLICÍA":"");
- var rs=document.getElementById("raceStands");if(rs)rs.textContent=cfg.track.toUpperCase()+" · "+cfg.weather.toUpperCase()+" — TRIBUNA · NEON COLA · TALLER JOE · DRAG MOTORS";
+ var rs=document.getElementById("raceStands");if(rs){rs.textContent=cfg.track.toUpperCase()+" · "+cfg.weather.toUpperCase()+" — TRIBUNA · NEON COLA · TALLER JOE · DRAG MOTORS";if(isOsakaTrack(cfg.track)){rs.style.color="#facc15";rs.textContent=cfg.track.toUpperCase()+" · "+cfg.weather.toUpperCase()+" — TRIBUNA · NEÓN AMARILLO Y VERDE · DOTONBORI · STUDIO FURUKAWA";}else rs.style.color="";}
  carYou.innerHTML='<span class="carLabel" style="color:#7dd3fc">VOS · '+CARS[S.car].name+'</span>'+carSVG(S.car,210);
  carOpp.innerHTML='<span class="carLabel" style="color:#fca5a5">'+rv.name.split(" — ")[0]+' · '+CARS[rv.car].name+'</span>'+carSVG(rv.car,210);
  btnClutch.style.display=mode==="MANUAL"?"inline-flex":"none";btnShift.style.display=mode==="AUTO"?"none":"inline-flex";
@@ -540,24 +705,30 @@ function startRace(rid){var rv=RIVALS.filter(function(x){return x.id===rid})[0];
 function holdGas(){if(R)R.gas=true;}
 function doLaunch(){if(!R||R.over)return;if(R.started&&R.t<1.2){R.startBonus=14;R.perfect++;S.oro+=100;toast("🚀 ¡SALIDA PERFECTA! +100 Oro");shiftMsg.textContent="¡SALIDA PERFECTA! 🚀";}else{R.speed*=0.6;shiftMsg.textContent="Salida mala 😖 −10% gomas extra";S.tires=Math.max(0,S.tires-10);}save();}
 function doClutch(){if(R)R.clutch=true;setTimeout(function(){if(R)R.clutch=false},450);}
-function doShift(){if(!R||!R.started||R.over)return;var inGreen=R.rpm>=55&&R.rpm<=72;
+function doShift(){if(!R||!R.started||R.over)return;var gz=greenZone();var inGreen=R.rpm>=gz[0]&&R.rpm<=gz[1];
  if(R.mode==="MANUAL"&&!R.clutch){shiftMsg.textContent="🦶 ¡Faltó el EMBRAGUE! Cambio lento…";R.speed*=0.85;R.rpm=30;return}
  if(inGreen){R.perfect++;R.gear=Math.min(5,R.gear+1);R.speed+=16;R.rpm=34;shiftMsg.textContent="✔ ¡CAMBIO PERFECTO! POP 💥 +50 Oro";carYou.classList.add("shake");setTimeout(function(){carYou.classList.remove("shake")},400);}
  else if(R.rpm>88){R.temp=Math.min(100,R.temp+22);R.speed*=0.55;shiftMsg.textContent="💥 ¡TE PASASTE! El motor se ahoga y se calienta";if(R.temp>=100){endRace(false,"El motor se rompió por temperatura 🌡️ Andás al 50% — reparalo en el Taller");S.motor=Math.max(20,S.motor-30);save();return}}
  else{R.speed*=0.9;R.rpm=32;shiftMsg.textContent="Cambio lento… esperá la zona verde 🟢";}
  save();}
-function useNitro(){if(!R||!R.started||R.over)return;if(R.nitro<=0){shiftMsg.textContent="Sin Nitro 💨";return}R.nitro-=28;R.speed+=S.items.nitroAzul?34:26;R.temp=Math.min(100,R.temp+9);shiftMsg.textContent="💨 ¡NITRO"+(S.items.nitroAzul?" AZUL":"")+"! El auto se agacha atrás y sale disparado";if(R.temp>=100){endRace(false,"Nitro + Turbo al límite: motor roto 🌡️");S.motor=Math.max(20,S.motor-30);save();}}
+function useNitro(){if(!R||!R.started||R.over)return;if(R.nitro<=0){shiftMsg.textContent="Sin Nitro 💨";return}R.nitro-=28;R.speed+=S.items.nitroAzul?34:26;if(S.items.nitroNegro){R.speed+=10;S.items.nitroNegro=false;toast("💨 ¡NITRO NEGRO del Mercado Negro! +10 extra");}R.temp=Math.min(100,R.temp+(S.osaka.upgrades.nitroFrio?5:9));shiftMsg.textContent="💨 ¡NITRO"+(S.items.nitroAzul?" AZUL":"")+"! El auto se agacha atrás y sale disparado";if(R.temp>=100){endRace(false,"Nitro + Turbo al límite: motor roto 🌡️");S.motor=Math.max(20,S.motor-30);save();}}
 function loop(now){if(!R||R.over)return;var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
  if(R.started){R.t+=dt;
   var bb=bossBonus(S.car,R.cfg);
   var grip=S.tireType==="SLICK"?1.2:1.0; if(S.tires<25)grip*=0.7; else if(S.tires<50)grip*=0.85;
   if(R.cfg.weather.indexOf("Lluvia")>=0&&!R.cfg.weatherChange)grip*=S.tireType==="LLUVIA"?1.0:0.85;
   if(R.cfg.weather==="Tormenta")grip*=0.8;
+  if(R.cfg.typhoon)grip*=S.tireType==="LLUVIA"?1.3:S.tireType==="SLICK"?0.5:0.8;
   if(R.rainOn)grip*=S.tireType==="LLUVIA"?1.0:0.85;
   if(S.items.slick&&S.tireType==="SLICK")grip*=1.05;
   if(S.items.pinturaFantasma&&R.cfg.weather.indexOf("Noche")>=0)grip*=1.05;
   grip*=bb.grip;
   var target=(R.gas?1:0.45)*(46+CARS[S.car].hp/9+S.turbo/6)*grip*bb.speed+R.startBonus;
+  if(S.osaka.upgrades.turboV2)target+=8;
+  if(S.osaka.food.type==="Takoyaki"&&S.osaka.food.racesLeft>0)target*=1.05;
+  if(S.osaka.clothes.indexOf("Zapatillas de corredor")>=0)target*=1.02;
+  if(S.osaka.tunes.altura==="Bajo"&&R.cfg.bumps===0)target*=1.03;
+  if(S.osaka.tunes.altura==="Alto"&&R.cfg.bumps>0)target*=1.03;
   if(S.items.turboN1)target+=4; if(S.items.aleron)target+=3;
   R.speed+=(target-R.speed)*dt*1.4; R.dist+=R.speed*dt*3.1;
   var oppBase=R.rv.opp; if(S.diff==="FACIL")oppBase*=0.8; if(S.diff==="DIFICIL")oppBase*=1.12; if(S.diff==="LEYENDA")oppBase*=1.22;
@@ -566,8 +737,13 @@ function loop(now){if(!R||R.over)return;var dt=Math.min(.05,(now-lastT)/1000);la
   R.rpm=28+((R.t*38+R.gear*7)%72); if(R.mode==="AUTO"&&R.rpm>70){R.gear=Math.min(5,R.gear+1);R.rpm=34}
   var heatMul=bb.heat*(S.items.motorDorado?0.7:1);
   R.temp=Math.min(100,R.temp+dt*(S.turbo/14+(S.radiator===2?-1.2:0)+2)*heatMul); if(!R.gas)R.temp=Math.max(15,R.temp-dt*7);
-  // Baches de la pista (Desierto 3, La Habana 5, Estadio Final Secreto 5)
-  if(R.bumpIdx<R.bumpPos.length&&R.dist>R.bumpPos[R.bumpIdx]){R.bumpIdx++;var loss=S.susp==="DURA"?0.1:S.susp==="MEDIA"?0.2:0.3;R.speed*=S.susp==="DURA"?0.95:S.susp==="MEDIA"?0.88:0.8;S.tut.bache=true;shiftMsg.textContent="🕳️ ¡BACHE! Perdiste "+loss.toFixed(1)+" s — con DURA perdés menos";carYou.classList.add("shake");setTimeout(function(){carYou.classList.remove("shake")},500);}
+  // FASE 3: gomas trucadas de Lucía — revientan al 50% de la 2ª carrera vs Kenji (una sola vez)
+  if(R.rv.id==="kenji"&&S.osaka.lucia.rigged&&!S.osaka.lucia.riggedUsed&&(S.series?S.series.wins+S.series.losses:0)===1&&R.dist>201){S.osaka.lucia.riggedUsed=true;S.tires=0;R.riggedBlow=true;save();return endRace(false,"💥 ¡LAS GOMAS REVENTARON AL 50%! Parecían SLICK… pero tenían la RAYITA ROJA. Lucía te las trucó.");}
+  // FASE 3: aviso de baches del celular / del gato
+  if(R.bumpIdx<R.bumpPos.length&&phoneStats().bumpWarn>0&&!R.bumpWarned&&R.bumpPos[R.bumpIdx]-R.dist<phoneStats().bumpWarn){R.bumpWarned=true;toast("⚠️ Bache a "+Math.round(R.bumpPos[R.bumpIdx]-R.dist)+" m — avisó tu "+phoneName());}
+  if(R.bumpIdx<R.bumpPos.length&&S.osaka.pet==="cat"&&!R.catWarned&&R.bumpPos[R.bumpIdx]-R.dist<40){R.catWarned=true;toast("🐱 ¡MIAU! Bache cerca, avisó tu gato");}
+  // Baches de la pista (Desierto 3, La Habana 5, Estadio Final Secreto 5, Osaka 4-5)
+  if(R.bumpIdx<R.bumpPos.length&&R.dist>R.bumpPos[R.bumpIdx]){R.bumpIdx++;R.bumpWarned=false;R.catWarned=false;var loss=S.susp==="DURA"?0.1:S.susp==="MEDIA"?0.2:0.3;if(R.cfg.typhoon)loss*=1.5;if(S.osaka.upgrades.frenosCeramica)loss*=0.6;if(S.osaka.tunes.volante==="Duro")loss*=0.9;R.speed*=S.susp==="DURA"?0.95:S.susp==="MEDIA"?0.88:0.8;S.tut.bache=true;shiftMsg.textContent="🕳️ ¡BACHE! Perdiste "+loss.toFixed(1)+" s — con DURA perdés menos";carYou.classList.add("shake");setTimeout(function(){carYou.classList.remove("shake")},500);}
   if(R.police&&!R.policeWarned&&R.t>2){R.policeWarned=true;toast("🚨 ¡POLICÍA! Clandestina en el Estadio Final — si ganás, escapás limpio +500 Oro");}
   if(R.custom&&R.custom.hiddenPolice&&!R.policeWarned&&R.t>3){R.policeWarned=true;var pf=document.getElementById("policeFlash");if(pf)pf.style.display="block";toast("🚨 ¡POLICIA! Había un patrullero escondido en el Desierto");}
   if(R.cfg.weatherChange&&!R.rainOn&&R.dist>201){R.rainOn=true;raceWeather.textContent="Lluvia 🌧️";toast("🌧️ ¡Empezó a llover en Tokio! La pista se pone resbalosa");}
@@ -584,15 +760,18 @@ function loop(now){if(!R||R.over)return;var dt=Math.min(.05,(now-lastT)/1000);la
 function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFrame(raf);
  if(R.custom){return endCustomRace(won,reason);}
  S.tut.race=true;if(R.mode==="SEMI")S.tut.semi=true;S.tut.taller=true;S.tut.sponsor=true;S.boxes.racesToday++;
- var wear=TIREW[S.diff]*(R.mode==="MANUAL"?1.25:R.mode==="SEMI"?1.12:1); S.tires=Math.max(0,S.tires-wear); S.motor=Math.max(5,S.motor-(R.temp>80?10:4)); S.suspWear=Math.max(5,S.suspWear-(R.cfg.bumps?3+R.cfg.bumps:3));
+ var wear=TIREW[S.diff]*(R.mode==="MANUAL"?1.25:R.mode==="SEMI"?1.12:1); S.tires=Math.max(0,S.tires-wear); S.motor=Math.max(5,S.motor-((R.temp>80?10:4)*(S.osaka.food.type==="Ramen"&&S.osaka.food.racesLeft>0?0.5:1))); S.suspWear=Math.max(5,S.suspWear-(R.cfg.bumps?3+R.cfg.bumps:3));
  var bb=bossBonus(S.car,R.cfg),cb=collBonus();
+ var osk=osakaRaceBonus(R.cfg);
  var raceBase=200,total=0,plata=0,seriesHtml="";
  var ser=S.series||{rival:R.rv.id,wins:0,losses:0};
- if(won){total=Math.round(raceBase*DIFFM[S.diff]*MODEM[R.mode]*bb.oro*(1+cb))+R.perfect*50;plata=200;S.wins++;S.exp+=R.mode==="MANUAL"?120:100;ser.wins++;
+ if(won){total=Math.round(raceBase*DIFFM[S.diff]*MODEM[R.mode]*bb.oro*(1+cb)*osk)+R.perfect*50;if(S.osaka.food.type==="Pizza"&&S.day<=S.osaka.food.untilDay)total=Math.round(total*1.10);plata=200;S.wins++;S.exp+=R.mode==="MANUAL"?120:100;ser.wins++;addFame(2);if(S.motor>50)addFriend(R.rv.id,5);if(S.osaka.festival.active&&S.osaka.festival.day<=7&&isOsakaTrack(R.cfg.track)){S.osaka.festival.progress++;if(S.osaka.festival.progress>=7&&!S.osaka.festival.earned){S.osaka.festival.earned=true;S.osaka.festival.active=false;if(S.owned.indexOf("WAKAYAMA")<0){S.owned.push("WAKAYAMA");S.spent.WAKAYAMA=0;}toast("🎌 ¡FESTIVAL DE OSAKA COMPLETO! WAKAYAMA ORANGE es tuyo 🍊");}}
+   if(S.osaka.food.type&&(S.osaka.food.type==="Takoyaki"||S.osaka.food.type==="Ramen")&&S.osaka.food.racesLeft>0){S.osaka.food.racesLeft--;if(S.osaka.food.racesLeft<=0)S.osaka.food.type=null;}
+   if(S.osaka.unlocked)bp2AddXp(100);
    if(R.police){total+=500;seriesHtml+='<div class="kv"><span>🚨 Huida limpia</span><b>+500 Oro — la policía no te agarró</b></div>';}
    if(S.exp>=200){S.exp-=200;levelUp();}
    bpAddXp(100);sponsorProgress(true);
- }else{total=150;plata=100;S.losses++;ser.losses++;bpAddXp(40);sponsorProgress(false);}
+ }else{total=150;plata=100;S.losses++;ser.losses++;bpAddXp(40);addFame(-1);if(S.osaka.unlocked)bp2AddXp(40);sponsorProgress(false);}
  var need=seriesNeed(R.rv),seriesDone=false,seriesWon=false;
  if(ser.wins>=need){seriesDone=true;seriesWon=true;}
  else if(ser.losses>R.rv.series-need){seriesDone=true;seriesWon=false;}
@@ -603,6 +782,10 @@ function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFra
    if(S.owned.indexOf(R.rv.bossCar)<0){S.owned.push(R.rv.bossCar);S.bossCars[R.rv.bossCar]={from:R.rv.name.split(" — ")[0].replace("JEFE ",""),date:new Date().toLocaleDateString("es-UY"),paintOriginal:true};carMsg="🚗 ¡GANASTE EL AUTO! "+CARS[R.rv.bossCar].name+" — único, no se vende ni te lo quita la policía";}
    else{total+=5000;carMsg="🔁 Ya tenías su auto: +5.000 Oro en vez del auto";}
    S.beaten[R.rv.id]=true;
+   if(R.rv.id==="fantasma"&&!S.osaka.unlocked){S.osaka.unlocked=true;toast("🌆 ¡CAP. 2 — OSAKA DESBLOQUEADO! 3 años después… Lucía te escribió.");}
+   if(R.rv.id==="taro"&&ser.losses===0&&S.owned.indexOf("KOBE_BEEF")<0){S.owned.push("KOBE_BEEF");S.spent.KOBE_BEEF=0;seriesHtml+='<div class="kv"><span style="color:var(--gold)">🐂 ¡4-0 PERFECTO VS TARO!</span><b style="color:var(--gold)">KOBE BEEF BULL es tuyo — solo se gana así</b></div>';}
+   if(R.rv.id==="luciaT")seriesHtml+='<div class="kv"><span>💰 Oro recuperado</span><b>Lucía te devuelve tus 5.000 Oro robados</b></div>';
+   if(R.rv.id==="fantasma2")S.osaka.finale.done=true;
    S.rep=Math.min(20,S.rep+1); /* reputación por ganarle a un jefe */
    if(R.rv.itemKey){S.items[R.rv.itemKey]=true;if(R.rv.itemKey==="taller")S.tallerRec=true;if(R.rv.itemKey==="cajaDios")S.title="LEYENDA SUPREMA";}
    seriesHtml+='<div class="kv"><span style="color:var(--gold)">🏆 PREMIO DE SERIE</span><b style="color:var(--gold)">+'+sOro+' Oro · '+R.rv.prize+'</b></div><div class="kv"><span>🚗 Auto de jefe</span><b>'+carMsg+'</b></div><div class="kv"><span>📊 Colección de jefes</span><b>'+bossCount()+'/10 · Bonus Oro +'+Math.round(collBonus()*100)+'% siempre</b></div>';
@@ -619,7 +802,9 @@ function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFra
  resSub.textContent=reason||(won?("Le ganaste una carrera a "+R.rv.name+" en "+R.cfg.track+" ("+R.cfg.weather+")"):("Serie vs "+R.rv.name+" — entre carreras podés ir al Taller y reintentar"));
  resBox.innerHTML='<div class="kv"><span>Fórmula carrera</span><b>Base '+raceBase+' × Dificultad '+S.diff+' ('+DIFFM[S.diff]+') × Modo '+R.mode+' ('+MODEM[R.mode]+')'+(bb.oro>1?" × Bonus auto +5%":"")+' × Colección +'+Math.round(cb*100)+'%</b></div><div class="kv"><span>Cambios perfectos</span><b>'+R.perfect+' × 50 Oro</b></div><div class="kv"><span style="color:var(--gold)">PREMIO TOTAL</span><b style="color:var(--gold)">+'+total+' Oro · +'+plata+' Plata</b></div><div class="kv"><span>Desgaste</span><b>Gomas −'+wear.toFixed(1)+'% · Motor '+Math.round(S.motor)+'% · Suspensión '+Math.round(S.suspWear)+'%</b></div>'+seriesHtml+'<p class="tiny">DRAG LEGENDS — STUDIO FURUKAWA · Foto/Replay disponible</p>';
  var act=document.getElementById("resActions");
- if(act){if(!seriesDone){act.innerHTML='<button class="btn orange" style="width:auto" onclick="startRace(\''+R.rv.id+'\')">▶ SIGUIENTE CARRERA ('+(ser.wins+ser.losses+1)+'/'+R.rv.series+')</button><button class="btn teal" style="width:auto" onclick="show(\'s-taller\');renderTaller()">🔧 TALLER</button>';}else{act.innerHTML='<button class="btn gold" style="width:auto" onclick="openRaceSelect()">🏁 ELEGIR PRÓXIMO JEFE</button>';}}
+ if(act){if(!seriesDone){act.innerHTML='<button class="btn orange" style="width:auto" onclick="startRace(\''+R.rv.id+'\')">▶ SIGUIENTE CARRERA ('+(ser.wins+ser.losses+1)+'/'+R.rv.series+')</button><button class="btn teal" style="width:auto" onclick="show(\'s-taller\');renderTaller()">🔧 TALLER</button>';}else{act.innerHTML='<button class="btn gold" style="width:auto" onclick="openRaceSelect()">🏁 ELEGIR PRÓXIMO JEFE</button>';}
+  if(R.riggedBlow)act.innerHTML+='<button class="btn red" style="width:auto" onclick="showLuciaChoice()">📱 MENSAJE DE LUCÍA — TE VENDIÓ</button>';
+  if(R.rv.id==="fantasma2"&&seriesWon)act.innerHTML+='<button class="btn gold" style="width:auto" onclick="showFinale()">🎬 VER EL FINAL DE CAP. 2</button>';}
  show("s-result");syncTop();}
 /* ================= FASE 2 — SISTEMAS ================= */
 /* ---- Días y reseteo diario ---- */
@@ -627,11 +812,13 @@ function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)
 function dailyReset(){var tk=todayKey();if(S.lastDay===tk)return;S.lastDay=tk;S.day=(S.day||1)+1;S.bp.seasonDay=Math.min(30,(S.bp.seasonDay||1)+1);
  S.clan.doneToday=0;S.clan.lastDay=S.day;S.pink.usedDay=0;S.boxes.racesToday=0;S.boxes.freeClaimed=0;S.boxes.lastDay=S.day;
  S.police.capturesToday=0;S.police.blockedClan=false;S.meet.shownDay=0;
+ if(S.osaka.festival.active){S.osaka.festival.day++;if(S.osaka.festival.day>7&&S.osaka.festival.progress<7){S.osaka.festival.active=false;toast("🎌 El FESTIVAL DE OSAKA terminó — no conseguiste el WAKAYAMA ORANGE a tiempo");}}
+ if(S.osaka.phoneLost&&S.day>S.osaka.phoneLostUntil){S.osaka.phone=S.osaka.phoneBefore||"FLIP";S.osaka.phoneLost=false;toast("📱 Recuperaste tu celular ("+phoneName()+")");}
  if(S.sponsors.active&&S.day>S.sponsors.deadlineDay){toast("⏰ El sponsor "+S.sponsors.active.brand+" se fue sin pagar — se acabaron los 7 días");S.sponsors.active=null;S.livery=null;S.sponsor="NEON COLA";}
  if(S.day%7===1&&S.sponsors.offers.length===0)genSponsorOffers();
  if(S.sponsors.offers.length&&S.day-S.sponsors.week>=7)genSponsorOffers();
  save();}
-function repMult(){return (S.garageLv>=5?0.8:1)*(S.workshopLv>=4?0.7:S.workshopLv===3?0.85:S.workshopLv===2?0.9:1);}
+function repMult(){return (S.garageLv>=5?0.8:1)*(S.workshopLv>=4?0.7:S.workshopLv===3?0.85:S.workshopLv===2?0.9:1)*(S.osaka.garages.kioto?0.85:1);}
 function garageSlots(){return [0,3,6,10,15,25][S.garageLv]||3;}
 function ownedNormalCount(){return S.owned.filter(function(k){return !CARS[k].boss;}).length;}
 function canSellCar(k){if(!CARS[k])return false;if(CARS[k].boss)return false;if(CARS[k].noSell)return false;if(S.policeTaken===k)return false;return true;}
@@ -681,6 +868,7 @@ function startCustomRace(spec){ /* spec: {kind, rivalName, opp, track, bumps, we
  if(S.day<=S.police.noRaceDay){toast("🚫 No podés correr hoy — la policía te dejó sin correr 1 día");return false;}
  if(S.tires<=0){toast("🛞 ¡Gomas reventadas! Cambialas en el Taller");show("s-taller");renderTaller();return false;}
  R={rv:{id:"custom",name:spec.rivalName||"Rival",opp:spec.opp||40,series:1,oro:spec.prize||0},cfg:{track:spec.track||"Ciudad Noche",bumps:spec.bumps||0,weather:spec.weather||"Día",weatherChange:!!spec.weatherChange,police:!!spec.police},mode:S.mode,t:0,dist:0,opp:0,speed:0,oppSpeed:0,rpm:0,gear:0,started:false,over:false,nitro:100,temp:18,perfect:0,clutch:false,gas:false,bumpIdx:0,startBonus:0,police:false,policeWarned:false,bumpPos:[],custom:spec,rainOn:false};
+ if(isOsakaTrack(spec.track)&&Math.random()<0.25){R.cfg.typhoon=true;R.cfg.weather="Tifón 🌪️";S.osaka.lastTyphoon=true;var tb2=document.getElementById("typhoonBanner");if(tb2)tb2.style.display="block";}
  show("s-race");raceTitle.textContent=(spec.kind==="clan"?"🌙 CLANDESTINA — ":"")+spec.rivalName+" · "+spec.track;raceWeather.textContent=spec.weather+(spec.hiddenPolice?" · 🚔 ¿Policía?":"");
  var rs=document.getElementById("raceStands");if(rs)rs.textContent=spec.track.toUpperCase()+" · "+spec.weather.toUpperCase()+" — TRIBUNA · NEON COLA · TALLER JOE · DRAG MOTORS";
  carYou.innerHTML='<span class="carLabel" style="color:#7dd3fc">VOS · '+CARS[S.car].name+(S.livery?' · <span class="liveryTag">'+S.livery+'</span>':'')+'</span>'+carSVG(S.car,210);
@@ -696,12 +884,20 @@ function startCustomRace(spec){ /* spec: {kind, rivalName, opp, track, bumps, we
 function endCustomRace(won,reason){var spec=R.custom;var total=0,plata=0,extra="";
  if(spec.kind==="sec"&&spec.id==="entrega"&&won&&R.t>=8){won=false;reason="Tardaste "+R.t.toFixed(2)+" s — más de 8 s, el paquete llegó tarde.";}
  S.boxes.racesToday++;
- if(spec.kind==="clan"){
+ if(spec.kind==="mia"){
+   S.tires=Math.max(0,S.tires-2);
+   if(won){total=1000;S.wins++;S.osaka.mia[spec.mission]=true;addFriend("kai",10);
+     extra+='<div class="kv"><span>🔍 Pista de Mía</span><b>'+spec.clue+'</b></div>';
+     if(S.osaka.mia.templo&&S.osaka.mia.hospital&&S.osaka.mia.puerto&&!S.osaka.mia.done){S.osaka.mia.done=true;if(S.owned.indexOf("DRAGON_FANTASMA_ESCONDIDA")<0){S.owned.push("DRAGON_FANTASMA_ESCONDIDA");S.spent.DRAGON_FANTASMA_ESCONDIDA=0;}extra+='<div class="kv"><span style="color:var(--gold)">🚗 ¡DRAGON S - LA FANTASMA ESCONDIDA!</span><b style="color:var(--gold)">El auto de Mía estaba escondido en Kioto. Es tuyo.</b></div>';}
+   }else{S.losses++;}
+   extra+='<div class="kv"><span>Buscar a Mía</span><b>Gomas −2% · Kai te acompaña · Mía no aparece en Cap. 2</b></div>';
+ }else if(spec.kind==="clan"){
    S.tires=Math.max(0,S.tires-6);S.clan.doneToday++;S.crew+=2;
-   if(won){total=Math.round(spec.prize*DIFFM[S.diff]);S.wins++;S.exp+=20;S.clan.pacoWins++;
+   if(won){total=Math.round(spec.prize*DIFFM[S.diff]*(S.osaka.garages.nagoya?1.15:1));S.wins++;S.exp+=20;S.clan.pacoWins++;addFame(2);
      if(S.clan.pacoWins>=3&&S.decor.indexOf("Dibujo del hijo de Paco")<0){S.decor.push("Dibujo del hijo de Paco");extra+='<div class="kv"><span>🎨 Decoración</span><b>¡Dibujo del hijo de Paco desbloqueado (gratis) para tu Garaje!</b></div>';}
      /* 30% policía — nunca 2 veces el mismo día si ya te atraparon */
-     var policeRoll=S.police.capturesToday===0&&Math.random()<0.30;
+     var pChance=0.30*(S.osaka.tunes.escape==="Silencioso"?0.9:S.osaka.tunes.escape==="Bestia"?1.1:1);
+     var policeRoll=S.police.capturesToday===0&&Math.random()<pChance;
      if(policeRoll){S.pendingPolice=true;extra+='<div class="kv"><span style="color:#f87171">🚨 ¡POLICÍA!</span><b style="color:#f87171">Te vieron salir de la clandestina. ¡Tenés que escapar!</b></div>';}
    }else{S.losses++;}
    extra+='<div class="kv"><span>Desgaste clandestina</span><b>Gomas −6% · Los sponsors no pagan · Cuenta como 2 carreras de Crew</b></div>';
@@ -752,7 +948,7 @@ function startPolicePursuit(){if(S.police.capturesToday>=1){toast("La policía y
  document.getElementById("shiftNitroBtn").style.display="inline-flex";
  document.getElementById("shiftSurrender").style.display="inline-flex";
  document.getElementById("shiftTimer").style.display="inline";
- PG={kind:"police",needle:10,dir:1,perfect:0,nitro:false,time:10,over:false};
+ PG={kind:"police",needle:10,dir:1,perfect:0,nitro:false,time:policePursuitTime(),over:false};
  document.getElementById("shiftProg").textContent="Cambios perfectos seguidos: 0/3 · Nitro: NO";
  document.getElementById("shiftMsg2").textContent="La sirena suena: WIIU WIIU 🚔 · El patrullero viene atrás";
  var pf=document.getElementById("policeFlash");if(pf)pf.style.display="none";
@@ -774,7 +970,7 @@ function shiftGameNitro(){if(!PG||PG.over)return;if(PG.kind!=="police")return;PG
  document.getElementById("shiftProg").textContent="Cambios perfectos seguidos: "+PG.perfect+"/3 · Nitro: SÍ ✅";
  if(PG.perfect>=3)return policeEscaped();}
 function shiftGameSurrender(){if(!PG||PG.over)return;if(PG.kind==="police")policeCaught("Te entregaste. Manos arriba.");else{PG.over=true;show("s-sec");toast("Saliste del reto");}}
-function policeEscaped(){if(!PG||PG.over)return;PG.over=true;S.police.escapes++;S.police.streak++;
+function policeEscaped(){if(!PG||PG.over)return;PG.over=true;S.police.escapes++;S.police.streak++;addFame(5);
  var msg="🚔 ¡ESCAPASTE DE LA POLICÍA! Racha de escapes: "+S.police.streak;
  if(S.police.streak>=5&&S.title!=="REY DE LA CALLE"){S.title="REY DE LA CALLE";S.items.cajaAzul=true;msg+=" 👑 ¡TÍTULO REY DE LA CALLE + CAJA AZUL!";}
  save();syncTop();
@@ -803,8 +999,8 @@ function policeCaught(reason){if(!PG||PG.over)return;PG.over=true;S.police.captu
  show("s-result");syncTop();}
 function payBail(cur,bail){if(cur==="oro"){if(S.oro<bail)return toast("No tenés ese Oro");S.oro-=bail;}else{if(S.plata<bail)return toast("No tenés esa Plata");S.plata-=bail;}
  S.tires=Math.max(0,S.tires-20);S.motor=Math.max(5,S.motor-20);save();syncTop();show("s-menu");toast("💰 Pagaste la fianza — recuperaste tu "+S.car+" (−20% gomas, −20% motor)");}
-function skipRaceDay(){S.police.noRaceDay=S.day;save();show("s-menu");toast("🚫 Hoy no podés correr. Tu auto de jefe sigue siendo tuyo.");}
-function loseCarToPolice(){var lost=S.car;if(CARS[lost]&&CARS[lost].boss){toast("🔒 Un auto de jefe nunca se pierde — pagá la fianza o quedate sin correr");return;}
+function skipRaceDay(){S.police.noRaceDay=S.day;losePhoneForDay();save();show("s-menu");toast("🚫 Hoy no podés correr. Tu auto de jefe sigue siendo tuyo.");}
+function loseCarToPolice(){var lost=S.car;if(CARS[lost]&&CARS[lost].boss){toast("🔒 Un auto de jefe nunca se pierde — pagá la fianza o quedate sin correr");return;}losePhoneForDay();
  S.policeTaken=lost;S.owned.splice(S.owned.indexOf(lost),1);delete S.spent[lost];
  if(S.owned.length===0){S.owned.push("FENIX");S.car="FENIX";S.tires=25;S.motor=40;S.spent.FENIX=0;save();syncTop();show("s-menu");toast("💔 Perdiste tu "+lost+". Tío Joe te dio un FENIX chocado (N1) para que no te quedes a pata.");}
  else{S.car=S.owned[0];save();syncTop();show("s-menu");toast("💔 La policía se llevó tu "+lost+". Te queda "+S.car+".");}}
@@ -838,7 +1034,7 @@ function renderSponsors(){dailyReset();if(!S.sponsors.offers.length)genSponsorOf
  el.innerHTML=S.sponsors.offers.map(function(o,i){var act=S.sponsors.active&&S.sponsors.active.brand===o.brand;
   return '<div class="card" style="'+(act?"border-color:var(--gold)":"")+'"><h3>'+(o.brand==="NEON COLA"?"🥤 ":o.brand==="TURBO MAX"?"🌀 ":o.brand==="GOMAS FLECHA"?"🛞 ":o.brand==="TALLER JOE"?"🔧 ":"🍕 ")+o.brand+(o.premium?" 👑 PREMIUM":"")+'</h3><p class="small">'+o.goal+'</p><b style="color:var(--gold)">Premio: '+o.rewardTxt+'</b>'+(act?'<p style="color:var(--gold)"><b>✅ ACTIVO · Progreso '+S.sponsors.progress+'/'+o.need+' · Vence día '+S.sponsors.deadlineDay+'</b></p><p class="small">Su logo está en tu auto (Livery). +20% likes en Car Meet.</p>':'<button class="btn gold" style="margin-top:8px" onclick="activateSponsor('+i+')">ACTIVAR</button>')+'</div>';}).join("");
  var act2=S.sponsors.active;var sub=document.querySelector("#s-sponsor .small");if(sub)sub.textContent=act2?("Activo: "+act2.brand+" · "+S.sponsors.progress+"/"+act2.need+" · vence día "+S.sponsors.deadlineDay+" (7 días o se va sin pagar)"):"Solo 1 activo a la vez. Poné su logo en tu auto (Livery) para cobrar. En clandestinas no pagan. Reputación: "+S.rep+"/10 — a 10, sponsors PREMIUM.";}
-function activateSponsor(i){if(S.sponsors.active){toast("Ya tenés un sponsor activo — terminá ese primero");return;}var o=S.sponsors.offers[i];if(!o)return;
+function activateSponsor(i){if(S.sponsors.active){toast("Ya tenés un sponsor activo — terminá ese primero");return;}if(S.osaka.unlocked&&S.osaka.fame<20){toast("⭐ Tu fama es "+S.osaka.fame+"/100 — ningún sponsor te quiere. Ganá carreras, mostrate en Car Meet y escapá de la policía.");return;}var o=S.sponsors.offers[i];if(!o)return;
  S.sponsors.active=o;S.sponsors.progress=0;S.sponsors.deadlineDay=S.day+7;S.livery=o.brand;S.sponsor=o.brand;S.tut.sponsor=true;save();syncTop();renderSponsors();toast("🤝 Sponsor "+o.brand+" activo ✅ · Logo en tu auto · 7 días");}
 function sponsorProgress(won){var a=S.sponsors.active;if(!a||!won)return;
  if(a.brand==="NEON COLA")S.sponsors.progress++;
@@ -846,7 +1042,7 @@ function sponsorProgress(won){var a=S.sponsors.active;if(!a||!won)return;
  if(a.brand==="TURBO MAX")S.sponsors.progress++;
  if(S.sponsors.progress>=a.need)completeSponsor();}
 function completeSponsor(){var a=S.sponsors.active;if(!a)return;
- if(a.rewardOro)S.oro+=a.rewardOro;
+ if(a.rewardOro)S.oro+=Math.round(a.rewardOro*(S.osaka.fame>=80?1.2:1));
  if(a.brand==="TURBO MAX"){S.items.turboN3=true;S.turbo=100;}
  S.rep=Math.min(20,S.rep+1);toast("🤝 ¡SPONSOR COMPLETADO! "+a.brand+" te pagó: "+a.rewardTxt+" · Reputación "+S.rep);
  S.sponsors.active=null;S.livery=null;S.sponsor="NEON COLA";S.sponsors.progress=0;save();syncTop();}
@@ -896,6 +1092,7 @@ function openBox(tier){dailyReset();var b=BOXES[tier];if(!b)return;
    else{S.items[key]=true;line="✨ ¡"+p.amt+"!";}}
   if(isBig)big=line;lines.push((isBig?"🌟 GRAN PREMIO: ":"· ")+line);});
  S.boxes.opened[tier]=(S.boxes.opened[tier]||0)+1;
+ if(tier==="DORADA"&&S.osaka.unlocked&&S.nivel>=15&&S.owned.indexOf("BIWA")<0){S.owned.push("BIWA");S.spent.BIWA=0;toast("🌊 ¡BIWA LAKE SAMURAI! Solo sale de la Caja Dorada Cap. 2 en Nv 15+");}
  save();syncTop();renderBoxes();
  var res=document.getElementById("boxResult");
  if(res){res.innerHTML='<b>'+b.label+' — se abrió con sacudida y luz ✨</b><p>'+lines.join("<br>")+'</p><p class="small" style="color:var(--gold)">'+big+'</p>';res.classList.add("boxGlow");setTimeout(function(){res.classList.remove("boxGlow")},2500);}
@@ -914,9 +1111,11 @@ function renderMeet(){var el=document.getElementById("meetCard");if(!el)return;
  if(r&&S.meet.lastLikes)r.innerHTML='<b>Último meet</b><p>'+S.meet.lastLikes+' likes · +'+S.meet.lastOro+' Oro</p>';}
 function doCarMeet(){if(S.meet.shownDay===S.day){toast("Ya mostraste el auto hoy — volvé mañana 📸");return;}
  var likes=100+Math.floor(Math.random()*901);
+ likes=Math.round(likes*(1+phoneStats().meet+(S.osaka.clothes.indexOf("Gorra STUDIO FURUKAWA")>=0?0.05:0)+(S.osaka.tunes.escape==="Bestia"?0.10:0)+(S.osaka.upgrades.neonPiso?0.05:0)));
+ addFame(3);
  if(S.livery)likes=Math.round(likes*1.2);
  if(S.car==="ZENITH"||S.car==="ZENITH_LEYENDA")likes*=2;
- var oro=likes;if(S.garageLv>=5)oro=Math.round(oro*1.25);
+ var oro=likes;if(S.garageLv>=5)oro=Math.round(oro*1.25);if(S.osaka.clothes.indexOf("Chaqueta de corredor")>=0)oro=Math.round(oro*1.05);
  S.meet.shownDay=S.day;S.meet.lastLikes=likes;S.meet.lastOro=oro;S.meet.likes+=likes;S.oro+=oro;
  if(likes>=600&&S.sponsors.active&&S.sponsors.active.brand==="PIZZA RÁPIDA"){S.sponsors.progress=1;completeSponsor();}
  save();syncTop();renderMeet();
@@ -1002,8 +1201,141 @@ function cambioPerfectoWon(){if(!PG||PG.over)return;PG.over=true;S.tires=Math.ma
 /* ---- FOTO / REPLAY ---- */
 function openPhoto(caption){S.lastPhoto={car:S.car,caption:caption||"CARRERA",date:new Date().toLocaleDateString("es-UY")};save();
  document.getElementById("photoCaption").textContent="📸 "+(caption||"FOTO / REPLAY");
- document.getElementById("photoCard").innerHTML='<div class="small">'+CARS[S.car].type+' · '+CARS[S.car].hp+' HP · '+S.lastPhoto.date+'</div><div class="center">'+carSVG(S.car,320)+'</div><b style="font-size:24px">'+S.car+'</b><p><b>'+caption+'</b></p><p class="small">Corredor: '+S.name+' · Nivel '+S.nivel+' · Victorias '+S.wins+'</p>';
+ document.getElementById("photoCard").innerHTML='<div class="small">'+CARS[S.car].type+' · '+CARS[S.car].hp+' HP · '+S.lastPhoto.date+'</div><div class="center">'+carSVG(S.car,320)+'</div><b style="font-size:24px">'+S.car+'</b><p><b>'+caption+'</b></p>'+(phoneStats().caption?'<p class="small">📝 Pie de foto: “'+S.car+' en '+(caption||"la pista")+' — STUDIO FURUKAWA”</p>':"")+(S.osaka.pet==="dog"?'<p class="small">🐶 Tu perro sale en la foto, ladrando a la cámara</p>':S.osaka.pet==="cat"?'<p class="small">🐱 Tu gato sale en la foto, sobre el capot</p>':"")+'<p class="small">Corredor: '+S.name+' · Nivel '+S.nivel+' · Victorias '+S.wins+'</p>';
  show("s-photo");}
+
+/* ================= FASE 3 — CAPÍTULO 2: OSAKA ================= */
+var RIVALS2=[
+ {id:"yuki",n:1,name:"YUKI — La Reina de Osaka",age:28,car:"TIGRE_REINA",opp:58,series:1,oro:8000,item:"",itemKey:"",bossCar:"TIGRE_REINA",cap:6,cap2:true,quote:"“Osaka es mío. Dotonbori, de noche, más.”",prize:"8.000 Oro + TIGRE - LA REINA DE OSAKA",races:[{track:"Osaka Noche Dotonbori",bumps:4,weather:"Noche",police:true}]},
+ {id:"ryu",n:2,name:"RYU — El Ex Policía",age:35,car:"CONDOR_EXPOLICIA",opp:60,series:2,oro:10000,item:"",itemKey:"",bossCar:"CONDOR_EXPOLICIA",cap:6,cap2:true,quote:"“Yo ponía las multas. Ahora las cobro en la pista.”",prize:"10.000 Oro + CÓNDOR - EL EX POLICÍA",races:[{track:"Osaka Puerto",bumps:3,weather:"Día"},{track:"Osaka Noche Dotonbori",bumps:4,weather:"Noche",police:true}]},
+ {id:"hana",n:3,name:"HANA — La Silenciosa",age:22,car:"FENIX_SILENCIOSA",opp:62,series:2,oro:12000,item:"",itemKey:"",bossCar:"FENIX_SILENCIOSA",cap:6,cap2:true,quote:"“…”",prize:"12.000 Oro + FENIX - LA SILENCIOSA",races:[{track:"Kioto Templo",bumps:0,weather:"Día"},{track:"Kioto Templo",bumps:0,weather:"Día"}]},
+ {id:"kenji",n:4,name:"KENJI — El Mecánico Loco",age:40,car:"LEON_LOCO",opp:64,series:3,oro:14000,item:"",itemKey:"",bossCar:"LEON_LOCO",cap:6,cap2:true,quote:"“¡Mi motor escupe fuego! ¡Y tus gomas también!”",prize:"14.000 Oro + LEÓN - EL LOCO",races:[{track:"Nagoya Puerto",bumps:2,weather:"Día"},{track:"Nagoya Puerto",bumps:2,weather:"Día"},{track:"Nagoya Fábrica",bumps:3,weather:"Día",motor100:true}]},
+ {id:"aiko",n:5,name:"AIKO — La Doctora",age:30,car:"DRAGON_DOCTORA",opp:66,series:3,oro:16000,item:"",itemKey:"",bossCar:"DRAGON_DOCTORA",cap:6,cap2:true,quote:"“Te reviso el motor… y a vos también.”",prize:"16.000 Oro + DRAGON S - LA DOCTORA",races:[{track:"Kobe Hospital",bumps:0,weather:"Día"},{track:"Kobe Hospital",bumps:0,weather:"Día"},{track:"Kobe Hospital",bumps:0,weather:"Lluvia"}]},
+ {id:"taro",n:6,name:"TARO — El Gigante",age:32,car:"FALCON_GIGANTE",opp:68,series:4,needAll:true,oro:20000,item:"",itemKey:"",bossCar:"FALCON_GIGANTE",cap:9,cap2:true,quote:"“Cinco baches. Cuatro carreras. Un solo gigante.”",prize:"20.000 Oro + FALCON GT - EL GIGANTE · 4-0 perfecto = KOBE BEEF BULL",races:[{track:"Osaka Mercado",bumps:5,weather:"Día"},{track:"Osaka Mercado",bumps:5,weather:"Día"},{track:"Osaka Mercado",bumps:5,weather:"Noche"},{track:"Osaka Mercado",bumps:5,weather:"Tormenta"}]},
+ {id:"sora",n:7,name:"SORA — La Fantasma de Kioto",age:24,car:"HALCON_FANTASMA_KIOTO",opp:70,series:4,oro:22000,item:"",itemKey:"",bossCar:"HALCON_FANTASMA_KIOTO",cap:9,cap2:true,quote:"“Mía es mi prima. Yo sé dónde estuvo… pero no te lo voy a decir.”",prize:"22.000 Oro + HALCÓN - LA FANTASMA DE KIOTO",races:[{track:"Kioto Noche",bumps:0,weather:"Día"},{track:"Kioto Noche",bumps:0,weather:"Día"},{track:"Kioto Noche",bumps:0,weather:"Noche · Lluvia"},{track:"Kioto Noche",bumps:0,weather:"Noche · Lluvia"}]},
+ {id:"daiki",n:8,name:"DAIKI — El Hijo del Fantasma",age:19,car:"SAMURAI_HIJO",opp:72,series:5,oro:25000,item:"",itemKey:"",bossCar:"SAMURAI_HIJO",cap:9,cap2:true,quote:"“Mi viejo es el Rey de Osaka. Yo voy a ser más.”",prize:"25.000 Oro + SAMURAI R34 - EL HIJO",races:[{track:"Nagoya Puerto",bumps:2,weather:"Día"},{track:"Nagoya Puerto",bumps:2,weather:"Día"},{track:"Nagoya Fábrica",bumps:3,weather:"Día"},{track:"Osaka Noche Dotonbori",bumps:4,weather:"Noche",police:true},{track:"Osaka Noche Dotonbori",bumps:4,weather:"Noche",police:true}]},
+ {id:"sofia2",n:9,name:"SOFÍA V2 — La Ingeniera V2",age:33,car:"HALCON_INGENIERA_V2",opp:74,series:5,oro:30000,item:"",itemKey:"",bossCar:"HALCON_INGENIERA_V2",cap:9,cap2:true,quote:"“Este HALCÓN es otro auto, no el de Tokio. Motor al 100%, siempre.”",prize:"30.000 Oro + HALCÓN - LA INGENIERA V2 (auto distinto al de Cap. 1)",races:[{track:"Kioto Taller",bumps:0,weather:"Día"},{track:"Kioto Taller",bumps:0,weather:"Día"},{track:"Kioto Taller",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Noche",motor100:true}]},
+ {id:"fantasma2",n:10,name:"JEFE EL FANTASMA V2 — El Rey de Osaka",age:45,car:"CABALLO_REY_OSAKA",opp:78,series:5,oro:50000,item:"",itemKey:"",bossCar:"CABALLO_REY_OSAKA",cap:10,cap2:true,quote:"“Tres años esperando. El Rey de Osaka no pierde dos veces.”",prize:"50.000 Oro + CABALLO NEGRO V2 - EL REY DE OSAKA",races:[{track:"Estadio Osaka Final",bumps:0,weather:"Noche"},{track:"Estadio Osaka Final",bumps:0,weather:"Noche"},{track:"Estadio Osaka Final",bumps:0,weather:"Noche"},{track:"Estadio Osaka Final",bumps:0,weather:"Noche"},{track:"Estadio Osaka Final",bumps:0,weather:"Noche · Lluvia",police:true}]},
+ {id:"luciaT",n:11,name:"SECRET BOSS LUCÍA — La Traidora",age:28,car:"TIGRE_TRAIDORA",opp:76,series:3,oro:5000,item:"",itemKey:"",bossCar:"TIGRE_TRAIDORA",cap:10,cap2:true,secret:true,quote:"“Me vendiste vos primero. Ahora cobro.”",prize:"Recuperás tus 5.000 Oro + TIGRE - LA TRAIDORA",races:[{track:"Osaka Noche Dotonbori",bumps:4,weather:"Noche"},{track:"Osaka Noche Dotonbori",bumps:4,weather:"Noche"},{track:"Osaka Noche Dotonbori",bumps:4,weather:"Noche",police:true}]}
+];
+var CAP2_BOSS=["TIGRE_REINA","CONDOR_EXPOLICIA","FENIX_SILENCIOSA","LEON_LOCO","DRAGON_DOCTORA","FALCON_GIGANTE","HALCON_FANTASMA_KIOTO","SAMURAI_HIJO","HALCON_INGENIERA_V2","CABALLO_REY_OSAKA","TIGRE_TRAIDORA","TIGRE_PERDONADA","DRAGON_FANTASMA_ESCONDIDA"];
+function bossCount2(){return CAP2_BOSS.filter(function(k){return S.owned.indexOf(k)>=0;}).length;}
+function cap2Unlocked(){return !!(S.osaka&&S.osaka.unlocked);}
+function cap2RivalAvailable(r){if(r.secret)return S.osaka.lucia.choice==="no";return true;}
+var PHONES=[
+ {id:"FLIP_OSAKA",name:"FLIP OSAKA",cost:5000,bil:0,desc:"Aviso de policía 1 s antes · Aviso de baches 50 m antes"},
+ {id:"TOUCH_KANSAI",name:"TOUCH KANSAI",cost:12000,bil:0,desc:"Policía 2 s · Baches 100 m · Car Meet +10% likes"},
+ {id:"PRO_NAGOYA",name:"PRO NAGOYA",cost:25000,bil:5,desc:"Policía 3 s · Baches 100 m · Foto con pie · Clima exacto en Dyno"},
+ {id:"LEYENDA_STUDIO",name:"LEYENDA STUDIO",cost:50000,bil:10,desc:"Todo lo anterior · Car Meet +25% likes · Policía 2 s más lenta en clandestinas · Requiere Nv 30 + ganarle a Fantasma V2"}];
+function phoneStats(){var p=S.osaka.phone;var m={FLIP:{policeWarn:0,bumpWarn:0,meet:0,weather:false,caption:false},FLIP_OSAKA:{policeWarn:1,bumpWarn:50,meet:0,weather:false,caption:false},TOUCH_KANSAI:{policeWarn:2,bumpWarn:100,meet:0.10,weather:false,caption:false},PRO_NAGOYA:{policeWarn:3,bumpWarn:100,meet:0,weather:true,caption:true},LEYENDA_STUDIO:{policeWarn:3,bumpWarn:100,meet:0.25,weather:true,caption:true}};return m[p]||m.FLIP;}
+function phoneName(){var p=PHONES.filter(function(x){return x.id===S.osaka.phone;})[0];return p?p.name:"FLIP (de tapita, rayado)";}
+function policePursuitTime(){var t=10+phoneStats().policeWarn;if(S.osaka.pet==="dog")t+=1;if(S.osaka.phone==="LEYENDA_STUDIO")t+=2;if(S.osaka.lastTyphoon)t+=2;if(S.osaka.upgrades.blindaje)t+=2;return t;}
+function greenZone(){if(R&&R.cfg&&R.cfg.typhoon)return[60,68];if(S.osaka.upgrades.cajaInteligente)return[50,75];return[55,72];}
+function losePhoneForDay(){if(!S.osaka.phone||S.osaka.phone==="FLIP")return;S.osaka.phoneBefore=S.osaka.phone;S.osaka.phone="FLIP";S.osaka.phoneLost=true;S.osaka.phoneLostUntil=S.day+1;save();toast("📱 Perdiste el celular por 1 día — volvés al de tapita rayado");}
+function osakaRaceBonus(cfg){var m=1;var t=(cfg&&cfg.track)||"";if(t.indexOf("Osaka")>=0&&S.osaka.garages.osaka)m*=1.10;if(t.indexOf("Nagoya")>=0&&S.osaka.garages.nagoya)m*=1.15;return m;}
+function addFame(n){S.osaka.fame=Math.max(0,Math.min(100,(S.osaka.fame||0)+n));}
+function addFriend(id,n){S.osaka.friendship[id]=Math.max(0,Math.min(100,(S.osaka.friendship[id]||0)+n));}
+function friendDiscount(){var vals=Object.keys(S.osaka.friendship).map(function(k){return S.osaka.friendship[k];});return vals.some(function(v){return v>=80;})?0.9:1;}
+function isOsakaTrack(t){return /Osaka|Kioto|Nagoya|Kobe/.test(t||"");}
+/* ---- Salto temporal / puerta de Cap. 2 ---- */
+function openOsaka(){if(!cap2Unlocked()){toast("🔒 Cap. 2 OSAKA se desbloquea ganándole a EL FANTASMA en Cap. 1");return;}if(!S.osaka.timeskipSeen){show("s-timeskip");return;}show("s-osaka");renderOsaka();}
+function acceptTimeskip(){S.osaka.timeskipSeen=true;S.tireType="SLICK";S.tires=100;S.osaka.lucia.rigged=true;save();addMsg("Lucía","Volvé. Osaka te necesita.",{});addMsg("Tío Joe","Ojo con las gomas que te den en Osaka, pibe. Si tienen una rayita roja, están trucadas.",{});show("s-osaka");renderOsaka();toast("🌆 ¡Bienvenido a Osaka! Lucía te dejó unas gomas SLICK…");}
+function openRaceSelect2(){if(!cap2Unlocked()){toast("🔒 Cap. 2 OSAKA se desbloquea ganándole a EL FANTASMA");return;}
+ var m2=document.getElementById("modeSw2");if(m2)m2.innerHTML=["AUTO","SEMI","MANUAL"].map(function(m){return '<button data-m="'+m+'" class="'+(S.mode===m?"on":"")+'" onclick="S.mode=\''+m+'\';save();openRaceSelect2()">'+m+'</button>'}).join("");
+ document.getElementById("rivalGrid2").innerHTML=RIVALS2.map(function(r,i){var prev=i>0?RIVALS2[i-1]:null;var seqLocked=prev&&!S.beaten[prev.id];var capLocked=r.n>DIFFCAP[S.diff];var legLocked=r.legendOnly&&S.diff!=="LEYENDA";var avail=cap2RivalAvailable(r);var locked=seqLocked||capLocked||legLocked||!avail;var ser=(S.series&&S.series.rival===r.id)?S.series:null;
+ var lockMsg=!avail?(r.secret?"🔒 JEFA SECRETA — solo aparece si NO perdonaste a Lucía":""):(legLocked?"🔒 SOLO en dificultad LEYENDA":capLocked?("🔒 En "+S.diff+" solo llegás hasta Jefe "+DIFFCAP[S.diff]):seqLocked?("🔒 Ganale a "+prev.name+" primero"):"");
+ var racesHtml=r.races.map(function(rc,idx){return "<div class='kv'><span>Carrera "+(idx+1)+"</span><b>"+rc.track+" · "+rc.weather+(rc.bumps?" · "+rc.bumps+" baches":" · Lisa")+(rc.manual?" · SOLO MANUAL":"")+(rc.motor100?" · Motor al 100%":"")+(rc.police?" · 🚨 CLANDESTINA CON POLICÍA":"")+"</b></div>"}).join("");
+ var serHtml=ser?("<p style='color:var(--gold)'><b>📊 Serie en curso: "+ser.wins+"–"+ser.losses+" · faltan "+(seriesNeed(r)-ser.wins)+" victoria(s) · próxima: carrera "+(ser.wins+ser.losses+1)+"</b></p>"):"";
+ var beatenHtml=S.beaten[r.id]?'<p style="color:#22c55e"><b>✔ YA LE GANASTE — su auto es tuyo</b> · Si le volvés a ganar, te llevás 5.000 Oro en vez del auto</p>':"";
+ return '<div class="card" style="'+(locked?"opacity:.6":"")+(r.secret?";border-color:#f87171":"")+'"><b style="font-size:18px">'+(r.secret?"🔒 ":"")+'JEFE '+r.n+' · '+r.name+'</b> <span class="pill">'+r.age+' años</span><p class="small">Auto: '+CARS[r.car].name+' · Serie: '+r.series+' carrera(s) · Gana quien llegue a '+seriesNeed(r)+' victorias · Si perdés la serie, empezás de cero</p><p>'+r.quote+'</p>'+racesHtml+serHtml+beatenHtml+'<p class="small">🏆 '+r.prize+'</p>'+(lockMsg?'<p style="color:#f87171"><b>'+lockMsg+'</b></p>':"")+'<button class="btn orange" '+(locked?"disabled":"")+' onclick="startRace(\''+r.id+'\')">'+(ser?"▶ CONTINUAR SERIE — CARRERA "+(ser.wins+ser.losses+1):"🏁 CORRER VS "+CARS[r.car].name)+'</button></div>'}).join("");show("s-select2");}
+/* ---- Hub Osaka ---- */
+function renderOsaka(){var el=document.getElementById("osakaBody");if(!el)return;
+ var f=S.osaka.friendship;var fr=["yuki","ryu","hana","kenji","aiko","taro","sora","daiki","sofia2"].map(function(id){var r=RIVALS2.filter(function(x){return x.id===id;})[0];var v=f[id]||0;return '<div class="kv"><span>🤝 '+r.name.split(" — ")[0]+' · Amistad '+v+'/100'+(v>=80?" · 💛 Descuentos + misiones secretas":v<=20?" · 😠 No te da misiones":"")+'</span><button class="btn ghost" style="width:auto" onclick="helpFriend(\''+id+'\')">AYUDAR (+10)</button></div>'}).join("");
+ var miaDone=(S.osaka.mia.templo?1:0)+(S.osaka.mia.hospital?1:0)+(S.osaka.mia.puerto?1:0);
+ el.innerHTML='<div class="grid g2">'
+ +'<div class="card"><h3>🌆 Tu Osaka</h3><div class="kv"><span>📱 Celular</span><b>'+phoneName()+(S.osaka.phoneLost?" · ⚠️ PERDIDO hasta día "+S.osaka.phoneLostUntil:"")+'</b></div><div class="kv"><span>⭐ Fama</span><b>'+S.osaka.fame+'/100'+(S.osaka.fame>=80?" · Sponsors pagan +20%":S.osaka.fame<20?" · Sponsors no te quieren":"")+'</b></div><div class="kv"><span>🏆 Jefes Cap. 2</span><b>'+bossCount2()+'/11 · Colección total '+bossCount()+'/23</b></div><div class="kv"><span>🎵 Música</span><b>'+S.osaka.music+'</b></div><div class="kv"><span>🐾 Mascota</span><b>'+(S.osaka.pet==="dog"?"🐶 Perro — avisa de la policía 1 s antes: GUAF":S.osaka.pet==="cat"?"🐱 Gato — avisa de baches 1 s antes: MIAU":"Ninguna")+'</b></div><div class="kv"><span>👕 Ropa</span><b>'+(S.osaka.clothes.length?S.osaka.clothes.join(" · "):"Nada")+'</b></div><div class="kv"><span>🍜 Comida activa</span><b>'+(S.osaka.food.type||"Ninguna")+'</b></div></div>'
+ +'<div class="card"><h3>🤝 Amistad</h3>'+fr+'<p class="tiny">Ayudá a un personaje, ganale sin romperle el auto o visitá su bar. 80+ = descuentos y misiones secretas. 20− = no te da misiones.</p></div>'
+ +'<div class="card"><h3>🏠 Garajes Osaka</h3><div class="kv"><span>🌆 Garaje Osaka (sobre el bar de Lucía)</span><b>GRATIS · 10 autos · +10% Oro en Osaka</b></div><div class="kv"><span>⛩️ Garaje Kioto</span><b>'+(S.osaka.garages.kioto?"✔ TUYO · 8 autos · reparación 15% más barata":'<button class="btn lime" style="width:auto" onclick="buyGarageOsaka(\'kioto\')">COMPRAR · 8.000 Oro</button>')+'</b></div><div class="kv"><span>⚓ Garaje Nagoya Puerto</span><b>'+(S.osaka.garages.nagoya?"✔ TUYO · 12 autos · +15% Oro en Nagoya/clandestinas":'<button class="btn lime" style="width:auto" onclick="buyGarageOsaka(\'nagoya\')">COMPRAR · 12.000 Oro</button>')+'</b></div><button class="btn ghost" style="margin-top:8px" onclick="transportCar()">🚚 TRANSPORTAR AUTO ENTRE CIUDADES · 500 Oro</button><p class="tiny">Ciudad actual del garaje: '+S.osaka.garageCity+'</p></div>'
+ +'<div class="card"><h3>🎌 Festival de Osaka · 🍺 Bar de Lucía · 🔍 Mía</h3><div class="kv"><span>🎌 Festival (7 días)</span><b>'+(S.osaka.festival.earned?"✔ GANADO · WAKAYAMA ORANGE es tuyo":S.osaka.festival.active?("Día "+S.osaka.festival.day+"/7 · Progreso "+S.osaka.festival.progress+"/7 victorias en Osaka"):('<button class="btn gold" style="width:auto" onclick="startFestival()">EMPEZAR FESTIVAL</button>'))+'</b></div><div class="kv"><span>🍺 Bar de Lucía</span><b>'+(S.osaka.lucia.choice==="forgive"?('<button class="btn gold" style="width:auto" onclick="collectBarOro()">COBRAR 500 Oro/día</button>'):S.osaka.lucia.choice==="no"?"Lucía se unió a El Fantasma 😡":"Pendiente de tu decisión…")+'</b></div><div class="kv"><span>🔍 Buscar a Mía</span><b>'+miaDone+'/3 pistas'+(S.osaka.mia.done?" · ✔ Auto encontrado en Kioto":"")+'</b></div><div class="kv"><span>🎬 Final Cap. 2</span><b>'+(S.osaka.finale.done?"✔ COMPLETADO — 8 años de prisión…":"Ganale a EL FANTASMA V2 en el Estadio Osaka")+'</b></div>'+(S.osaka.finale.done?'<button class="btn gold" style="margin-top:8px" onclick="showFinale()">🎬 VER EL FINAL DE NUEVO</button>':"")+'</div>'
+ +'</div>';}
+function helpFriend(id){if((S.osaka.friendship[id]||0)>=100){toast("Ya sos su mejor amigo 💛");return;}addFriend(id,10);save();renderOsaka();toast("🤝 Ayudaste a "+id.toUpperCase()+" · Amistad +10");}
+function buyGarageOsaka(city){var cost=city==="kioto"?8000:12000;if(S.osaka.garages[city]){toast("Ya tenés ese garaje");return;}cost=Math.round(cost*friendDiscount());if(S.oro<cost){toast("Te falta Oro");return;}S.oro-=cost;S.osaka.garages[city]=true;save();syncTop();renderOsaka();toast("🏠 ¡Garaje "+city.toUpperCase()+" comprado!");}
+function transportCar(){if(S.oro<500){toast("Te falta Oro para el transporte");return;}S.oro-=500;S.osaka.garageCity=S.osaka.garageCity==="Osaka"?"Kioto":S.osaka.garageCity==="Kioto"?"Nagoya":"Osaka";save();syncTop();renderOsaka();toast("🚚 Auto transportado a "+S.osaka.garageCity+" · 500 Oro");}
+function collectBarOro(){if(S.osaka.lucia.choice!=="forgive"){toast("El bar no es tuyo — Lucía no te perdonó");return;}if(S.osaka.lucia.barDay===S.day){toast("Ya cobraste hoy en el bar 🍺");return;}S.osaka.lucia.barDay=S.day;S.oro+=500;save();syncTop();renderOsaka();toast("🍺 El bar de Lucía te pagó 500 Oro por hoy");}
+function startFestival(){if(S.osaka.festival.active){toast("El festival ya está en marcha 🎌");return;}if(S.osaka.festival.earned){toast("Ya ganaste el festival 🎌");return;}S.osaka.festival={active:true,day:1,progress:0,earned:false};save();renderOsaka();toast("🎌 ¡FESTIVAL DE OSAKA! 7 días · 7 victorias en Osaka = WAKAYAMA ORANGE 🍊");}
+/* ---- Tech Osaka ---- */
+function renderTech(){var g=document.getElementById("techGrid");if(!g)return;
+ g.innerHTML='<div class="card center"><div style="font-size:30px">📱</div><b>FLIP (de tapita, rayado)</b><p class="small">Tu celular actual si no tenés otro. Calcomanía de STUDIO FURUKAWA. Sin ventajas.</p><p class="small">'+(S.osaka.phone==="FLIP"?"✔ EN USO":"")+'</p></div>'
+ +PHONES.map(function(p){var own=S.osaka.phone===p.id;var locked=p.id==="LEYENDA_STUDIO"&&(S.nivel<30||!S.beaten.fantasma2);
+ return '<div class="card center" style="'+(own?"border-color:var(--gold)":"")+'"><div style="font-size:30px">📱</div><b>'+p.name+'</b><p class="small">'+p.desc+'</p><b style="color:var(--gold)">'+p.cost+' Oro'+(p.bil?" + "+p.bil+" 🎫":"")+'</b>'+(own?"<p style='color:var(--gold)'>✔ EN USO</p>":locked?'<p style="color:#f87171">🔒 Requiere Nv 30 + ganarle a Fantasma V2</p>':'<button class="btn sky" style="margin-top:8px" onclick="buyPhone(\''+p.id+'\')">COMPRAR</button>')+'</div>'}).join("");}
+function buyPhone(id){var p=PHONES.filter(function(x){return x.id===id;})[0];if(!p)return;
+ if(id==="LEYENDA_STUDIO"&&(S.nivel<30||!S.beaten.fantasma2)){toast("🔒 LEYENDA STUDIO requiere Nv 30 + ganarle a Fantasma V2");return;}
+ var cost=Math.round(p.cost*friendDiscount());
+ if(S.oro<cost||S.billetes<p.bil){toast("Te falta Oro o Billetes");return;}
+ S.oro-=cost;S.billetes-=p.bil;S.osaka.phone=id;S.osaka.phoneLost=false;save();syncTop();renderTech();toast("📱 ¡"+p.name+" comprado! "+p.desc);}
+/* ---- Tiendas Osaka ---- */
+var OSAKA_UPGRADES=[
+ {key:"turboV2",name:"Turbo Doble V2",cost:6000,desc:"+8 de velocidad punta"},
+ {key:"nitroFrio",name:"Nitro Frío",cost:4500,desc:"El Nitro calienta la mitad (+5° en vez de +9°)"},
+ {key:"frenosCeramica",name:"Frenos de Cerámica",cost:5000,desc:"Los baches te sacan 40% menos tiempo"},
+ {key:"cajaInteligente",name:"Caja Inteligente",cost:7000,desc:"Zona verde más grande (50–75)"},
+ {key:"blindaje",name:"Blindaje Ligero",cost:5500,desc:"La policía tarda más en agarrarte (+2 s de escape)"},
+ {key:"neonPiso",name:"Luces Neón de Piso",cost:1500,desc:"+5% likes en Car Meet"}];
+function renderShops(){var el=document.getElementById("shopsBody");if(!el)return;
+ var up=OSAKA_UPGRADES.map(function(u){var own=S.osaka.upgrades[u.key];return '<div class="card center"><b>'+u.name+'</b><p class="small">'+u.desc+'</p><b style="color:var(--gold)">'+u.cost+' Oro</b>'+(own?"<p style='color:#22c55e'>✔ INSTALADO</p>":'<button class="btn teal" style="margin-top:8px" onclick="buyOsakaUpgrade(\''+u.key+'\')">COMPRAR</button>')+'</div>'}).join("");
+ var foods=[["Takoyaki",300,"+5% velocidad · 1 carrera"],["Ramen",400,"+10% vida del motor · 1 carrera"],["Pizza",500,"+10% Oro · 1 día"]].map(function(f){return '<div class="card center"><b>🍜 '+f[0]+'</b><p class="small">'+f[2]+'</p><b style="color:var(--gold)">'+f[1]+' Oro</b><button class="btn gold" style="margin-top:8px" onclick="buyFood(\''+f[0]+'\','+f[1]+')">COMER</button></div>'}).join("");
+ var pets=[["dog","🐶 Perro",3000,"Te avisa de la policía 1 s antes: ¡GUAF!"],["cat","🐱 Gato",2500,"Te avisa de los baches 1 s antes: ¡MIAU!"]].map(function(p){return '<div class="card center"><b>'+p[1]+'</b><p class="small">'+p[3]+'</p><b style="color:var(--gold)">'+p[2]+' Oro</b>'+(S.osaka.pet===p[0]?"<p style='color:#22c55e'>✔ TUYO · Se ve en Foto y Garaje</p>":'<button class="btn gold" style="margin-top:8px" onclick="buyPet(\''+p[0]+'\','+p[2]+')">ADOPTAR</button>')+'</div>'}).join("");
+ var clothes=[["Gorra STUDIO FURUKAWA",800,"+5% likes en fotos"],["Chaqueta de corredor",1500,"+5% Oro en Car Meet"],["Zapatillas de corredor",1200,"+5% velocidad de salida"]].map(function(c){return '<div class="card center"><b>👕 '+c[0]+'</b><p class="small">'+c[2]+'</p><b style="color:var(--gold)">'+c[1]+' Oro</b>'+(S.osaka.clothes.indexOf(c[0])>=0?"<p style='color:#22c55e'>✔ TUYA</p>":'<button class="btn gold" style="margin-top:8px" onclick="buyClothes(\''+c[0]+'\','+c[1]+')">COMPRAR</button>')+'</div>'}).join("");
+ var music=["Rock","Hip Hop","Lo-Fi"].map(function(m){return '<button class="btn '+(S.osaka.music===m?"gold":"ghost")+'" style="width:auto" onclick="setMusic(\''+m+'\')">🎵 '+m+'</button>'}).join("");
+ el.innerHTML='<h3>🔧 Motor Kansai — Mejoras nuevas</h3><div class="grid g3">'+up+'</div>'
+ +'<h3 style="margin-top:14px">🍜 Comida de Osaka</h3><div class="grid g3">'+foods+'</div>'
+ +'<h3 style="margin-top:14px">🐾 Mascotas Osaka</h3><div class="grid g2">'+pets+'</div>'
+ +'<h3 style="margin-top:14px">👕 Ropa Osaka</h3><div class="grid g3">'+clothes+'</div>'
+ +'<h3 style="margin-top:14px">🎵 Música Kansai — suena en Garaje, Taller y Menú</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+music+'</div>'
+ +'<h3 style="margin-top:14px">🎨 Estética Osaka · 🖤 Mercado Negro</h3><div class="grid g2"><div class="card center"><b>🔍 Detector de Rayita Roja</b><p class="small">Tío Joe te enseña a ver si una goma está trucada. Después de la traición, imprescindible.</p><b style="color:var(--gold)">500 Oro</b>'+(S.items.redStripe?"<p style='color:#22c55e'>✔ APRENDIDO</p>":'<button class="btn gold" style="margin-top:8px" onclick="buyOsakaItem(\'redStripe\',500)">APRENDER</button>')+'</div><div class="card center"><b>💨 Nitro Negro</b><p class="small">Del Mercado Negro. +10 de velocidad una carrera. Uso único por compra.</p><b style="color:var(--gold)">2.000 Oro</b><button class="btn gold" style="margin-top:8px" onclick="buyOsakaItem(\'nitroNegro\',2000)">COMPRAR</button></div></div>'
+ +'<p class="small" style="margin-top:10px">Tech Osaka (celulares) está en su propia pantalla: 📱 TECH OSAKA.</p>';}
+function buyOsakaUpgrade(key){var u=OSAKA_UPGRADES.filter(function(x){return x.key===key;})[0];if(!u||S.osaka.upgrades[key])return;var cost=Math.round(u.cost*friendDiscount());if(S.oro<cost){toast("Te falta Oro");return;}S.oro-=cost;S.osaka.upgrades[key]=true;save();syncTop();renderShops();toast("🔧 ¡"+u.name+" instalado! "+u.desc);}
+function buyFood(name,cost){if(S.oro<cost){toast("Te falta Oro");return;}S.oro-=cost;S.osaka.food={type:name,racesLeft:1,untilDay:name==="Pizza"?S.day:0};save();syncTop();renderShops();toast("🍜 ¡"+name+"! "+(name==="Takoyaki"?"+5% velocidad en tu próxima carrera":name==="Ramen"?"+10% vida del motor en tu próxima carrera":"+10% Oro por hoy"));}
+function buyPet(kind,cost){if(S.osaka.pet===kind){toast("Ya es tuyo 🐾");return;}if(S.oro<cost){toast("Te falta Oro");return;}S.oro-=cost;S.osaka.pet=kind;save();syncTop();renderShops();toast(kind==="dog"?"🐶 ¡Perro adoptado! Te avisa de la policía: ¡GUAF!":"🐱 ¡Gato adoptado! Te avisa de los baches: ¡MIAU!");}
+function buyClothes(name,cost){if(S.osaka.clothes.indexOf(name)>=0){toast("Ya la tenés");return;}if(S.oro<cost){toast("Te falta Oro");return;}S.oro-=cost;S.osaka.clothes.push(name);save();syncTop();renderShops();toast("👕 ¡"+name+" comprada!");}
+function setMusic(m){S.osaka.music=m;save();renderShops();toast("🎵 Sonando "+m+" en el Garaje, el Taller y el Menú");}
+function buyOsakaItem(key,cost){if(key==="redStripe"&&S.items.redStripe){toast("Ya aprendiste a ver la rayita roja");return;}if(S.oro<cost){toast("Te falta Oro");return;}S.oro-=cost;if(key==="redStripe"){S.items.redStripe=true;toast("🔍 ¡Aprendido! Ahora ves la rayita roja de las gomas trucadas");}else{S.items.nitroNegro=true;toast("💨 Nitro Negro comprado — Mercado Negro. +10 velocidad una carrera");}save();syncTop();renderShops();}
+/* ---- Tunes ---- */
+function renderTunes(){var el=document.getElementById("tunesBody");if(!el)return;
+ function opts(field,vals){return vals.map(function(v){return '<button class="btn '+(S.osaka.tunes[field]===v?"gold":"ghost")+'" style="width:auto" onclick="setTune(\''+field+'\',\''+v+'\')">'+v+'</button>'}).join("");}
+ el.innerHTML='<div class="card"><h3>📏 Altura</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+opts("altura",["Bajo","Normal","Alto"])+'</div><p class="small">Bajo: +3% velocidad en pista lisa · Alto: +3% en pista con baches</p></div>'
+ +'<div class="card" style="margin-top:12px"><h3>🌀 Dureza del Volante</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+opts("volante",["Suave","Normal","Duro"])+'</div><p class="small">Duro: los baches te sacan 10% menos tiempo</p></div>'
+ +'<div class="card" style="margin-top:12px"><h3>🔊 Sonido del Escape</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+opts("escape",["Silencioso","Ronco","Bestia"])+'</div><p class="small">Silencioso −10% chance de policía · Bestia +10% likes en Car Meet pero +10% chance de policía</p></div>'
+ +'<div class="card" style="margin-top:12px"><h3>💾 Presets</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn orange" style="width:auto" onclick="applyPreset(\'OSAKA\')">PRESET OSAKA</button><button class="btn teal" style="width:auto" onclick="applyPreset(\'KIOTO\')">PRESET KIOTO</button><button class="btn red" style="width:auto" onclick="applyPreset(\'CLANDESTINA\')">PRESET CLANDESTINA</button></div><p class="small">Preset actual: '+(S.osaka.tunes.preset||"ninguno")+'</p></div>';}
+function setTune(field,val){S.osaka.tunes[field]=val;S.osaka.tunes.preset=null;save();renderTunes();toast("⚙️ "+field+": "+val);}
+function applyPreset(name){var p={OSAKA:{altura:"Bajo",volante:"Duro",escape:"Ronco"},KIOTO:{altura:"Normal",volante:"Suave",escape:"Silencioso"},CLANDESTINA:{altura:"Alto",volante:"Normal",escape:"Silencioso"}}[name];if(!p)return;S.osaka.tunes.altura=p.altura;S.osaka.tunes.volante=p.volante;S.osaka.tunes.escape=p.escape;S.osaka.tunes.preset=name;save();renderTunes();toast("💾 PRESET "+name+" aplicado: "+p.altura+" · "+p.volante+" · "+p.escape);}
+/* ---- Pase S2 ---- */
+function bp2Tier(){return Math.min(30,Math.floor(S.osaka.bp2.xp/100)+1);}
+function bp2AddXp(n){S.osaka.bp2.xp+=n;save();}
+function bp2Reward(t){if(t===30)return{free:{car:"OSAKA_BAY",oro:0,txt:"🚗 OSAKA BAY VENOM — auto exclusivo S2, nunca vuelve"},gold:{oro:15000,txt:"+15.000 Oro"}};if(t%5===0)return{free:{oro:2500,txt:"+2.500 Oro"},gold:{oro:5000,txt:"+5.000 Oro"}};if(t%3===0)return{free:{item:"Turbo Doble V2",txt:"Turbo Doble V2"},gold:{item:"Nitro Frío",txt:"Nitro Frío"}};return{free:{oro:600,txt:"+600 Oro"},gold:{oro:1200,txt:"+1.200 Oro"}};}
+function renderBP2(){var tier=bp2Tier();var lt=document.getElementById("bp2LevelTxt");if(lt)lt.textContent="Nivel "+tier+"/30 · XP "+S.osaka.bp2.xp+" · Temporada 2 OSAKA";var gt=document.getElementById("bp2GoldTxt");if(gt)gt.textContent=S.osaka.bp2.gold?"👑 PASE GOLD ACTIVO":"Pase FREE";var f2=document.getElementById("bp2Fill2");if(f2)f2.style.width=(tier/30*100)+"%";var g=document.getElementById("bp2Grid");if(!g)return;var html="";for(var t=1;t<=30;t++){var r=bp2Reward(t);var unlocked=t<=tier;var cf=S.osaka.bp2.claimedF.indexOf(t)>=0;var cg=S.osaka.bp2.claimedG.indexOf(t)>=0;html+='<div class="card" style="'+(unlocked?"":"opacity:.55")+'"><b>Nivel '+t+'</b><p class="small">FREE: '+r.free.txt+'</p>'+(S.osaka.bp2.gold?'<p class="small" style="color:var(--gold)">GOLD: '+r.gold.txt+'</p>':"")+(unlocked?(cf?"<p style='color:#22c55e'>✔ FREE reclamado</p>":'<button class="btn gold" onclick="claimBP2('+t+',false)">RECLAMAR FREE</button>'):"<p class='tiny'>🔒 Llegá al nivel "+t+"</p>")+(S.osaka.bp2.gold&&unlocked?(cg?"<p style='color:#22c55e'>✔ GOLD reclamado</p>":'<button class="btn gold" style="margin-top:6px" onclick="claimBP2('+t+',true)">RECLAMAR GOLD</button>'):"")+'</div>';}g.innerHTML=html;}
+function claimBP2(t,gold){var tier=bp2Tier();if(t>tier){toast("🔒 Todavía no llegaste al nivel "+t);return;}if(gold&&!S.osaka.bp2.gold){toast("El track GOLD necesita el Pase Gold 👑");return;}var claimed=gold?S.osaka.bp2.claimedG:S.osaka.bp2.claimedF;if(claimed.indexOf(t)>=0){toast("Ya reclamaste ese premio");return;}var r=bp2Reward(t);var p=gold?r.gold:r.free;var UPGRADE_ITEMS={"Turbo Doble V2":"turboV2","Nitro Frío":"nitroFrio"};if(p.car){if(S.owned.indexOf(p.car)<0)S.owned.push(p.car);S.spent[p.car]=0;toast("🚗 ¡"+CARS[p.car].name+" es tuyo! Auto exclusivo del Pase S2 — nunca vuelve");}if(p.oro)S.oro+=p.oro;if(p.item){var uk=UPGRADE_ITEMS[p.item];if(uk){if(S.osaka.upgrades[uk]){S.oro+=1500;toast("🔁 "+p.item+" repetido → +1.500 Oro");}else S.osaka.upgrades[uk]=true;}}claimed.push(t);save();syncTop();renderBP2();toast("🎫 Premio del Pase S2 nivel "+t+" reclamado: "+p.txt);}
+function buyGoldPass2(){if(S.osaka.bp2.gold){toast("Ya tenés el Pase Gold S2 👑");return;}if(S.oro<2500){toast("Te falta Oro para el Pase Gold S2");return;}S.oro-=2500;S.osaka.bp2.gold=true;save();syncTop();renderBP2();toast("👑 ¡PASE GOLD S2! Premios dobles en los 30 niveles");}
+/* ---- Lucía: traición y decisión ---- */
+function showLuciaChoice(){if(S.osaka.lucia.choice){toast("Ya decidiste con Lucía — es permanente");return;}
+ if(!S.osaka.lucia.stolen){S.osaka.lucia.stolen=true;S.oro=Math.max(0,S.oro-5000);save();syncTop();}
+ document.getElementById("luciaBody").innerHTML='<p>Las gomas que te dio Lucía parecían SLICK… pero tenían la <b>rayita roja</b>: estaban trucadas. Reventaron al 50% de la 2ª carrera contra Kenji.</p><p>Tío Joe te enseña el truco: <b>si la goma tiene una rayita roja, está trucada</b>. (Detector en Mercado Negro, 500 Oro.)</p><p>Y peor: Lucía te vendió a Kenji y te robó <b>5.000 Oro</b>.</p><p><b>¿La perdonás?</b></p><div class="kv"><span>💛 PERDONAR</span><b>Te da el TIGRE - LA PERDONADA · Su bar te paga 500 Oro/día · Te ayuda en Cap. 3</b></div><div class="kv"><span>😡 NO PERDONAR</span><b>Se une a El Fantasma · Se vuelve JEFA SECRETA 11 · Ganale 3 carreras para recuperar tus 5.000 Oro y ganar el TIGRE - LA TRAIDORA</b></div>';
+ show("s-lucia");}
+function forgiveLucia(){if(S.osaka.lucia.choice)return;S.osaka.lucia.choice="forgive";if(S.owned.indexOf("TIGRE_PERDONADA")<0){S.owned.push("TIGRE_PERDONADA");S.bossCars.TIGRE_PERDONADA={from:"Lucía",date:new Date().toLocaleDateString("es-UY"),paintOriginal:true};S.spent.TIGRE_PERDONADA=0;}save();show("s-osaka");renderOsaka();toast("💛 Perdonaste a Lucía — TIGRE - LA PERDONADA es tuyo · Su bar paga 500 Oro/día");}
+function dontForgiveLucia(){if(S.osaka.lucia.choice)return;S.osaka.lucia.choice="no";save();show("s-select2");openRaceSelect2();toast("😡 Lucía se unió a El Fantasma — JEFA SECRETA 11 desbloqueada");}
+/* ---- Buscar a Mía ---- */
+var MIA_MISSIONS=[
+ {key:"templo",name:"⛩️ PISTA DEL TEMPLO · Kioto",track:"Kioto Templo",clue:"En el templo de Kioto dejaron una cinta violeta. Mía estuvo acá.",opp:42},
+ {key:"hospital",name:"🏥 PISTA DEL HOSPITAL · Kobe",track:"Kobe Hospital",clue:"En el hospital de Kobe atendieron a alguien con su descripción. Se fue de noche.",opp:46},
+ {key:"puerto",name:"⚓ PISTA DEL PUERTO · Nagoya",track:"Nagoya Puerto",clue:"En el puerto de Nagoya vieron un DRAGON S violeta subir a un barco. No era ella al volante…",opp:50}];
+function renderMia(){var el=document.getElementById("miaBody");if(!el)return;
+ el.innerHTML=MIA_MISSIONS.map(function(m,i){var done=S.osaka.mia[m.key];return '<div class="card center"><b>'+m.name+'</b><p class="small">'+(done?"✔ "+m.clue:"Kai te acompaña. Ganá la carrera para buscar la pista.")+'</p>'+(done?"<p style='color:#22c55e'>✔ PISTA ENCONTRADA</p>":'<button class="btn orange" style="margin-top:8px" onclick="startMiaMission('+i+')">🔍 BUSCAR PISTA</button>')+'</div>'}).join("")+(S.osaka.mia.done?'<div class="card center" style="border-color:var(--gold)"><b style="color:var(--gold)">🚗 DRAGON S - LA FANTASMA ESCONDIDA</b><p class="small">Las 3 pistas llevan a Kioto: el auto de Mía estaba escondido ahí. Es tuyo. Mía no aparece en Cap. 2.</p></div>':"");}
+function startMiaMission(i){var m=MIA_MISSIONS[i];if(!m||S.osaka.mia[m.key]){toast("Esa pista ya la tenés");return;}startCustomRace({kind:"mia",mission:m.key,label:"🔍 BUSCAR A MÍA — "+m.name,rivalName:"KAI — El Samurai (te acompaña)",opp:m.opp,oppCar:"SAMURAI_R34",track:m.track,bumps:m.track.indexOf("Nagoya")>=0?2:0,weather:"Día",prize:1000,clue:m.clue,winMsg:"Encontraste la pista: "+m.clue});}
+/* ---- Final Cap. 2 ---- */
+function showFinale(){S.osaka.finale.done=true;save();
+ var luciaLine=S.osaka.lucia.choice==="forgive"?"Lucía, desde la puerta del bar, te grita: <b>“¡Te voy a esperar 8 años!”</b>":"Lucía, del brazo de El Fantasma, te dice: <b>“Te lo mereces.”</b>";
+ document.getElementById("finaleBody").innerHTML='<p>Le ganaste las 5 carreras a <b>EL FANTASMA V2, el Rey de Osaka</b>, en el Estadio Osaka. La última, clandestina, bajo la lluvia y con la policía pisándote los talones.</p><p>El Fantasma baja del CABALLO NEGRO V2, te mira y dice: <b>“Me ganaste, pero te voy a vender a la policía.”</b></p><p>🚔🚔🚔🚔 <b>Cuatro patrulleros</b> te rodean en el estadio. No hay escape esta vez. Ni Nitro, ni cambios perfectos, ni 3 segundos de aviso del celular alcanzan.</p><p style="font-size:20px;text-align:center"><b>⛓️ PRISIÓN: 8 AÑOS ⛓️</b></p><p>'+luciaLine+'</p><p class="small">Tu auto queda guardado. Tu historia, no. <b>Capítulo 3 — Estados Unidos</b> continúa cuando salgas… (no está construido todavía).</p>';
+ show("s-finale");}
 
 load();syncTop();setInterval(function(){if(S&&S.name)save()},5000);
 </script>

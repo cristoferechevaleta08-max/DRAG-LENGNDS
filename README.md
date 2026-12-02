@@ -6,7 +6,9 @@ Juego de drag racing 2D, vista lateral realista, horizontal 1920x1080.
 Empezás con un auto chatarra en Okinawa / Tokio, lo rescatás del Desguace,
 lo arreglás, lo tuneás, cuidás gomas, motor y suspensión, y derrotás a los
 10 personajes del Capítulo 1 para quedarte con sus autos únicos.
-3 años después, el Capítulo 2 te lleva a Osaka.
+3 años después, el Capítulo 2 te lleva a Osaka: 11 personajes nuevos,
+20 autos nuevos, celulares Tech Osaka, la traición de Lucía y el final
+en 3 partes que termina en la cárcel, puente al Capítulo 3.
 
 ## Cómo jugar
 
