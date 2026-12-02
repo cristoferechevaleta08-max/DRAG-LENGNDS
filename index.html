@@ -88,6 +88,18 @@ input[type=text]{width:100%;background:#0f1218;border:1px solid var(--line);bord
 }
 .flash{animation:fl .5s infinite alternate}
 @keyframes fl{from{opacity:1}to{opacity:.35}}
+.policeFlash{animation:pf .3s infinite alternate;background:linear-gradient(90deg,#ef4444 0 50%,#3b82f6 50% 100%);color:#fff;font-weight:900;text-align:center;padding:6px;border-radius:10px;letter-spacing:.2em}
+@keyframes pf{from{filter:brightness(1)}to{filter:brightness(1.8)}}
+.boxShake{animation:sh .18s 6}
+.boxGlow{box-shadow:0 0 44px rgba(250,204,21,.85)!important;border-color:var(--gold)!important}
+.msgRow{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.msgAv{width:34px;height:34px;border-radius:50%;background:#22262f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.msgBody{flex:1}
+#shiftBar{position:relative;height:30px;background:linear-gradient(90deg,#7f1d1d 0 55%,#22c55e 55% 72%,#7f1d1d 72% 100%);border-radius:8px;overflow:hidden}
+#shiftNeedle{position:absolute;top:0;bottom:0;width:5px;background:#fff;box-shadow:0 0 10px #fff;left:10%}
+#burnBar{position:relative;height:30px;background:linear-gradient(90deg,#22c55e 0 55%,#eab308 55% 75%,#ef4444 75% 100%);border-radius:8px;overflow:hidden}
+#burnNeedle{position:absolute;top:0;bottom:0;width:5px;background:#fff;box-shadow:0 0 10px #fff;left:0%}
+.liveryTag{display:inline-block;background:#facc15;color:#111;font-weight:900;font-size:11px;padding:2px 8px;border-radius:999px;letter-spacing:.08em}
 .shake{animation:sh .18s 3}
 @keyframes sh{0%{transform:translateX(0)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}
 footer{padding:12px 14px;border-top:1px solid #262c38;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -109,6 +121,10 @@ a{color:var(--sky)}
     </div>
   </div>
   <div class="toast" id="toast"></div>
+  <div id="bpBarWrap" style="padding:6px 14px;background:#0d1016;border-bottom:1px solid #262c38;cursor:pointer" onclick="show('s-bp');renderBP()">
+    <div style="display:flex;justify-content:space-between;gap:8px"><span class="small">🎫 PASE DE BATALLA · TEMPORADA 1 — LA HABANA · 30 días</span><span class="small" id="bpTxt"></span></div>
+    <div class="bar" style="height:8px;margin-top:4px"><i id="bpFill" style="background:linear-gradient(90deg,#facc15,#f97316);width:0%"></i></div>
+  </div>
 
   <!-- CARGA -->
   <section class="screen on" id="s-load">
@@ -157,7 +173,7 @@ a{color:var(--sky)}
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
       <div><div class="small">STUDIO FURUKAWA · CAP 1 — TOKIO</div><h2 style="font-size:28px">Hola, <span id="menuName">Corredor</span> 👋</h2>
       <p class="small" id="menuSub">Sponsor activo: <b style="color:var(--gold)">NEON COLA</b> · Próximo jefe: Paco, El Chatarra (56 años)</p></div>
-      <button class="btn gold" style="width:auto" onclick="show('s-phone')">📱 CELULAR <span id="phoneDot" style="color:#f87171">●</span></button>
+      <button class="btn gold" style="width:auto" onclick="show('s-phone');renderPhone()">📱 CELULAR <span id="phoneDot" style="color:#f87171">●</span></button>
     </div>
     <div class="heroCar" id="heroCar"></div>
     <div class="menuBtns">
@@ -165,11 +181,18 @@ a{color:var(--sky)}
       <button class="btn teal" onclick="show('s-taller');renderTaller()">🔧 TALLER</button>
       <button class="btn lime" onclick="show('s-garage');renderGarage()">🚗 GARAJE</button>
       <button class="btn sky" onclick="show('s-tienda');renderTienda()">🛒 TIENDA</button>
-      <button class="btn gold" onclick="claimCaja()">🎁 CAJAS</button>
+      <button class="btn gold" onclick="show('s-boxes');renderBoxes()">🎁 CAJAS</button>
+      <button class="btn sky" onclick="show('s-meet');renderMeet()">📸 CAR MEET</button>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <button class="btn ghost" onclick="show('s-mercado');renderMercado()">🏪 MERCADO</button>
+      <button class="btn ghost" onclick="show('s-bp');renderBP()">🎫 PASE DE BATALLA</button>
+      <button class="btn ghost" onclick="show('s-phone');renderPhone()">📱 CELULAR <span id="phoneDot2" style="color:#f87171">●</span></button>
     </div>
     <div class="grid g3" style="margin-top:12px">
       <button class="btn ghost" onclick="show('s-sec')">⚡ SECUNDARIAS</button>
-      <button class="btn ghost" onclick="show('s-sponsor')">🤝 SPONSORS</button>
+      <button class="btn ghost" onclick="show('s-sponsor');renderSponsors()">🤝 SPONSORS</button>
+      <button class="btn ghost" onclick="offerPinkSlip()">🎰 PINK SLIP</button>
       <button class="btn ghost" onclick="show('s-about')">ℹ️ ACERCA DE STUDIO FURUKAWA</button>
     </div>
     <div class="card" style="margin-top:12px"><b>📋 Tutorial — Primeros 15 minutos</b><div id="tutList" style="margin-top:8px"></div></div>
@@ -177,15 +200,16 @@ a{color:var(--sky)}
 
   <!-- GARAJE -->
   <section class="screen" id="s-garage">
-    <h2>🚗 GARAJE <span class="small">Nivel 1 · Chatarra · Guardás 3 autos + Vitrina de Leyendas para los 10 autos de jefe (no ocupan lugar)</span></h2>
+    <h2>🚗 GARAJE <span class="small" id="garageLvTxt">Nivel 1 · Chatarra · Guardás 3 autos + Vitrina de Leyendas para los 10 autos de jefe (no ocupan lugar)</span></h2>
     <p class="small">Colección de jefes: <b id="bossColl">0/10</b> · 3 autos +5% Oro · 6 autos +10% · 10 autos +20% siempre. Los autos de jefe no se venden, no se compran en Concesionario ni te los quita la policía. Si les sacás la pintura original, pierden su bonus.</p>
+    <div id="garageUp"></div>
     <div class="grid g3" id="garageGrid"></div>
     <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button>
   </section>
 
   <!-- TALLER -->
   <section class="screen" id="s-taller">
-    <h2 style="color:var(--teal)">🔧 TALLER DE TÍO JOE</h2>
+    <h2 style="color:var(--teal)">🔧 TALLER DE TÍO JOE <span class="small" id="tallerLvTxt"></span></h2>
     <p class="small">Elevador al centro · Reparás, tuneás y revisás GOMAS, MOTOR y SUSPENSIÓN antes de correr.</p>
     <div class="grid g2">
       <div class="card"><h3>🛞 Gomas</h3><div class="kv"><span>Estado</span><b id="tTireTxt"></b></div><div class="bar"><i id="tTireBar"></i></div>
@@ -211,6 +235,7 @@ a{color:var(--sky)}
   <!-- SELECT RIVAL -->
   <section class="screen" id="s-select">
     <h2>🏁 ELEGÍ RIVAL — Serie Cap. 1</h2>
+    <div class="card" style="margin-bottom:12px;border-color:#f87171"><b>🎰 PINK SLIP — ¿APOSTAMOS EL AUTO?</b><p class="small">En CALLE, un rival te apuesta su auto contra el tuyo. Ganás = te quedás con su auto. Perdés = perdés el tuyo. 1 por día · Gomas mín. 25% · Nunca un auto de jefe · Nunca en clandestina.</p><button class="btn red" onclick="offerPinkSlip()">🎰 OFRECER PINK SLIP</button></div>
     <div class="grid g2" id="rivalGrid"></div>
     <div class="card" style="margin-top:12px"><b>Modo de manejo</b><p class="small">Distinto de la dificultad (que es fija). AUTO 100% · SEMI 120% · MANUAL 150% + 20% EXP de premio.</p><div class="modeSw" id="modeSw"></div></div>
     <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button>
@@ -223,8 +248,10 @@ a{color:var(--sky)}
     <div id="track"><div class="stands" id="raceStands">CIUDAD NOCHE · OKINAWA — TRIBUNA · NEON COLA · TALLER JOE · DRAG MOTORS</div><div class="finish"></div>
       <div class="lane lane1"><div class="carWrap" id="carOpp"></div><div class="laneLine"></div></div>
       <div class="lane lane2"><div class="carWrap" id="carYou"></div><div class="laneLine"></div></div>
+      <div id="carPolice" style="position:absolute;left:1%;bottom:44px;width:150px;display:none;z-index:2"><span class="carLabel" style="color:#93c5fd">🚔 POLICÍA</span><svg viewBox="0 0 200 60" width="150"><rect x="10" y="20" width="180" height="28" rx="8" fill="#1e3a8a" stroke="#fff" stroke-width="2"/><rect x="60" y="8" width="70" height="16" rx="6" fill="#1e3a8a" stroke="#fff" stroke-width="2"/><circle cx="55" cy="50" r="10" fill="#111"/><circle cx="150" cy="50" r="10" fill="#111"/><rect x="85" y="4" width="14" height="8" fill="#ef4444" class="flash"/><rect x="105" y="4" width="14" height="8" fill="#3b82f6" class="flash"/></svg></div>
       <div id="baches"></div>
     </div>
+    <div id="policeFlash" class="policeFlash" style="display:none;margin-top:8px">🚨 ¡POLICÍA! 🚨</div>
     <div class="grid g3" style="margin-top:10px">
       <div><div class="small">🛞 GOMAS <span id="rTireTxt"></span></div><div class="bar"><i id="rTireBar" style="background:#22c55e"></i></div></div>
       <div><div class="small">🌡️ TEMP. MOTOR <span id="rTempTxt"></span></div><div class="bar"><i id="rTempBar" style="background:#22c55e"></i></div></div>
@@ -245,16 +272,87 @@ a{color:var(--sky)}
 
   <!-- RESULTADO -->
   <section class="screen" id="s-result"><div class="center" style="padding:16px"><h2 id="resTitle" style="font-size:34px"></h2><p id="resSub"></p><div class="card" style="max-width:520px;margin:14px auto;text-align:left" id="resBox"></div>
-  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn orange" style="width:auto" onclick="show('s-menu')">🏠 MENÚ</button><button class="btn gold" style="width:auto" onclick="toast('📸 Foto guardada: DRAG LEGENDS — STUDIO FURUKAWA')">📸 FOTO / REPLAY</button><button class="btn teal" style="width:auto" onclick="show('s-taller');renderTaller()">🔧 TALLER</button></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn orange" style="width:auto" onclick="show('s-menu')">🏠 MENÚ</button><button class="btn gold" style="width:auto" onclick="openPhoto('CARRERA')">📸 FOTO / REPLAY</button><button class="btn teal" style="width:auto" onclick="show('s-taller');renderTaller()">🔧 TALLER</button></div>
   <div id="resActions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px"></div></div></section>
 
   <!-- CELULAR -->
-  <section class="screen" id="s-phone"><h2 class="center">📱 CELULAR DE TAPITA</h2><div class="phone"><div class="phoneScr">DRAG LEGENDS<br>1 mensaje nuevo · Batería 98%</div>
-    <div class="bubble"><b>Paco:</b> “Che, hay una clandestina esta noche en Ciudad Noche, ¿venís? Premio 5.000 Oro.”</div>
-    <div class="bubble"><b>Tío Joe:</b> “Si vas, cuidado con la policía.”<br>“Si te agarran, pagás fianza o perdés el auto.”</div>
-    <div class="bubble"><b>Lucía:</b> “Te dejé un Nitro en el taller, no le digas a nadie.”</div>
-    <div style="display:flex;gap:8px"><button class="btn" style="border-color:#22c55e;color:#22c55e" onclick="toast('📞 Atendiste: clandestina desbloqueada esta noche 🌙')">📞 ATENDER</button><button class="btn red" onclick="show('s-menu')">📕 CORTAR</button></div></div>
+  <section class="screen" id="s-phone"><h2 class="center">📱 CELULAR DE TAPITA <span class="small" id="phoneBatt">Batería 98%</span></h2>
+    <div class="phone"><div class="phoneScr" id="phoneScr">DRAG LEGENDS<br><span id="phoneScrSub">Sin mensajes nuevos</span></div>
+    <div id="phoneCall"></div>
+    <div id="phoneMsgs"></div>
+    <div style="display:flex;gap:8px"><button class="btn" style="border-color:#22c55e;color:#22c55e" onclick="answerCall()">📞 ATENDER</button><button class="btn red" onclick="hangUpCall()">📕 CORTAR</button></div></div>
+    <div class="card" style="max-width:520px;margin:12px auto"><b>🌙 CLANDESTINAS ESTA NOCHE</b><p class="small">Las ofertas llegan por mensaje. Sin semáforo: Paco grita “¡YA!”. Premio 3.000–8.000 Oro si ganás, 0 si perdés. 30% de chance de policía. −6% gomas. Los sponsors no pagan. Cuentan como 2 carreras de Crew.</p><div id="clanList"></div></div>
     <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- SHIFT MINI-GAME: persecución policial / cambio perfecto -->
+  <section class="screen" id="s-shift"><div class="center" style="padding:10px">
+    <h2 id="shiftTitle">🚨 ¡ESCAPÁ DE LA POLICÍA!</h2><p id="shiftSub"></p>
+    <div class="card" style="max-width:560px;margin:0 auto">
+      <div style="display:flex;justify-content:space-between"><b id="shiftTimer">⏱️ 10.0 s</b><b id="shiftProg">Cambios perfectos seguidos: 0/3</b></div>
+      <div id="shiftBar" style="margin:12px 0"><div id="shiftNeedle"></div></div>
+      <p class="small">Apretá CAMBIO cuando la aguja esté en la zona verde. 3 perfectos seguidos + Nitro = escapás. Un cambio fallado = te agarran.</p>
+      <div class="grid g2">
+        <button class="btn orange" onclick="shiftGameShift()">⚙️ CAMBIO</button>
+        <button class="btn blue" id="shiftNitroBtn" onclick="shiftGameNitro()">💨 NITRO</button>
+      </div>
+      <button class="btn red" id="shiftSurrender" style="margin-top:10px" onclick="shiftGameSurrender()">🙋 ME ENTREGO</button>
+      <p class="tiny" id="shiftMsg2">La sirena suena: WIIU WIIU 🚔</p>
+    </div></div></section>
+
+  <!-- BURNOUT -->
+  <section class="screen" id="s-burnout"><div class="center" style="padding:10px">
+    <h2>🔥 PRUEBA DE BURNOUT</h2><p class="small">Mantené apretado para quemar goma y soltá en la zona verde. Si llegás al rojo, reventás la goma.</p>
+    <div class="card" style="max-width:560px;margin:0 auto">
+      <div id="burnBar" style="margin:12px 0"><div id="burnNeedle"></div></div>
+      <p class="small" id="burnTxt">Apretá y mantené el botón…</p>
+      <button class="btn orange" id="burnBtn" onmousedown="burnStart()" onmouseup="burnStop()" ontouchstart="burnStart()" ontouchend="burnStop()">🔥 QUEMAR GOMA (MANTENÉ)</button>
+      <button class="btn ghost" style="margin-top:10px" onclick="show('s-sec')">← SALIR</button>
+    </div></div></section>
+
+  <!-- PINK SLIP -->
+  <section class="screen" id="s-pink"><div class="center" style="padding:16px">
+    <h2 style="color:#f87171">🎰 PINK SLIP — ¿APOSTAMOS EL AUTO?</h2>
+    <div class="card" style="max-width:520px;margin:14px auto;text-align:left" id="pinkBox"></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn red" style="width:auto" onclick="confirmPinkSlip()">😤 ¡DALE, APOSTAMOS!</button>
+      <button class="btn ghost" style="width:auto" onclick="show('s-select')">No, mejor no</button>
+    </div></div></section>
+
+  <!-- BATTLE PASS -->
+  <section class="screen" id="s-bp"><h2>🎫 PASE DE BATALLA — TEMPORADA 1: LA HABANA</h2>
+    <p class="small">30 días · 30 premios FREE (uno por nivel) · GOLD duplica. El auto final exclusivo <b>nunca vuelve</b>. Temporada 2: Osaka (Fase 3).</p>
+    <div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b id="bpLevelTxt"></b><span id="bpGoldTxt"></span></div><div class="bar" style="margin-top:8px"><i id="bpFill2" style="background:linear-gradient(90deg,#facc15,#f97316)"></i></div><p class="small">XP: ganar +100 · perder +40 · clandestina +200 · secundaria +25</p>
+    <button class="btn gold" style="margin-top:8px" onclick="buyGoldPass()">👑 COMPRAR PASE GOLD · 2.000 Oro (duplica premios)</button></div>
+    <div class="grid g2" id="bpGrid"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- MERCADO -->
+  <section class="screen" id="s-mercado"><h2>🏪 MERCADO</h2>
+    <p class="small">Vendés un auto por el 60% de lo que gastaste en él. Cuando se vende, cobrás el 90% (el juego se queda el 10% de comisión). Nunca se pueden vender autos de jefe, autos de nivel 10/20/30/50 ni autos que te quitó la policía.</p>
+    <h3>Mis publicaciones</h3><div class="grid g2" id="mercMine"></div>
+    <h3 style="margin-top:14px">Autos en venta (otros corredores)</h3><div class="grid g2" id="mercGrid"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- CAJAS -->
+  <section class="screen" id="s-boxes"><h2>🎁 CAJAS</h2>
+    <p class="small" id="boxFreeTxt"></p>
+    <div class="grid g3" id="boxGrid"></div>
+    <div class="card" style="margin-top:12px;min-height:90px" id="boxResult"><b>Última caja abierta</b><p class="small">Todavía no abriste ninguna caja hoy.</p></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- CAR MEET -->
+  <section class="screen" id="s-meet"><h2>📸 CAR MEET</h2>
+    <p class="small">Mostrá tu auto: ganás Oro por likes (+100 a +1.000). Con sponsor +20% likes. Bonus por nivel de Garaje. Con ZENITH, likes dobles.</p>
+    <div class="card center" id="meetCard"></div>
+    <div class="card" style="margin-top:12px" id="meetResult"><b>Último meet</b><p class="small">Todavía no mostraste el auto hoy.</p></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- FOTO / REPLAY -->
+  <section class="screen" id="s-photo"><div class="center" style="padding:16px">
+    <h2 id="photoCaption">📸 FOTO / REPLAY</h2>
+    <div class="card" style="max-width:560px;margin:14px auto" id="photoCard"></div>
+    <p class="tiny">DRAG LEGENDS — STUDIO FURUKAWA</p>
+    <button class="btn orange" style="width:auto" onclick="show('s-menu')">🏠 MENÚ</button></div></section>
 
   <!-- SECUNDARIAS -->
   <section class="screen" id="s-sec"><h2>⚡ CARRERAS SECUNDARIAS</h2><p class="small">Rápidas, sin presión, solo −2% de gomas. Perfectas para farmear y probar el auto.</p><div class="grid g2" id="secGrid"></div><button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
@@ -290,10 +388,12 @@ var CARS={
  LEON:{name:"LEÓN",type:"Sedán N2",hp:190,color:"#2dd4bf",price:12000,desc:"Auto de Valentina, Reina del Desierto."},
  FALCON:{name:"FALCON GT",type:"GT N4",hp:260,color:"#f97316",price:20000,desc:"GT N4 de calle. V8 ronco, hecho para La Habana."},
  DRAGON:{name:"DRAGON S",type:"Deportivo N3",hp:230,color:"#7c3aed",price:16000,desc:"Deportivo N3. El que Mía dejó atrás… casi."},
- SAMURAI:{name:"SAMURAI R34",type:"Deportivo N4",hp:280,color:"#f8fafc",price:26000,desc:"R34 de calle. Blanco, rápido y filoso."},
+ SAMURAI:{name:"SAMURAI R34",type:"Deportivo N4",hp:280,color:"#f8fafc",price:26000,noSell:true,desc:"R34 de calle. Blanco, rápido y filoso. Premio Nivel 10 — no se vende."},
  HALCON:{name:"HALCÓN",type:"Deportivo N3",hp:240,color:"#facc15",price:22000,desc:"Deportivo N3 con corazón dorado."},
  CABALLO:{name:"CABALLO NEGRO",type:"Super N5",hp:320,color:"#111827",price:40000,desc:"Super N5 negro mate. Casi un fantasma."},
- ZENITH:{name:"ZENITH",type:"Hiper N6",hp:750,color:"#facc15",price:999999,desc:"Hiper N6 de 750 HP. La leyenda hecha auto."},
+ ZENITH:{name:"ZENITH",type:"Hiper N6",hp:750,color:"#facc15",price:999999,noSell:true,desc:"Hiper N6 de 750 HP. La leyenda hecha auto. Premio Nivel 30 — no se vende."},
+ PANTERA:{name:"PANTERA",type:"Deportivo N4",hp:300,color:"#111827",price:0,noSell:true,desc:"Premio Nivel 20 · Caja Dorada+. Negra, sigilosa, 300 HP. No se vende."},
+ LEON_HABANA:{name:"LEÓN HABANA",type:"Sedán N3 · PASE",hp:210,color:"#f97316",price:0,noSell:true,bpCar:true,desc:"Auto exclusivo del Pase de Batalla Temporada 1 · LA HABANA. Nunca vuelve. No se vende."},
  /* ---- AUTOS DE JEFE (únicos: no se venden en Concesionario, no se pueden vender, la policía no te los quita) ---- */
  PUMA_CHATARRA:{name:"PUMA - EL CHATARRA",type:"Compact N1 · JEFE",hp:120,color:"#8a5a2b",price:0,boss:true,owner:"Paco",bonus:"Ciudad Noche +5% Oro",desc:"El PUMA oxidado de Paco. Suspensión MEDIA, gomas Calle, Turbo N1."},
  TIGRE_RELAMPAGO:{name:"TIGRE - LA RELÁMPAGO",type:"Hatch N1 · JEFE",hp:130,color:"#18181b",price:0,boss:true,owner:"Lucía",bonus:"De noche +10% velocidad",desc:"Negra con rayo amarillo. BLANDA, Calle, Nitro Azul N2."},
@@ -323,10 +423,26 @@ var DIFFM={FACIL:0.7,NORMAL:1.0,DIFICIL:1.5,LEYENDA:2.5};
 var TIREW={FACIL:2,NORMAL:4,DIFICIL:6,LEYENDA:8};
 var MODEM={AUTO:1.0,SEMI:1.2,MANUAL:1.5};
 var S=null;
-function defState(){return{name:"",diff:"NORMAL",oro:1500,plata:1200,billetes:0,nivel:1,exp:0,car:"FENIX",owned:["FENIX"],tires:92,tireType:"CALLE",motor:88,suspWear:90,susp:"MEDIA",turbo:50,radiator:1,mode:"SEMI",wins:0,losses:0,perfectShifts:0,beaten:{},sponsor:"NEON COLA",tut:{race:false,junk:false,taller:false,semi:false,bache:false,sponsor:false},cajaClaimed:false,series:null,bossCars:{},items:{},title:"",tallerRec:false,cajaDiosClaimed:false};}
+function defState(){return{name:"",diff:"NORMAL",oro:1500,plata:1200,billetes:0,nivel:1,exp:0,car:"FENIX",owned:["FENIX"],tires:92,tireType:"CALLE",motor:88,suspWear:90,susp:"MEDIA",turbo:50,radiator:1,mode:"SEMI",wins:0,losses:0,perfectShifts:0,beaten:{},sponsor:"NEON COLA",tut:{race:false,junk:false,taller:false,semi:false,bache:false,sponsor:false},cajaClaimed:false,series:null,bossCars:{},items:{},title:"",tallerRec:false,cajaDiosClaimed:false,
+ /* ===== FASE 2 ===== */
+ day:1,lastDay:"",rep:0,crew:0,garageLv:1,workshopLv:1,decor:[],livery:null,spent:{FENIX:0},levelRewards:{},
+ police:{captures:0,escapes:0,streak:0,capturesToday:0,lastCapDay:0,blockedClan:false,noRaceDay:0,osaka:false},
+ phone:{msgs:[],unread:0,call:null},
+ clan:{offers:[],doneToday:0,lastDay:0,pacoWins:0},
+ pink:{usedDay:0},
+ bp:{xp:0,gold:false,claimedF:[],claimedG:[],seasonDay:1},
+ mercado:[],mercadoSold:0,
+ sponsors:{active:null,offers:[],week:0,progress:0,deadlineDay:0},
+ boxes:{racesToday:0,freeClaimed:0,lastDay:0,opened:{}},
+ meet:{likes:0,shownDay:0,lastLikes:0,lastOro:0},
+ lastPhoto:null,policeTaken:null,pendingPolice:false};}
+var CARLVL={FENIX:1,PUMA:1,TIGRE:1,CONDOR:2,LEON:2,DRAGON:3,HALCON:3,FALCON:4,SAMURAI:4,PANTERA:4,CABALLO:5,LEON_HABANA:3,ZENITH:6,PUMA_CHATARRA:1,TIGRE_RELAMPAGO:1,CONDOR_PROFESOR:2,LEON_REINA:2,FALCON_TORO:4,DRAGON_FANTASMA:3,SAMURAI_R34:4,HALCON_INGENIERA:3,CABALLO_FANTASMA:5,ZENITH_LEYENDA:6};
+function carLevel(k){return CARLVL[k]||1;}
+var BAIL={1:2000,2:3500,3:5000,4:10000,5:15000,6:30000};
 function save(){try{localStorage.setItem("draglegends_v1",JSON.stringify(S));var e=document.getElementById("saveTxt");if(e)e.textContent=new Date().toLocaleTimeString();}catch(e){}}
-function load(){try{var r=localStorage.getItem("draglegends_v1");if(r){S=JSON.parse(r);migrate();return true;}}catch(e){}S=defState();return false;}
+function load(){try{var r=localStorage.getItem("draglegends_v1");if(r){S=JSON.parse(r);migrate();seedPhone();return true;}}catch(e){}S=defState();return false;}
 function migrate(){var d=defState();for(var k in d){if(S[k]===undefined)S[k]=d[k];}S.beaten=S.beaten||{};S.tut=S.tut||d.tut;S.bossCars=S.bossCars||{};S.items=S.items||{};
+ if(!S.police)S.police=d.police; if(!S.phone)S.phone=d.phone; if(!S.clan)S.clan=d.clan; if(!S.pink)S.pink=d.pink; if(!S.bp)S.bp=d.bp; if(!S.sponsors)S.sponsors=d.sponsors; if(!S.boxes)S.boxes=d.boxes; if(!S.meet)S.meet=d.meet; if(!S.spent)S.spent={}; if(!S.levelRewards)S.levelRewards={}; if(!S.mercado)S.mercado=[];
  /* Partidas v1: si ya le habías ganado a un jefe, su auto de jefe es tuyo (fecha desconocida) */
  var mig={paco:"PUMA_CHATARRA",lucia:"TIGRE_RELAMPAGO",diego:"CONDOR_PROFESOR"};
  for(var id in mig){if(S.beaten[id]&&!S.bossCars[mig[id]]){var rn=RIVALS.filter(function(x){return x.id===id})[0];S.bossCars[mig[id]]={from:rn.name.split(" — ")[0].replace("JEFE ",""),date:"—",paintOriginal:true};if(S.owned.indexOf(mig[id])<0)S.owned.push(mig[id]);}}
@@ -348,9 +464,14 @@ function bossBonus(key,cfg){var out={speed:1,grip:1,oro:1,heat:1};if(!key||!CARS
 function carSVG(c,scale){var col=CARS[c]?CARS[c].color:"#888";return '<svg viewBox="0 0 320 92" width="'+(scale||210)+'" aria-label="Auto '+c+' de perfil mirando a la derecha"><ellipse cx="160" cy="84" rx="140" ry="6" fill="rgba(0,0,0,.45)"/><path d="M12 62 L38 58 L62 34 Q70 26 92 25 L168 24 Q196 24 214 38 L238 52 L292 56 Q308 58 308 66 L308 72 L12 72 Z" fill="'+col+'" stroke="#0b0d12" stroke-width="2"/><path d="M78 32 L100 28 L150 28 L150 50 L74 52 Z M158 28 L182 28 Q198 30 208 42 L214 50 L158 50 Z" fill="#cbd5e1" opacity=".85" stroke="#111" stroke-width="1.5"/><rect x="18" y="58" width="26" height="6" rx="3" fill="#fef08a"/><rect x="282" y="58" width="18" height="6" rx="3" fill="#f87171"/><circle cx="72" cy="72" r="17" fill="#111" stroke="#6b7280" stroke-width="3"/><circle cx="248" cy="72" r="17" fill="#111" stroke="#6b7280" stroke-width="3"/><g stroke="#9ca3af" stroke-width="2"><line x1="72" y1="60" x2="72" y2="84"/><line x1="60" y1="72" x2="84" y2="72"/><line x1="248" y1="60" x2="248" y2="84"/><line x1="236" y1="72" x2="260" y2="72"/></g></svg>';}
 function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById(id).classList.add("on");syncTop();window.scrollTo(0,0);}
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600);}
-function syncTop(){if(!S)return;uiOro.textContent=S.oro;uiPlata.textContent=S.plata;uiBil.textContent=S.billetes;uiNv.textContent=S.nivel;var d=uiDiff;d.textContent=S.diff||"—";d.style.borderColor=S.diff==="FACIL"?"#22c55e":S.diff==="DIFICIL"?"#ef4444":S.diff==="LEYENDA"?"#facc15":"#3B82F6";var mn=document.getElementById("menuName");if(mn)mn.textContent=S.name||"Corredor";
+function syncTop(){if(!S)return;dailyReset();uiOro.textContent=S.oro;uiPlata.textContent=S.plata;uiBil.textContent=S.billetes;uiNv.textContent=S.nivel;var d=uiDiff;d.textContent=S.diff||"—";d.style.borderColor=S.diff==="FACIL"?"#22c55e":S.diff==="DIFICIL"?"#ef4444":S.diff==="LEYENDA"?"#facc15":"#3B82F6";var mn=document.getElementById("menuName");if(mn)mn.textContent=S.name||"Corredor";
  var ms=document.getElementById("menuSub");if(ms){var nx=RIVALS.filter(function(r){return !S.beaten[r.id]})[0];var bc=bossCount();ms.innerHTML="Cap. 1: <b>"+bc+"/10 jefes</b> · Bonus colección +"+Math.round(collBonus()*100)+"% Oro · "+(S.title?("🏆 "+S.title+" · "):"")+(nx?("Próximo jefe: "+nx.name+" ("+nx.age+" años)"):("🎉 ¡CAP. 1 COMPLETO!"))+" · Sponsor: <b style='color:var(--gold)'>"+S.sponsor+"</b>";}
- var hc=document.getElementById("heroCar");if(hc&&S.car)hc.innerHTML='<div class="small">TU AUTO ACTUAL · '+CARS[S.car].type+' · '+CARS[S.car].hp+' HP · Suspensión '+S.susp+' · Gomas '+S.tireType+' '+Math.round(S.tires)+'%</div><div class="center">'+carSVG(S.car,300)+'</div><div class="center"><b style="font-size:22px">'+S.car+'</b> <span class="small">'+CARS[S.car].desc+'</span></div>';renderTut();}
+ var hc=document.getElementById("heroCar");if(hc&&S.car)hc.innerHTML='<div class="small">TU AUTO ACTUAL · '+CARS[S.car].type+' · '+CARS[S.car].hp+' HP · Suspensión '+S.susp+' · Gomas '+S.tireType+' '+Math.round(S.tires)+'%'+(S.livery?' · <span class="liveryTag">'+S.livery+'</span>':'')+'</div><div class="center">'+carSVG(S.car,300)+'</div><div class="center"><b style="font-size:22px">'+S.car+'</b> <span class="small">'+CARS[S.car].desc+'</span></div>';renderTut();
+ /* FASE 2: barra del Pase + punto rojo del celular */
+ var bpt=document.getElementById("bpTxt");if(bpt)bpt.textContent="Nv "+bpTier()+"/30 · "+S.bp.xp+" XP"+(S.bp.gold?" 👑 GOLD":"");
+ var bpf=document.getElementById("bpFill");if(bpf)bpf.style.width=(bpTier()/30*100)+"%";
+ var pd=document.getElementById("phoneDot");if(pd)pd.style.display=S.phone.unread>0?"inline":"none";
+ var pd2=document.getElementById("phoneDot2");if(pd2)pd2.style.display=S.phone.unread>0?"inline":"none";}
 function renderTut(){var el=document.getElementById("tutList");if(!el||!S)return;var items=[["race","Min 0–2 · Primera carrera en Okinawa (APRETÁ PARA ACELERAR)"],["junk","Min 5 · Desguace: elegir FENIX, PUMA o TIGRE"],["taller","Min 10 · Taller: gomas, motor y suspensión"],["semi","Min 12 · Aprender modo SEMI"],["bache","Min 13 · Bache en La Habana: soltar antes y usar DURA"],["sponsor","Min 14 · Sponsor NEON COLA"]];el.innerHTML=items.map(function(i){return '<div class="kv"><span>'+(S.tut[i[0]]?"✅ ":"⬜ ")+i[1]+'</span></div>'}).join("");}
 var li=0;var lt=setInterval(function(){li+=20;if(li>100){li=100;clearInterval(lt)}loadBar.style.width=li+"%";loadTxt.textContent=li<50?"Cargando Okinawa…":li<90?"Calentando motor…":"¡Listo!";},180);
 function startFlow(){if(load()&&S.name&&S.diff){show("s-menu");toast("💾 Partida guardada cargada — ¡Hola de nuevo, "+S.name+"!");}else{S=defState();show("s-name");}}
@@ -359,29 +480,33 @@ function pickDiff(d){if(d==="LEYENDA"){toast("🔒 LEYENDA se desbloquea en Nive
 function renderJunk(){junkGrid.innerHTML=["FENIX","PUMA","TIGRE"].map(function(k){var c=CARS[k];return '<div class="card center"><b style="color:'+c.color+';font-size:20px">'+c.name+'</b><div class="small">'+c.type+' · '+c.hp+' HP · N1</div>'+carSVG(k,230)+'<p class="small">'+c.desc+'</p><p class="tiny">Chocado: abollado, vidrio roto, rueda pinchada. Se repara en el Taller.</p><button class="btn orange" onclick="pickCar(\''+k+'\')">ELEGIR '+c.name+'</button></div>'}).join("");}
 function pickCar(k){S.car=k;if(S.owned.indexOf(k)<0)S.owned.push(k);S.tut.junk=true;S.tut.race=true;save();show("s-menu");toast("🚗 ¡"+k+" es tuyo! Tío Joe lo dejó como nuevo en el Taller.");}
 function renderGarage(){var bc=bossCount();bossColl.textContent=bc+"/10";
+ var gl=document.getElementById("garageLvTxt");if(gl)gl.textContent="Nivel "+S.garageLv+" · "+GARAGE_LV[S.garageLv-1].name+" · Guardás "+garageSlots()+" autos ("+ownedNormalCount()+" en uso) + Vitrina de Leyendas para los 10 autos de jefe (no ocupan lugar)";
+ var up=document.getElementById("garageUp");if(up)up.innerHTML=garageUpgradesHtml();
  garageGrid.innerHTML=Object.keys(CARS).map(function(k){var c=CARS[k],own=S.owned.indexOf(k)>=0;var rec=S.bossCars[k];
   var label=c.boss?c.name+" (de "+(rec?rec.from:c.owner)+")":c.name;
   var sub=c.boss?("🏆 Auto de jefe · Ganado el "+(rec?rec.date:"—")+" · "+(rec&&rec.paintOriginal===false?"⚠️ Repintado: bonus perdido":"🎨 Pintura original · Bonus: "+c.bonus)):c.type+" · "+c.hp+" HP";
   var btns="";
   if(own){btns='<button class="btn teal" onclick="S.car=\''+k+'\';save();renderGarage();syncTop()">'+(S.car===k?"✔ EN USO":"USAR ESTE AUTO")+"</button>";
+   if(canSellCar(k))btns+='<button class="btn gold" style="margin-top:8px" onclick="listCarForSale(\''+k+'\')">🏪 VENDER EN MERCADO · '+sellPrice(k)+' Oro (60%)</button>';
    if(c.boss&&rec)btns+='<button class="btn ghost" style="margin-top:8px" onclick="repaintBoss(\''+k+'\')">'+(rec.paintOriginal?"🎨 REPINTAR (PIERDE EL BONUS)":"🎨 RESTAURAR PINTURA ORIGINAL")+"</button>";}
   else if(c.boss){btns='<p class="small">🔒 Auto de jefe único — no se vende en Concesionario, no se puede vender y la policía no te lo quita. Ganale a '+c.owner+' para ganarlo.</p>';}
   else{btns='<button class="btn ghost" onclick="buyCar(\''+k+'\')">COMPRAR · '+c.price+' Oro</button>';}
   return '<div class="card center '+(S.car===k?"sel":"")+'" style="'+(own?"":"opacity:.6")+";"+(c.boss&&own?"border-color:var(--gold)":"")+'"><b style="color:'+c.color+'">'+label+'</b><div class="small">'+sub+'</div>'+carSVG(k,210)+'<p class="small">'+(own?c.desc:"🔒 Se consigue en Concesionario / ganándole a su dueño")+'</p>'+btns+'</div>';}).join("");}
 function repaintBoss(k){var rec=S.bossCars[k];if(!rec)return;rec.paintOriginal=!rec.paintOriginal;save();renderGarage();toast(rec.paintOriginal?"🎨 Pintura original restaurada — bonus activo de nuevo":"⚠️ Repintaste el auto de jefe: perdió su bonus. Restaurá la pintura para recuperarlo");}
-function buyCar(k){var c=CARS[k];if(c.boss){toast("🔒 Los autos de jefe no se venden en Concesionario — hay que ganarlos en la pista");return}if(S.oro<c.price){toast("Te falta Oro 🪙");return}S.oro-=c.price;S.owned.push(k);S.car=k;save();renderGarage();syncTop();toast("🚗 Compraste "+k+" en DRAG MOTORS");}
+function buyCar(k){var c=CARS[k];if(c.boss){toast("🔒 Los autos de jefe no se venden en Concesionario — hay que ganarlos en la pista");return}if(ownedNormalCount()>=garageSlots()){toast("🚗 Garaje lleno ("+garageSlots()+" autos) — subí el nivel del Garaje para guardar más");return}if(S.oro<c.price){toast("Te falta Oro 🪙");return}S.oro-=c.price;S.owned.push(k);S.spent[k]=c.price;S.car=k;save();renderGarage();syncTop();toast("🚗 Compraste "+k+" en DRAG MOTORS");}
 function tireState(p){return p>=80?["NUEVO","#22c55e"]:p>=50?["USADO −5% agarre","#eab308"]:p>=25?["GASTADO −15% agarre","#f97316"]:p>0?["PELADO −30% agarre","#ef4444"]:["REVENTADO","#ef4444"];}
 function renderTaller(){var ts=tireState(S.tires);tTireTxt.textContent=Math.round(S.tires)+"% · "+S.tireType+" · "+ts[0];tTireBar.style.width=S.tires+"%";tTireBar.style.background=ts[1];tMotorTxt.textContent=Math.round(S.motor)+"%";tMotorBar.style.width=S.motor+"%";tSuspTxt.textContent=S.susp;tSuspWear.textContent=Math.round(S.suspWear)+"%";turboVal.textContent=S.turbo+"%";turboRange.value=S.turbo;
+ var tl=document.getElementById("tallerLvTxt");if(tl)tl.textContent="Taller Nv "+S.workshopLv+" · "+WORKSHOP_LV[S.workshopLv-1].name+" · Reparación "+Math.round((1-repMult())*100)+"% más barata"+(S.workshopLv>=4?" · Sofía trabaja acá 🔧":"");
  var rm=document.getElementById("tRepMotor"),rs=document.getElementById("tRepSusp");if(rm)rm.textContent="REPARAR MOTOR · "+(S.tallerRec?200:400)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");if(rs)rs.textContent="REPARAR SUSPENSIÓN · "+(S.tallerRec?150:300)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");var car=CARS[S.car];dynoTxt.innerHTML='<div class="kv"><span>Auto</span><b>'+S.car+' · '+car.hp+' HP</b></div><div class="kv"><span>0–100 estimado</span><b>'+(9.5-car.hp/60-S.turbo/50).toFixed(1)+' s</b></div><div class="kv"><span>1/4 milla (402 m)</span><b>'+(15.5-car.hp/55).toFixed(1)+' s</b></div><div class="kv"><span>Motor aguanta a Turbo '+S.turbo+'%</span><b>'+Math.max(4,Math.round(22-S.turbo/6+(S.radiator-1)*6))+' seg</b></div><div class="kv"><span>En Desierto con BLANDA</span><b>−0,3 s por bache · Con DURA −0,1 s</b></div><div class="kv"><span>Se levanta al acelerar</span><b>'+Math.round(car.hp/38)+'°</b></div>';}
 function buyTires(t){var cost=t==="CALLE"?300:t==="SLICK"?800:600;if(S.plata<cost){toast("Te falta Plata 🥈");return}S.plata-=cost;S.tireType=t;S.tires=100;save();renderTaller();syncTop();toast("🛞 Gomas "+t+" nuevas — 100%");}
 function setSusp(s){S.susp=s;save();renderTaller();toast("Suspensión "+s+" instalada");}
-function repair(w){var mult=S.tallerRec?0.5:1;if(w==="motor"){var cm=Math.round(400*mult);if(S.plata<cm)return toast("Te falta Plata");S.plata-=cm;S.motor=100;}else{var cs=Math.round(300*mult);if(S.plata<cs)return toast("Te falta Plata");S.plata-=cs;S.suspWear=100;}save();renderTaller();syncTop();toast("🔧 Reparado al 100%"+(S.tallerRec?" · Taller recuperado: 50% de descuento":""));}
+function repair(w){var mult=(S.tallerRec?0.5:1)*repMult();if(w==="motor"){var cm=Math.round(400*mult);if(S.plata<cm)return toast("Te falta Plata");S.plata-=cm;S.motor=100;if(S.sponsors.active&&S.sponsors.active.brand==="TALLER JOE"){S.sponsors.progress++;if(S.sponsors.progress>=S.sponsors.active.need)completeSponsor();}}else{var cs=Math.round(300*mult);if(S.plata<cs)return toast("Te falta Plata");S.plata-=cs;S.suspWear=100;if(S.sponsors.active&&S.sponsors.active.brand==="TALLER JOE"){S.sponsors.progress++;if(S.sponsors.progress>=S.sponsors.active.need)completeSponsor();}}save();renderTaller();syncTop();toast("🔧 Reparado al 100%"+(S.tallerRec?" · Taller recuperado: 50% de descuento":"")+(repMult()<1?" · Descuento Garaje/Taller aplicado":""));}
 function renderTienda(){var items=[["Turbo N1",600,"oro","🌀"],["Nitro Azul N2",900,"oro","💨"],["Radiador N2",900,"plata","❄️"],["Alerón Carbono",2500,"oro","🪽"],["Motor Dorado N3",8000,"oro","🥇"],["Luces Neón de Piso",500,"oro","🌈"]];tiendaGrid.innerHTML=items.map(function(i){return '<div class="card center"><div style="font-size:30px">'+i[3]+'</div><b>'+i[0]+'</b><p class="small">'+i[1]+' '+(i[2]==="oro"?"Oro":"Plata")+'</p><button class="btn sky" onclick="buyPart(\''+i[0]+'\','+i[1]+',\''+i[2]+'\')">COMPRAR</button></div>'}).join("");}
 function buyPart(n,c,cur){if(cur==="oro"&&S.oro<c)return toast("Te falta Oro");if(cur==="plata"&&S.plata<c)return toast("Te falta Plata");if(cur==="oro")S.oro-=c;else S.plata-=c;save();syncTop();toast("✔ "+n+" instalado en tu "+S.car);}
-function claimCaja(){if(S.cajaClaimed)return toast("Ya abriste tu Caja Madera de hoy 🎁 Volvé mañana");S.cajaClaimed=true;var g=1000,msg="🎁 ¡CAJA MADERA! +1.000 Oro + Turbo N1";if(S.items.cajaDios&&!S.cajaDiosClaimed){S.cajaDiosClaimed=true;g+=10000;msg="🎁 ¡CAJA DIOS! +10.000 Oro + Turbo N1 — la corona de Don Rafa";}S.oro+=Math.round(g*(1+collBonus()));save();syncTop();toast(msg);}
-var secData=[["ENTREGA RÁPIDA","1/4 milla en menos de 8 s, solo",150],["PRUEBA DE BURNOUT","Burnout más largo sin reventar",100],["CAMBIO PERFECTO","5 cambios seguidos en verde",200],["ESQUIVA BACHES","La Habana, 10 baches",180],["CARRERA CALLEJERA","Rival random de tu nivel",250],["DESAFÍO DE CLIMA","Tokio: empieza seco, termina lloviendo",300],["RETO DEL SPONSOR","La carrera que pide NEON COLA",500]];
-secGrid.innerHTML=secData.map(function(s){return '<div class="card"><b>'+s[0]+'</b><p class="small">'+s[1]+'</p><b style="color:var(--gold)">Paga '+s[2]+' Oro</b><button class="btn orange" style="margin-top:8px" onclick="quickSec('+s[2]+',\''+s[0]+'\')">JUGAR</button></div>'}).join("");
-function quickSec(pay,name){S.tires=Math.max(0,S.tires-2);S.oro+=Math.round(pay*DIFFM[S.diff]*(1+collBonus()));S.exp+=10;save();syncTop();toast("⚡ "+name+": +"+Math.round(pay*DIFFM[S.diff]*(1+collBonus()))+" Oro · Gomas −2%");}
+function claimCaja(){show("s-boxes");renderBoxes();}
+var secData=[["entrega","ENTREGA RÁPIDA","1/4 milla en menos de 8 s",150],["burnout","PRUEBA DE BURNOUT","Burnout en la zona verde sin reventar",100],["cambio","CAMBIO PERFECTO","5 cambios seguidos en verde",200],["baches","ESQUIVA BACHES","La Habana, 10 baches",180],["callejera","CARRERA CALLEJERA","Rival random de tu nivel · 100 Oro si perdés",250],["clima","DESAFÍO DE CLIMA","Tokio: empieza seco, termina lloviendo",300],["sponsor","RETO DEL SPONSOR","La carrera que pide tu sponsor activo",500]];
+secGrid.innerHTML=secData.map(function(s){return '<div class="card"><b>'+s[1]+'</b><p class="small">'+s[2]+'</p><b style="color:var(--gold)">Paga '+s[3]+' Oro</b><button class="btn orange" style="margin-top:8px" onclick="playSec(\''+s[0]+'\')">JUGAR</button></div>'}).join("");
+function quickSec(pay,name){playSec("callejera");}
 /* ============ RACE ============ */
 var R=null,raf=null,lastT=0;
 function renderModes(){modeSw.innerHTML=["AUTO","SEMI","MANUAL"].map(function(m){return '<button data-m="'+m+'" class="'+(S.mode===m?"on":"")+'" onclick="S.mode=\''+m+'\';save();renderModes()">'+m+'</button>'}).join("");}
@@ -391,7 +516,8 @@ function openRaceSelect(){renderModes();rivalGrid.innerHTML=RIVALS.map(function(
  var serHtml=ser?("<p style='color:var(--gold)'><b>📊 Serie en curso: "+ser.wins+"–"+ser.losses+" · faltan "+(seriesNeed(r)-ser.wins)+" victoria(s) · próxima: carrera "+(ser.wins+ser.losses+1)+"</b></p>"):"";
  var beatenHtml=S.beaten[r.id]?'<p style="color:#22c55e"><b>✔ YA LE GANASTE — su auto es tuyo</b> · Si le volvés a ganar, te llevás 5.000 Oro en vez del auto</p>':"";
  return '<div class="card" style="'+(locked?"opacity:.6":"")+'"><b style="font-size:18px">JEFE '+r.n+' · '+r.name+'</b> <span class="pill">'+r.age+' años</span><p class="small">Auto: '+CARS[r.car].name+' · Serie: '+r.series+' carrera(s) · Gana quien llegue a '+seriesNeed(r)+' victorias · Si perdés la serie, empezás de cero</p><p>'+r.quote+'</p>'+racesHtml+serHtml+beatenHtml+'<p class="small">🏆 '+r.prize+'</p>'+(lockMsg?'<p style="color:#f87171"><b>'+lockMsg+'</b></p>':"")+'<button class="btn orange" '+(locked?"disabled":"")+' onclick="startRace(\''+r.id+'\')">'+(ser?"▶ CONTINUAR SERIE — CARRERA "+(ser.wins+ser.losses+1):"🏁 CORRER VS "+CARS[r.car].name)+'</button></div>'}).join("");show("s-select");}
-function startRace(rid){var rv=RIVALS.filter(function(x){return x.id===rid})[0];if(S.tires<=0){toast("🛞 ¡Gomas reventadas! Cambialas en el Taller");show("s-taller");renderTaller();return}
+function startRace(rid){var rv=RIVALS.filter(function(x){return x.id===rid})[0];if(S.day<=S.police.noRaceDay){toast("🚫 No podés correr hoy — la policía te dejó sin correr 1 día");return;}
+ if(S.tires<=0){toast("🛞 ¡Gomas reventadas! Cambialas en el Taller");show("s-taller");renderTaller();return}
  if(S.series&&S.series.rival!==rid&&(S.series.wins+S.series.losses)>0){toast("⚠️ Dejaste la serie vs "+S.series.rival.toUpperCase()+" — si volvés, empezás de cero");}
  if(!S.series||S.series.rival!==rid)S.series={rival:rid,wins:0,losses:0};
  var idx=S.series.wins+S.series.losses;var cfg=rv.races[Math.min(idx,rv.races.length-1)];
@@ -403,6 +529,8 @@ function startRace(rid){var rv=RIVALS.filter(function(x){return x.id===rid})[0];
  carOpp.innerHTML='<span class="carLabel" style="color:#fca5a5">'+rv.name.split(" — ")[0]+' · '+CARS[rv.car].name+'</span>'+carSVG(rv.car,210);
  btnClutch.style.display=mode==="MANUAL"?"inline-flex":"none";btnShift.style.display=mode==="AUTO"?"none":"inline-flex";
  var bw="",pos=[30,45,58,70,82];for(var b=0;b<cfg.bumps;b++){bw+='<div class="bache" style="left:'+pos[b%pos.length]+'%"></div>';R.bumpPos.push(402*pos[b%pos.length]/100);}baches.innerHTML=bw;
+ var cp0=document.getElementById("carPolice");if(cp0)cp0.style.display=cfg.police?"block":"none";
+ var pf0=document.getElementById("policeFlash");if(pf0)pf0.style.display="none";
  ["l1","l2","l3"].forEach(function(id){document.getElementById(id).className="light"});
  shiftMsg.textContent=cfg.motor100?"⚙️ Motor de Sofía al 100% — va a fondo todo el tiempo":cfg.manual?"⚔️ SOLO MANUAL: embrague + cambio en la zona verde":S.diff==="FACIL"?"FÁCIL: el semáforo te avisa 1 seg antes ⏰":"Esperá el verde…";
  var seq=[["l1","onR",600],["l2","onR",1400],["l3","onG",2200]];
@@ -423,8 +551,9 @@ function loop(now){if(!R||R.over)return;var dt=Math.min(.05,(now-lastT)/1000);la
  if(R.started){R.t+=dt;
   var bb=bossBonus(S.car,R.cfg);
   var grip=S.tireType==="SLICK"?1.2:1.0; if(S.tires<25)grip*=0.7; else if(S.tires<50)grip*=0.85;
-  if(R.cfg.weather.indexOf("Lluvia")>=0)grip*=S.tireType==="LLUVIA"?1.0:0.85;
+  if(R.cfg.weather.indexOf("Lluvia")>=0&&!R.cfg.weatherChange)grip*=S.tireType==="LLUVIA"?1.0:0.85;
   if(R.cfg.weather==="Tormenta")grip*=0.8;
+  if(R.rainOn)grip*=S.tireType==="LLUVIA"?1.0:0.85;
   if(S.items.slick&&S.tireType==="SLICK")grip*=1.05;
   if(S.items.pinturaFantasma&&R.cfg.weather.indexOf("Noche")>=0)grip*=1.05;
   grip*=bb.grip;
@@ -440,6 +569,8 @@ function loop(now){if(!R||R.over)return;var dt=Math.min(.05,(now-lastT)/1000);la
   // Baches de la pista (Desierto 3, La Habana 5, Estadio Final Secreto 5)
   if(R.bumpIdx<R.bumpPos.length&&R.dist>R.bumpPos[R.bumpIdx]){R.bumpIdx++;var loss=S.susp==="DURA"?0.1:S.susp==="MEDIA"?0.2:0.3;R.speed*=S.susp==="DURA"?0.95:S.susp==="MEDIA"?0.88:0.8;S.tut.bache=true;shiftMsg.textContent="🕳️ ¡BACHE! Perdiste "+loss.toFixed(1)+" s — con DURA perdés menos";carYou.classList.add("shake");setTimeout(function(){carYou.classList.remove("shake")},500);}
   if(R.police&&!R.policeWarned&&R.t>2){R.policeWarned=true;toast("🚨 ¡POLICÍA! Clandestina en el Estadio Final — si ganás, escapás limpio +500 Oro");}
+  if(R.custom&&R.custom.hiddenPolice&&!R.policeWarned&&R.t>3){R.policeWarned=true;var pf=document.getElementById("policeFlash");if(pf)pf.style.display="block";toast("🚨 ¡POLICIA! Había un patrullero escondido en el Desierto");}
+  if(R.cfg.weatherChange&&!R.rainOn&&R.dist>201){R.rainOn=true;raceWeather.textContent="Lluvia 🌧️";toast("🌧️ ¡Empezó a llover en Tokio! La pista se pone resbalosa");}
   if(R.dist>=402)return endRace(true); if(R.opp>=402)return endRace(false,R.rv.name.split(" — ")[0]+" llegó primero a los 402 m");
  }
  // render
@@ -450,15 +581,18 @@ function loop(now){if(!R||R.over)return;var dt=Math.min(.05,(now-lastT)/1000);la
  rTireTxt.textContent=Math.round(S.tires)+"%";rTireBar.style.width=S.tires+"%";rTempTxt.textContent=Math.round(R.temp)+"°";rTempBar.style.width=R.temp+"%";rTempBar.style.background=R.temp>80?"#ef4444":R.temp>55?"#f97316":"#22c55e";if(R.temp>82)rTempTxt.innerHTML+=' <span class="flash">🔴 ¡SOLTÁ!</span>';
  rSuspTxt.textContent=S.susp;rSuspBar.style.width=S.suspWear+"%";
  raf=requestAnimationFrame(loop);}
-function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFrame(raf);S.tut.race=true;if(R.mode==="SEMI")S.tut.semi=true;S.tut.taller=true;S.tut.sponsor=true;
+function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFrame(raf);
+ if(R.custom){return endCustomRace(won,reason);}
+ S.tut.race=true;if(R.mode==="SEMI")S.tut.semi=true;S.tut.taller=true;S.tut.sponsor=true;S.boxes.racesToday++;
  var wear=TIREW[S.diff]*(R.mode==="MANUAL"?1.25:R.mode==="SEMI"?1.12:1); S.tires=Math.max(0,S.tires-wear); S.motor=Math.max(5,S.motor-(R.temp>80?10:4)); S.suspWear=Math.max(5,S.suspWear-(R.cfg.bumps?3+R.cfg.bumps:3));
  var bb=bossBonus(S.car,R.cfg),cb=collBonus();
  var raceBase=200,total=0,plata=0,seriesHtml="";
  var ser=S.series||{rival:R.rv.id,wins:0,losses:0};
  if(won){total=Math.round(raceBase*DIFFM[S.diff]*MODEM[R.mode]*bb.oro*(1+cb))+R.perfect*50;plata=200;S.wins++;S.exp+=R.mode==="MANUAL"?120:100;ser.wins++;
    if(R.police){total+=500;seriesHtml+='<div class="kv"><span>🚨 Huida limpia</span><b>+500 Oro — la policía no te agarró</b></div>';}
-   if(S.exp>=200){S.nivel++;S.exp-=200;toast("⭐ ¡Subiste a Nivel "+S.nivel+"!")}
- }else{total=150;plata=100;S.losses++;ser.losses++;}
+   if(S.exp>=200){S.exp-=200;levelUp();}
+   bpAddXp(100);sponsorProgress(true);
+ }else{total=150;plata=100;S.losses++;ser.losses++;bpAddXp(40);sponsorProgress(false);}
  var need=seriesNeed(R.rv),seriesDone=false,seriesWon=false;
  if(ser.wins>=need){seriesDone=true;seriesWon=true;}
  else if(ser.losses>R.rv.series-need){seriesDone=true;seriesWon=false;}
@@ -469,6 +603,7 @@ function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFra
    if(S.owned.indexOf(R.rv.bossCar)<0){S.owned.push(R.rv.bossCar);S.bossCars[R.rv.bossCar]={from:R.rv.name.split(" — ")[0].replace("JEFE ",""),date:new Date().toLocaleDateString("es-UY"),paintOriginal:true};carMsg="🚗 ¡GANASTE EL AUTO! "+CARS[R.rv.bossCar].name+" — único, no se vende ni te lo quita la policía";}
    else{total+=5000;carMsg="🔁 Ya tenías su auto: +5.000 Oro en vez del auto";}
    S.beaten[R.rv.id]=true;
+   S.rep=Math.min(20,S.rep+1); /* reputación por ganarle a un jefe */
    if(R.rv.itemKey){S.items[R.rv.itemKey]=true;if(R.rv.itemKey==="taller")S.tallerRec=true;if(R.rv.itemKey==="cajaDios")S.title="LEYENDA SUPREMA";}
    seriesHtml+='<div class="kv"><span style="color:var(--gold)">🏆 PREMIO DE SERIE</span><b style="color:var(--gold)">+'+sOro+' Oro · '+R.rv.prize+'</b></div><div class="kv"><span>🚗 Auto de jefe</span><b>'+carMsg+'</b></div><div class="kv"><span>📊 Colección de jefes</span><b>'+bossCount()+'/10 · Bonus Oro +'+Math.round(collBonus()*100)+'% siempre</b></div>';
    S.series=null;
@@ -479,13 +614,397 @@ function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFra
    seriesHtml+='<div class="kv"><span>📊 Serie</span><b>'+ser.wins+'–'+ser.losses+' · te faltan '+(need-ser.wins)+' victoria(s) · podés pasar por el Taller antes de la próxima carrera</b></div>';
    S.series=ser;save();
  }
- S.oro+=total;S.plata+=plata;save();
+ S.oro+=total;S.plata+=plata;save();maybeMercadoSale();checkLevelRewards();
  resTitle.textContent=won?(seriesDone&&seriesWon?"🏆 ¡SERIE GANADA!":"🏆 ¡GANASTE!"):"🏁 PERDISTE";resTitle.style.color=won?"var(--gold)":"#f87171";
  resSub.textContent=reason||(won?("Le ganaste una carrera a "+R.rv.name+" en "+R.cfg.track+" ("+R.cfg.weather+")"):("Serie vs "+R.rv.name+" — entre carreras podés ir al Taller y reintentar"));
  resBox.innerHTML='<div class="kv"><span>Fórmula carrera</span><b>Base '+raceBase+' × Dificultad '+S.diff+' ('+DIFFM[S.diff]+') × Modo '+R.mode+' ('+MODEM[R.mode]+')'+(bb.oro>1?" × Bonus auto +5%":"")+' × Colección +'+Math.round(cb*100)+'%</b></div><div class="kv"><span>Cambios perfectos</span><b>'+R.perfect+' × 50 Oro</b></div><div class="kv"><span style="color:var(--gold)">PREMIO TOTAL</span><b style="color:var(--gold)">+'+total+' Oro · +'+plata+' Plata</b></div><div class="kv"><span>Desgaste</span><b>Gomas −'+wear.toFixed(1)+'% · Motor '+Math.round(S.motor)+'% · Suspensión '+Math.round(S.suspWear)+'%</b></div>'+seriesHtml+'<p class="tiny">DRAG LEGENDS — STUDIO FURUKAWA · Foto/Replay disponible</p>';
  var act=document.getElementById("resActions");
  if(act){if(!seriesDone){act.innerHTML='<button class="btn orange" style="width:auto" onclick="startRace(\''+R.rv.id+'\')">▶ SIGUIENTE CARRERA ('+(ser.wins+ser.losses+1)+'/'+R.rv.series+')</button><button class="btn teal" style="width:auto" onclick="show(\'s-taller\');renderTaller()">🔧 TALLER</button>';}else{act.innerHTML='<button class="btn gold" style="width:auto" onclick="openRaceSelect()">🏁 ELEGIR PRÓXIMO JEFE</button>';}}
  show("s-result");syncTop();}
+/* ================= FASE 2 — SISTEMAS ================= */
+/* ---- Días y reseteo diario ---- */
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function dailyReset(){var tk=todayKey();if(S.lastDay===tk)return;S.lastDay=tk;S.day=(S.day||1)+1;S.bp.seasonDay=Math.min(30,(S.bp.seasonDay||1)+1);
+ S.clan.doneToday=0;S.clan.lastDay=S.day;S.pink.usedDay=0;S.boxes.racesToday=0;S.boxes.freeClaimed=0;S.boxes.lastDay=S.day;
+ S.police.capturesToday=0;S.police.blockedClan=false;S.meet.shownDay=0;
+ if(S.sponsors.active&&S.day>S.sponsors.deadlineDay){toast("⏰ El sponsor "+S.sponsors.active.brand+" se fue sin pagar — se acabaron los 7 días");S.sponsors.active=null;S.livery=null;S.sponsor="NEON COLA";}
+ if(S.day%7===1&&S.sponsors.offers.length===0)genSponsorOffers();
+ if(S.sponsors.offers.length&&S.day-S.sponsors.week>=7)genSponsorOffers();
+ save();}
+function repMult(){return (S.garageLv>=5?0.8:1)*(S.workshopLv>=4?0.7:S.workshopLv===3?0.85:S.workshopLv===2?0.9:1);}
+function garageSlots(){return [0,3,6,10,15,25][S.garageLv]||3;}
+function ownedNormalCount(){return S.owned.filter(function(k){return !CARS[k].boss;}).length;}
+function canSellCar(k){if(!CARS[k])return false;if(CARS[k].boss)return false;if(CARS[k].noSell)return false;if(S.policeTaken===k)return false;return true;}
+
+/* ---- CELULAR DE TAPITA ---- */
+var PHONE_AV={ "Tío Joe":"👨‍🔧","Paco":"🧔","Lucía":"⚡","Valentina":"👑","Número desconocido":"❓","Mamá de Tío Joe":"👵","Sofía":"🔧" };
+function addMsg(from,text,opts){opts=opts||{};S.phone.msgs.push({from:from,text:text,t:Date.now(),read:false,act:opts.act||null,actLabel:opts.actLabel||null,clan:opts.clan||null});S.phone.unread++;save();if(typeof navigator!=="undefined"&&navigator.vibrate)navigator.vibrate([120,60,120]);toast("📱 BRR BRR — mensaje de "+from);}
+function seedPhone(){if(S.phone.msgs.length)return;
+ addMsg("Paco","Che, hay una clandestina esta noche en Ciudad Noche, ¿venís? Premio 5.000 Oro.",{});
+ addMsg("Tío Joe","Si vas, cuidado con la policía. Si te agarran, pagás fianza o perdés el auto.",{});
+ addMsg("Lucía","Te dejé un Nitro en el taller, no le digas a nadie.",{});
+ addMsg("Mamá de Tío Joe","Mijo, vení a comer 🍲",{act:"momFood",actLabel:"🍲 IR A COMER (+100 Oro)"});
+ S.phone.unread=S.phone.msgs.length;save();}
+function renderPhone(){seedPhone();var el=document.getElementById("phoneMsgs");if(!el)return;
+ document.getElementById("phoneScrSub").textContent=S.phone.unread>0?(S.phone.unread+" mensaje(s) nuevo(s) · Batería 98%"):"Sin mensajes nuevos";
+ var call=document.getElementById("phoneCall");
+ if(S.phone.call){call.innerHTML='<div class="card" style="border-color:#22c55e"><b>📞 LLAMADA ENTRANTE — '+S.phone.call.from+'</b><p class="small">'+S.phone.call.text+'</p><p class="tiny" style="color:#f87171">Si no atendés, perdés la carrera.</p></div>';}
+ else call.innerHTML="";
+ el.innerHTML=S.phone.msgs.slice().reverse().map(function(m,i){var idx=S.phone.msgs.length-1-i;
+  var act="";
+  if(m.act==="momFood"&&!m.done)act='<button class="btn gold" style="margin-top:6px" onclick="momFood('+idx+')">🍲 IR A COMER (+100 Oro)</button>';
+  if(m.clan&&!m.clanDone)act='<button class="btn orange" style="margin-top:6px" onclick="acceptClanFromMsg('+idx+')">🌙 ACEPTAR CLANDESTINA</button>';
+  return '<div class="msgRow"><div class="msgAv">'+(PHONE_AV[m.from]||"📱")+'</div><div class="msgBody"><div class="bubble"><b>'+m.from+':</b> '+m.text+act+'</div></div></div>';}).join("");
+ var cl=document.getElementById("clanList");
+ if(cl){cl.innerHTML=S.clan.offers.length?S.clan.offers.map(function(o,i){return '<div class="kv"><span>🌙 '+o.track+' · '+(o.hiddenPolice?"Policía escondida · ":"")+o.prize+' Oro</span><button class="btn orange" style="width:auto" onclick="startClandestine('+i+')">CORRER</button></div>'}).join(""):'<p class="small">Sin ofertas esta noche. Paco suele escribir al anochecer… <button class="btn ghost" style="width:auto" onclick="genClanOffer()">📱 PEDIRLE UNA A PACO</button></p>';}
+ S.phone.unread=0;save();syncTop();}
+function momFood(idx){var m=S.phone.msgs[idx];if(!m||m.done)return;m.done=true;S.oro+=100;save();syncTop();renderPhone();toast("🍲 ¡Mamá de Tío Joe te dio de comer! +100 Oro");}
+function genClanOffer(){if(S.police.blockedClan){toast("🚫 Tío Joe te bloqueó las clandestinas por hoy — 3 atrapadas");return null;}
+ if(S.clan.offers.length>=2){toast("Ya tenés ofertas pendientes en el celular 📱");return S.clan.offers[0];}
+ var tracks=[{track:"Ciudad Noche",bumps:0,weather:"Noche",hiddenPolice:false},{track:"La Habana",bumps:5,weather:"Noche",hiddenPolice:false},{track:"Desierto",bumps:0,weather:"Noche",hiddenPolice:true}];
+ var t=tracks[Math.floor(Math.random()*tracks.length)];
+ var prize=3000+Math.floor(Math.random()*5001);
+ var o={track:t.track,bumps:t.bumps,weather:t.weather,hiddenPolice:t.hiddenPolice,prize:prize};
+ S.clan.offers.push(o);save();
+ addMsg("Paco","Che, clandestina esta noche en "+t.track+(t.hiddenPolice?"… ojo, dicen que hay poli escondida.":"")+" Premio "+prize+" Oro. ¿Venís?",{clan:o});
+ return o;}
+function acceptClanFromMsg(idx){var m=S.phone.msgs[idx];if(!m||!m.clan)return;m.clanDone=true;var i=S.clan.offers.indexOf(m.clan);if(i<0){toast("Esa oferta ya expiró");renderPhone();return;}startClandestine(i);}
+function incomingCall(from,text,clanIdx){S.phone.call={from:from,text:text,clanIdx:(clanIdx===undefined?null:clanIdx)};save();if(typeof navigator!=="undefined"&&navigator.vibrate)navigator.vibrate([200,100,200,100,200]);toast("📞 BRR BRR — llamada de "+from);renderPhone();}
+function answerCall(){if(!S.phone.call){toast("No hay ninguna llamada 📱");return;}var c=S.phone.call;S.phone.call=null;save();
+ if(c.clanIdx!==null&&c.clanIdx!==undefined){toast("📞 Atendiste: clandestina confirmada 🌙");startClandestine(c.clanIdx);}else{toast("📞 Atendiste a "+c.from+" ✅");renderPhone();}}
+function hangUpCall(){if(!S.phone.call){toast("No hay ninguna llamada 📱");return;}var c=S.phone.call;S.phone.call=null;save();
+ if(c.clanIdx!==null&&c.clanIdx!==undefined){S.clan.offers.splice(c.clanIdx,1);save();toast("📕 Cortaste: perdiste la clandestina — Paco no te vuelve a llamar esta noche");}
+ else toast("📕 Cortaste la llamada");renderPhone();}
+
+/* ---- CARRERAS PERSONALIZADAS (clandestinas, secundarias, pink slip) ---- */
+function startCustomRace(spec){ /* spec: {kind, rivalName, opp, track, bumps, weather, prize, winMsg, loseMsg, tireWear, onEnd} */
+ if(S.day<=S.police.noRaceDay){toast("🚫 No podés correr hoy — la policía te dejó sin correr 1 día");return false;}
+ if(S.tires<=0){toast("🛞 ¡Gomas reventadas! Cambialas en el Taller");show("s-taller");renderTaller();return false;}
+ R={rv:{id:"custom",name:spec.rivalName||"Rival",opp:spec.opp||40,series:1,oro:spec.prize||0},cfg:{track:spec.track||"Ciudad Noche",bumps:spec.bumps||0,weather:spec.weather||"Día",weatherChange:!!spec.weatherChange,police:!!spec.police},mode:S.mode,t:0,dist:0,opp:0,speed:0,oppSpeed:0,rpm:0,gear:0,started:false,over:false,nitro:100,temp:18,perfect:0,clutch:false,gas:false,bumpIdx:0,startBonus:0,police:false,policeWarned:false,bumpPos:[],custom:spec,rainOn:false};
+ show("s-race");raceTitle.textContent=(spec.kind==="clan"?"🌙 CLANDESTINA — ":"")+spec.rivalName+" · "+spec.track;raceWeather.textContent=spec.weather+(spec.hiddenPolice?" · 🚔 ¿Policía?":"");
+ var rs=document.getElementById("raceStands");if(rs)rs.textContent=spec.track.toUpperCase()+" · "+spec.weather.toUpperCase()+" — TRIBUNA · NEON COLA · TALLER JOE · DRAG MOTORS";
+ carYou.innerHTML='<span class="carLabel" style="color:#7dd3fc">VOS · '+CARS[S.car].name+(S.livery?' · <span class="liveryTag">'+S.livery+'</span>':'')+'</span>'+carSVG(S.car,210);
+ carOpp.innerHTML='<span class="carLabel" style="color:#fca5a5">'+spec.rivalName+'</span>'+carSVG(spec.oppCar||"PUMA",210);
+ btnClutch.style.display=S.mode==="MANUAL"?"inline-flex":"none";btnShift.style.display=S.mode==="AUTO"?"none":"inline-flex";
+ var bw="",pos=[12,24,38,52,66,78,88,30,58,70];for(var b=0;b<(spec.bumps||0);b++){bw+='<div class="bache" style="left:'+pos[b%pos.length]+'%"></div>';R.bumpPos.push(402*pos[b%pos.length]/100);}baches.innerHTML=bw;
+ ["l1","l2","l3"].forEach(function(id){document.getElementById(id).className="light"});
+ var cp=document.getElementById("carPolice");if(cp)cp.style.display=(spec.policeCar||spec.hiddenPolice)?"block":"none";
+ var pf=document.getElementById("policeFlash");if(pf)pf.style.display="none";
+ if(spec.kind==="clan"){shiftMsg.textContent="🌙 Sin semáforo… Paco va a gritar ¡YA!";setTimeout(function(){if(!R||R.over)return;R.started=true;R.gear=1;shiftMsg.textContent="¡YA! 🔥 APRETÁ PARA ACELERAR";toast("🗣️ PACO: ¡YA!");},1200);}
+ else{shiftMsg.textContent="Esperá el verde…";[["l1","onR",600],["l2","onR",1400],["l3","onG",2200]].forEach(function(s){setTimeout(function(){if(!R||R.over)return;document.getElementById(s[0]).className="light "+s[1];if(s[1]==="onG"){R.started=true;R.gear=1;shiftMsg.textContent="¡YA! 🔥 APRETÁ PARA ACELERAR y cambiá en la zona verde";}},s[2]);});}
+ lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);return true;}
+function endCustomRace(won,reason){var spec=R.custom;var total=0,plata=0,extra="";
+ if(spec.kind==="sec"&&spec.id==="entrega"&&won&&R.t>=8){won=false;reason="Tardaste "+R.t.toFixed(2)+" s — más de 8 s, el paquete llegó tarde.";}
+ S.boxes.racesToday++;
+ if(spec.kind==="clan"){
+   S.tires=Math.max(0,S.tires-6);S.clan.doneToday++;S.crew+=2;
+   if(won){total=Math.round(spec.prize*DIFFM[S.diff]);S.wins++;S.exp+=20;S.clan.pacoWins++;
+     if(S.clan.pacoWins>=3&&S.decor.indexOf("Dibujo del hijo de Paco")<0){S.decor.push("Dibujo del hijo de Paco");extra+='<div class="kv"><span>🎨 Decoración</span><b>¡Dibujo del hijo de Paco desbloqueado (gratis) para tu Garaje!</b></div>';}
+     /* 30% policía — nunca 2 veces el mismo día si ya te atraparon */
+     var policeRoll=S.police.capturesToday===0&&Math.random()<0.30;
+     if(policeRoll){S.pendingPolice=true;extra+='<div class="kv"><span style="color:#f87171">🚨 ¡POLICÍA!</span><b style="color:#f87171">Te vieron salir de la clandestina. ¡Tenés que escapar!</b></div>';}
+   }else{S.losses++;}
+   extra+='<div class="kv"><span>Desgaste clandestina</span><b>Gomas −6% · Los sponsors no pagan · Cuenta como 2 carreras de Crew</b></div>';
+ }else if(spec.kind==="sec"){
+   S.tires=Math.max(0,S.tires-2);S.crew+=0.5;S.exp+=10;
+   if(won){total=Math.round(spec.prize*DIFFM[S.diff]*(1+collBonus()));S.wins++;if(spec.id==="sponsor"){S.rep=Math.min(20,S.rep+1);extra+='<div class="kv"><span>⭐ Reputación</span><b>+1 · Ahora '+S.rep+'/10</b></div>';}}else{total=spec.losePrize?Math.round(spec.losePrize*DIFFM[S.diff]):0;S.losses++;}
+   extra+='<div class="kv"><span>Secundaria</span><b>Gomas −2% · +10 EXP · +0.5 Crew · Nunca perdés el auto</b></div>';
+ }else if(spec.kind==="pink"){
+   S.tires=Math.max(0,S.tires-TIREW[S.diff]);S.pink.usedDay=S.day;
+   if(won){S.wins++;var rc=spec.rivalCar;if(S.owned.indexOf(rc)<0){S.owned.push(rc);S.spent[rc]=0;}total=Math.round(500*DIFFM[S.diff]);
+     extra+='<div class="kv"><span style="color:var(--gold)">🎰 PINK SLIP</span><b style="color:var(--gold)">¡TE QUEDASTE CON SU AUTO! '+CARS[rc].name+' es tuyo ahora</b></div>';}
+   else{S.losses++;var lost=S.car;S.owned.splice(S.owned.indexOf(lost),1);delete S.spent[lost];
+     if(S.owned.length===0){S.owned.push("FENIX");S.car="FENIX";S.tires=25;S.motor=40;S.spent.FENIX=0;
+       extra+='<div class="kv"><span style="color:#f87171">💔 PERDISTE TU AUTO</span><b style="color:#f87171">Tío Joe te dio un FENIX chocado (N1) para que no te quedes a pata. Gomas 25% · Motor 40%.</b></div>';}
+     else{S.car=S.owned[0];
+       extra+='<div class="kv"><span style="color:#f87171">💔 PERDISTE TU '+lost+'</span><b style="color:#f87171">El rival se lo llevó. Te queda '+S.car+'.</b></div>';}}
+ }
+ if(spec.kind!=="pink")bpAddXp(won?100:40);
+ if(spec.kind==="clan"&&won)bpAddXp(100);
+ if(spec.kind==="sec")bpAddXp(25);
+ sponsorProgress(won);
+ S.oro+=total;S.plata+=plata;save();maybeMercadoSale();checkLevelRewards();
+ resTitle.textContent=won?"🏆 ¡GANASTE!":"🏁 PERDISTE";resTitle.style.color=won?"var(--gold)":"#f87171";
+ resSub.textContent=reason||(won?spec.winMsg||"Victoria":"Derrota");
+ resBox.innerHTML='<div class="kv"><span>Tipo</span><b>'+spec.label+'</b></div><div class="kv"><span style="color:var(--gold)">PREMIO</span><b style="color:var(--gold)">+'+total+' Oro'+(plata?' · +'+plata+' Plata':'')+'</b></div>'+extra+'<p class="tiny">DRAG LEGENDS — STUDIO FURUKAWA · Foto/Replay disponible</p>';
+ var act=document.getElementById("resActions");
+ if(act){var html='<button class="btn gold" style="width:auto" onclick="openPhoto(\''+(S.pendingPolice?"ESCAPE DE LA POLICIA":(spec.label||"CARRERA"))+'\')">📸 FOTO / REPLAY</button>';
+  if(S.pendingPolice){S.pendingPolice=false;html+='<button class="btn red" style="width:auto" onclick="startPolicePursuit()">🚨 ¡ESCAPÁ DE LA POLICÍA!</button>';}
+  html+='<button class="btn orange" style="width:auto" onclick="show(\'s-menu\')">🏠 MENÚ</button>';
+  act.innerHTML=html;}
+ show("s-result");syncTop();}
+
+/* ---- CLANDESTINAS ---- */
+function startClandestine(i){var o=S.clan.offers[i];if(!o){toast("Esa oferta ya no existe");return;}
+ if(S.police.blockedClan){toast("🚫 Tío Joe te bloqueó las clandestinas por hoy");return;}
+ if(S.clan.doneToday>=3){toast("Ya corriste 3 clandestinas hoy 🌙");return;}
+ S.clan.offers.splice(i,1);
+ var oppBase=30+Math.floor(Math.random()*20);
+ startCustomRace({kind:"clan",label:"Clandestina · "+o.track,rivalName:"RIVAL CLANDESTINO",opp:oppBase,oppCar:["PUMA","TIGRE","CONDOR"][Math.floor(Math.random()*3)],track:o.track,bumps:o.bumps,weather:o.weather,hiddenPolice:o.hiddenPolice,policeCar:o.hiddenPolice,prize:o.prize,winMsg:"Ganaste la clandestina en "+o.track+" — cobrás "+o.prize+" Oro (sin sponsor)."});
+ save();}
+
+/* ---- POLICÍA: PERSECUCIÓN ---- */
+var PG=null;
+function startPolicePursuit(){if(S.police.capturesToday>=1){toast("La policía ya te atrapó una vez hoy — por hoy te dejan ir 🚔");show("s-menu");return;}
+ show("s-shift");
+ document.getElementById("shiftTitle").textContent="🚨 ¡ESCAPÁ DE LA POLICÍA!";
+ document.getElementById("shiftSub").textContent="WIIU WIIU — 10 segundos para escapar. 3 cambios perfectos seguidos + Nitro. Un cambio fallado = te agarran.";
+ document.getElementById("shiftNitroBtn").style.display="inline-flex";
+ document.getElementById("shiftSurrender").style.display="inline-flex";
+ document.getElementById("shiftTimer").style.display="inline";
+ PG={kind:"police",needle:10,dir:1,perfect:0,nitro:false,time:10,over:false};
+ document.getElementById("shiftProg").textContent="Cambios perfectos seguidos: 0/3 · Nitro: NO";
+ document.getElementById("shiftMsg2").textContent="La sirena suena: WIIU WIIU 🚔 · El patrullero viene atrás";
+ var pf=document.getElementById("policeFlash");if(pf)pf.style.display="none";
+ shiftGameLoop();}
+function shiftGameLoop(){if(!PG||PG.over)return;PG.needle+=PG.dir*2.4;if(PG.needle>=98){PG.needle=98;PG.dir=-1;}if(PG.needle<=2){PG.needle=2;PG.dir=1;}
+ var n=document.getElementById("shiftNeedle");if(n)n.style.left=PG.needle+"%";
+ if(PG.kind==="police"){PG.time-=0.05;var t=document.getElementById("shiftTimer");if(t)t.textContent="⏱️ "+Math.max(0,PG.time).toFixed(1)+" s";
+  if(PG.time<=0){return policeCaught("Se acabó el tiempo — el patrullero te encerró.");}}
+ setTimeout(shiftGameLoop,50);}
+function shiftGameShift(){if(!PG||PG.over)return;var inGreen=PG.needle>=55&&PG.needle<=72;
+ if(inGreen){PG.perfect++;document.getElementById("shiftMsg2").textContent="✔ ¡CAMBIO PERFECTO! ("+PG.perfect+"/"+(PG.kind==="police"?3:5)+")";
+  document.getElementById("shiftProg").textContent="Cambios perfectos seguidos: "+PG.perfect+"/"+(PG.kind==="police"?3:5)+(PG.kind==="police"?" · Nitro: "+(PG.nitro?"SÍ ✅":"NO"):"");
+  if(PG.kind==="police"&&PG.perfect>=3&&PG.nitro)return policeEscaped();
+  if(PG.kind==="cambio"&&PG.perfect>=5)return cambioPerfectoWon();}
+ else{if(PG.kind==="police")return policeCaught("Fallaste un cambio — el patrullero te alcanzó.");
+  PG.perfect=0;document.getElementById("shiftMsg2").textContent="❌ Cambio fallado — la racha vuelve a 0. Seguí intentando.";
+  document.getElementById("shiftProg").textContent="Cambios perfectos seguidos: 0/5";}}
+function shiftGameNitro(){if(!PG||PG.over)return;if(PG.kind!=="police")return;PG.nitro=true;document.getElementById("shiftMsg2").textContent="💨 ¡NITRO! El auto sale disparado…";
+ document.getElementById("shiftProg").textContent="Cambios perfectos seguidos: "+PG.perfect+"/3 · Nitro: SÍ ✅";
+ if(PG.perfect>=3)return policeEscaped();}
+function shiftGameSurrender(){if(!PG||PG.over)return;if(PG.kind==="police")policeCaught("Te entregaste. Manos arriba.");else{PG.over=true;show("s-sec");toast("Saliste del reto");}}
+function policeEscaped(){if(!PG||PG.over)return;PG.over=true;S.police.escapes++;S.police.streak++;
+ var msg="🚔 ¡ESCAPASTE DE LA POLICÍA! Racha de escapes: "+S.police.streak;
+ if(S.police.streak>=5&&S.title!=="REY DE LA CALLE"){S.title="REY DE LA CALLE";S.items.cajaAzul=true;msg+=" 👑 ¡TÍTULO REY DE LA CALLE + CAJA AZUL!";}
+ save();syncTop();
+ resTitle.textContent="🚔 ¡ESCAPASTE!";resTitle.style.color="var(--sky)";resSub.textContent=msg;
+ resBox.innerHTML='<div class="kv"><span>Escapes totales</span><b>'+S.police.escapes+'</b></div><div class="kv"><span>Racha</span><b>'+S.police.streak+' seguidos</b></div><div class="kv"><span>Título</span><b>'+(S.title||"—")+'</b></div>'+(S.items.cajaAzul?'<div class="kv"><span>🎁 Caja Azul</span><b>Reclamala en CAJAS</b></div>':"")+'<p class="tiny">DRAG LEGENDS — STUDIO FURUKAWA</p>';
+ var act=document.getElementById("resActions");if(act)act.innerHTML='<button class="btn gold" style="width:auto" onclick="openPhoto(\'ESCAPE DE LA POLICIA\')">📸 FOTO / REPLAY</button><button class="btn orange" style="width:auto" onclick="show(\'s-menu\')">🏠 MENÚ</button>';
+ show("s-result");syncTop();}
+function policeCaught(reason){if(!PG||PG.over)return;PG.over=true;S.police.captures++;S.police.capturesToday++;S.police.lastCapDay=S.day;S.police.streak=0;
+ var bossCar=!!(CARS[S.car]&&CARS[S.car].boss);
+ var lvl=carLevel(S.car);var bail=BAIL[lvl]||2000;if(bossCar)bail*=2;
+ if(S.police.captures>=3){S.police.blockedClan=true;}
+ save();
+ resTitle.textContent="🚔 TE ATRAPARON";resTitle.style.color="#f87171";resSub.textContent=reason+" · Atrapadas totales: "+S.police.captures+(S.police.captures>=3?" · Tío Joe te bloqueó las clandestinas por hoy":"");
+ var payOro=S.oro>=bail,payPlata=!payOro&&S.plata>=bail;
+ var html='<div class="kv"><span>Fianza '+(bossCar?"(auto de jefe: DOBLE)":"")+'</span><b>'+bail+' '+(payOro?"Oro":payPlata?"Plata":"Oro")+'</b></div>';
+ if(bossCar)html+='<div class="kv"><span>Auto de jefe</span><b>NUNCA te lo quitan. Pagás el doble o no podés correr 1 día.</b></div>';
+ html+='<div class="kv"><span>Si pagás</span><b>Recuperás el auto con −20% gomas y −20% motor</b></div><div class="kv"><span>Si no pagás</span><b>Perdés el auto'+(S.owned.length<=1?" — Tío Joe te da un N1 chocado":"")+'</b></div>';
+ resBox.innerHTML=html+'<p class="tiny">Solo 1 atrapada por día · DRAG LEGENDS — STUDIO FURUKAWA</p>';
+ var act=document.getElementById("resActions");
+ if(act){var b="";
+  if(payOro)b+='<button class="btn gold" style="width:auto" onclick="payBail(\'oro\','+bail+')">💰 PAGAR FIANZA · '+bail+' Oro</button>';
+  else if(payPlata)b+='<button class="btn gold" style="width:auto" onclick="payBail(\'plata\','+bail+')">🥈 PAGAR FIANZA · '+bail+' Plata</button>';
+  if(bossCar)b+='<button class="btn ghost" style="width:auto" onclick="skipRaceDay()">🚫 NO PAGAR — 1 DÍA SIN CORRER</button>';
+  else b+='<button class="btn red" style="width:auto" onclick="loseCarToPolice()">😞 PERDER EL AUTO</button>';
+  act.innerHTML=b;}
+ show("s-result");syncTop();}
+function payBail(cur,bail){if(cur==="oro"){if(S.oro<bail)return toast("No tenés ese Oro");S.oro-=bail;}else{if(S.plata<bail)return toast("No tenés esa Plata");S.plata-=bail;}
+ S.tires=Math.max(0,S.tires-20);S.motor=Math.max(5,S.motor-20);save();syncTop();show("s-menu");toast("💰 Pagaste la fianza — recuperaste tu "+S.car+" (−20% gomas, −20% motor)");}
+function skipRaceDay(){S.police.noRaceDay=S.day;save();show("s-menu");toast("🚫 Hoy no podés correr. Tu auto de jefe sigue siendo tuyo.");}
+function loseCarToPolice(){var lost=S.car;if(CARS[lost]&&CARS[lost].boss){toast("🔒 Un auto de jefe nunca se pierde — pagá la fianza o quedate sin correr");return;}
+ S.policeTaken=lost;S.owned.splice(S.owned.indexOf(lost),1);delete S.spent[lost];
+ if(S.owned.length===0){S.owned.push("FENIX");S.car="FENIX";S.tires=25;S.motor=40;S.spent.FENIX=0;save();syncTop();show("s-menu");toast("💔 Perdiste tu "+lost+". Tío Joe te dio un FENIX chocado (N1) para que no te quedes a pata.");}
+ else{S.car=S.owned[0];save();syncTop();show("s-menu");toast("💔 La policía se llevó tu "+lost+". Te queda "+S.car+".");}}
+
+
+/* ---- PINK SLIP ---- */
+function offerPinkSlip(){if(S.pink.usedDay===S.day){toast("🎰 Ya apostaste el auto hoy — 1 Pink Slip por día");return;}
+ if(CARS[S.car]&&CARS[S.car].boss){toast("🔒 NUNCA se apuesta un auto de jefe");return;}
+ if(S.tires<25){toast("🛞 Gomas por debajo del 25% — no podés apostar el auto");return;}
+ if(S.motor<=20||S.suspWear<=20){toast("🔧 Motor o suspensión rotos — arreglalo antes de apostar");return;}
+ var cands=RIVALS.filter(function(r){return !S.beaten[r.id];});var rv=cands.length?cands[Math.floor(Math.random()*cands.length)]:RIVALS[0];
+ var theirCar=rv.car.replace(/_.*/,"");var theirKey=Object.keys(CARS).filter(function(k){return !CARS[k].boss&&CARS[k].name===CARS[rv.car].name.split(" - ")[0];})[0]||"PUMA";
+ S.pink.pending={rival:rv.name,rivalCar:theirKey,opp:rv.opp};
+ show("s-pink");
+ document.getElementById("pinkBox").innerHTML='<div class="kv"><span>Rival</span><b>'+rv.name+'</b></div><div class="kv"><span>Su auto</span><b>'+CARS[theirKey].name+' · '+CARS[theirKey].hp+' HP</b></div><div class="kv"><span>Tu auto</span><b>'+S.car+' · '+CARS[S.car].hp+' HP · Gomas '+Math.round(S.tires)+'%</b></div><div class="kv"><span>Si ganás</span><b style="color:var(--gold)">Te quedás con su '+CARS[theirKey].name+'</b></div><div class="kv"><span style="color:#f87171">¿SEGURO? Si perdés, perdés tu '+S.car+'</span><b style="color:#f87171">1 por día · Nunca en clandestina · Nunca un auto de jefe</b></div>';
+ save();}
+function confirmPinkSlip(){var p=S.pink.pending;if(!p){toast("No hay apuesta activa");return;}
+ startCustomRace({kind:"pink",label:"PINK SLIP · Calle",rivalName:p.rival+" (PINK SLIP)",opp:p.opp,oppCar:p.rivalCar,rivalCar:p.rivalCar,track:"Ciudad Noche",bumps:0,weather:"Noche",prize:500,winMsg:"¡GANASTE EL PINK SLIP! Su auto es tuyo.",loseMsg:"Perdiste el Pink Slip…"});}
+
+/* ---- SPONSORS ---- */
+var SPONSOR_DEFS=[
+ {brand:"NEON COLA",goal:"Ganá 5 carreras con su pintura",need:5,rewardOro:5000,rewardTxt:"5.000 Oro"},
+ {brand:"TURBO MAX",goal:"Usá su Turbo en 10 carreras",need:10,rewardOro:0,rewardTxt:"Turbo N3 gratis"},
+ {brand:"GOMAS FLECHA",goal:"Ganá 3 carreras con gomas SLICK",need:3,rewardOro:3000,rewardTxt:"3.000 Oro"},
+ {brand:"TALLER JOE",goal:"Repará 3 veces en el Taller",need:3,rewardOro:2500,rewardTxt:"2.500 Oro"},
+ {brand:"PIZZA RÁPIDA",goal:"Quedá Top 3 en Car Meet (600+ likes)",need:1,rewardOro:2000,rewardTxt:"2.000 Oro"}];
+function genSponsorOffers(){var pool=SPONSOR_DEFS.slice();var offers=[];for(var i=0;i<3&&pool.length;i++){var d=pool.splice(Math.floor(Math.random()*pool.length),1)[0];var premium=S.rep>=10;offers.push({brand:d.brand,goal:d.goal,need:d.need,rewardOro:premium?d.rewardOro*2:d.rewardOro,rewardTxt:premium?d.rewardTxt+" ×2 (Reputación 10+)":d.rewardTxt,premium:premium});}
+ S.sponsors.offers=offers;S.sponsors.week=S.day;save();}
+function renderSponsors(){dailyReset();if(!S.sponsors.offers.length)genSponsorOffers();
+ var el=document.querySelector("#s-sponsor .grid");if(!el)return;
+ el.innerHTML=S.sponsors.offers.map(function(o,i){var act=S.sponsors.active&&S.sponsors.active.brand===o.brand;
+  return '<div class="card" style="'+(act?"border-color:var(--gold)":"")+'"><h3>'+(o.brand==="NEON COLA"?"🥤 ":o.brand==="TURBO MAX"?"🌀 ":o.brand==="GOMAS FLECHA"?"🛞 ":o.brand==="TALLER JOE"?"🔧 ":"🍕 ")+o.brand+(o.premium?" 👑 PREMIUM":"")+'</h3><p class="small">'+o.goal+'</p><b style="color:var(--gold)">Premio: '+o.rewardTxt+'</b>'+(act?'<p style="color:var(--gold)"><b>✅ ACTIVO · Progreso '+S.sponsors.progress+'/'+o.need+' · Vence día '+S.sponsors.deadlineDay+'</b></p><p class="small">Su logo está en tu auto (Livery). +20% likes en Car Meet.</p>':'<button class="btn gold" style="margin-top:8px" onclick="activateSponsor('+i+')">ACTIVAR</button>')+'</div>';}).join("");
+ var act2=S.sponsors.active;var sub=document.querySelector("#s-sponsor .small");if(sub)sub.textContent=act2?("Activo: "+act2.brand+" · "+S.sponsors.progress+"/"+act2.need+" · vence día "+S.sponsors.deadlineDay+" (7 días o se va sin pagar)"):"Solo 1 activo a la vez. Poné su logo en tu auto (Livery) para cobrar. En clandestinas no pagan. Reputación: "+S.rep+"/10 — a 10, sponsors PREMIUM.";}
+function activateSponsor(i){if(S.sponsors.active){toast("Ya tenés un sponsor activo — terminá ese primero");return;}var o=S.sponsors.offers[i];if(!o)return;
+ S.sponsors.active=o;S.sponsors.progress=0;S.sponsors.deadlineDay=S.day+7;S.livery=o.brand;S.sponsor=o.brand;S.tut.sponsor=true;save();syncTop();renderSponsors();toast("🤝 Sponsor "+o.brand+" activo ✅ · Logo en tu auto · 7 días");}
+function sponsorProgress(won){var a=S.sponsors.active;if(!a||!won)return;
+ if(a.brand==="NEON COLA")S.sponsors.progress++;
+ if(a.brand==="GOMAS FLECHA"&&S.tireType==="SLICK")S.sponsors.progress++;
+ if(a.brand==="TURBO MAX")S.sponsors.progress++;
+ if(S.sponsors.progress>=a.need)completeSponsor();}
+function completeSponsor(){var a=S.sponsors.active;if(!a)return;
+ if(a.rewardOro)S.oro+=a.rewardOro;
+ if(a.brand==="TURBO MAX"){S.items.turboN3=true;S.turbo=100;}
+ S.rep=Math.min(20,S.rep+1);toast("🤝 ¡SPONSOR COMPLETADO! "+a.brand+" te pagó: "+a.rewardTxt+" · Reputación "+S.rep);
+ S.sponsors.active=null;S.livery=null;S.sponsor="NEON COLA";S.sponsors.progress=0;save();syncTop();}
+
+/* ---- GARAJE / TALLER: NIVELES Y DECORACIÓN ---- */
+var GARAGE_LV=[{name:"CHATARRA",slots:3,cost:0,billetes:0,perk:""},{name:"BARRIO",slots:6,cost:3000,billetes:0,perk:""},{name:"PRO",slots:10,cost:8000,billetes:0,perk:""},{name:"ÉLITE",slots:15,cost:15000,billetes:0,perk:""},{name:"LEYENDA",slots:25,cost:25000,billetes:5,perk:"+25% Oro en Car Meet · 3 autos en vitrina · Reparación 20% más barata"}];
+var WORKSHOP_LV=[{name:"BARRIO",cost:0,billetes:0,perk:""},{name:"PRO",cost:5000,billetes:0,perk:"Reparación 10% más barata"},{name:"ÉLITE",cost:12000,billetes:0,perk:"Reparación 15% más barata · Dyno completo"},{name:"LEYENDA",cost:20000,billetes:5,perk:"Reparación 30% más barata · Dyno completo · Sofía trabaja acá"}];
+var DECOR=[{name:"Luces Neón",cost:1000},{name:"Piso Brillante",cost:2500},{name:"Pósters de Jefes",cost:1500},{name:"Elevador Dorado",cost:8000},{name:"Música de Garaje",cost:1200},{name:"Dibujo del hijo de Paco",cost:0,freeAfter:"Ganá 3 clandestinas"}];
+function upgradeGarage(){var next=S.garageLv+1;if(next>5)return toast("Tu Garaje ya es LEYENDA 👑");var lv=GARAGE_LV[next-1];
+ if(S.oro<lv.cost||S.billetes<lv.billetes)return toast("Te falta Oro o Billetes para el Garaje "+lv.name);
+ S.oro-=lv.cost;S.billetes-=lv.billetes;S.garageLv=next;save();renderGarage();syncTop();toast("🚗 ¡Garaje "+lv.name+"! "+lv.slots+" autos · "+lv.perk);}
+function upgradeWorkshop(){var next=S.workshopLv+1;if(next>4)return toast("Tu Taller ya es LEYENDA 👑");var lv=WORKSHOP_LV[next-1];
+ if(S.oro<lv.cost||S.billetes<lv.billetes)return toast("Te falta Oro o Billetes para el Taller "+lv.name);
+ S.oro-=lv.cost;S.billetes-=lv.billetes;S.workshopLv=next;save();renderTaller();syncTop();toast("🔧 ¡Taller "+lv.name+"! "+lv.perk);}
+function buyDecor(name){var d=DECOR.filter(function(x){return x.name===name;})[0];if(!d)return;
+ if(S.decor.indexOf(name)>=0)return toast("Ya tenés esa decoración");
+ if(name==="Dibujo del hijo de Paco"&&S.clan.pacoWins<3)return toast("🔒 El dibujo del hijo de Paco es gratis después de ganarle 3 clandestinas ("+S.clan.pacoWins+"/3)");
+ if(S.oro<d.cost)return toast("Te falta Oro");
+ S.oro-=d.cost;S.decor.push(name);save();renderGarage();syncTop();toast("✨ Decoración instalada: "+name);}
+function garageUpgradesHtml(){var g=GARAGE_LV[S.garageLv-1];var next=S.garageLv<5?GARAGE_LV[S.garageLv]:null;
+ var w=WORKSHOP_LV[S.workshopLv-1];var wnext=S.workshopLv<4?WORKSHOP_LV[S.workshopLv]:null;
+ return '<div class="card" style="margin-bottom:12px"><b>🏠 GARAJE NIVEL '+S.garageLv+' · '+g.name+'</b><p class="small">Guardás '+g.slots+' autos ('+ownedNormalCount()+' en uso) · '+(g.perk||"Sin perks todavía")+'</p>'+(next?'<button class="btn lime" onclick="upgradeGarage()">SUBIR A '+next.name+' · '+next.cost+' Oro'+(next.billetes?' + '+next.billetes+' 🎫':'')+' · '+next.slots+' autos'+(next.perk?' · '+next.perk:'')+'</button>':'<p style="color:var(--gold)"><b>👑 GARAJE LEYENDA — máximo nivel</b></p>')+
+ '<p class="small" style="margin-top:10px"><b>🔧 TALLER NIVEL '+S.workshopLv+' · '+w.name+'</b> · '+(w.perk||"Sin perks")+(wnext?' <button class="btn teal" style="width:auto" onclick="upgradeWorkshop()">SUBIR A '+wnext.name+' · '+wnext.cost+' Oro'+(wnext.billetes?' + '+wnext.billetes+' 🎫':'')+'</button>':"")+'</p>'+
+ '<p class="small"><b>✨ Decoración:</b> '+(S.decor.length?S.decor.join(" · "):"Ninguna todavía")+'</p><div style="display:flex;gap:6px;flex-wrap:wrap">'+DECOR.map(function(d){return '<button class="btn ghost" style="width:auto" onclick="buyDecor(\''+d.name+'\')">'+d.name+' · '+(d.cost?d.cost+" Oro":"GRATIS")+(d.freeAfter?" ("+d.freeAfter+")":"")+'</button>'}).join("")+'</div></div>';}
+
+/* ---- CAJAS ---- */
+var BOXES={MADERA:{cost:0,oro:[300,800],label:"🪵 MADERA"},AZUL:{cost:1500,oro:[1000,3000],label:"💙 AZUL"},DORADA:{cost:4000,oro:[3000,8000],label:"💛 DORADA"},NEGRA:{cost:10000,oro:[8000,20000],label:"🖤 NEGRA"},DIOS:{cost:25000,oro:[20000,50000],label:"👑 DIOS"}};
+var BOX_ITEMS=["Turbo N1","Nitro Azul","Gomas Slick","Alerón Carbono","Radiador N2","Motor Dorado N3","Pintura Fantasma","Luces Neón de Piso"];
+var BOX_ITEM_VAL={"Turbo N1":600,"Nitro Azul":900,"Gomas Slick":800,"Alerón Carbono":2500,"Radiador N2":900,"Motor Dorado N3":8000,"Pintura Fantasma":5000,"Luces Neón de Piso":500};
+function boxPrize(tier){var b=BOXES[tier];var r=Math.random();
+ if(r<0.45)return{kind:"oro",amt:Math.round((b.oro[0]+Math.random()*(b.oro[1]-b.oro[0]))/50)*50,txt:"Oro"};
+ if(r<0.75){var it=BOX_ITEMS[Math.floor(Math.random()*BOX_ITEMS.length)];return{kind:"item",amt:it,txt:it};}
+ if(r<0.9)return{kind:"plata",amt:Math.round(200+Math.random()*800),txt:"Plata"};
+ return{kind:"oro",amt:Math.round(b.oro[1]*1.5/50)*50,txt:"Oro (¡premio grande!)"};}
+function freeWoodAvailable(){return Math.floor(S.boxes.racesToday/3)-S.boxes.freeClaimed;}
+function openBox(tier){dailyReset();var b=BOXES[tier];if(!b)return;
+ var free=tier==="MADERA"&&freeWoodAvailable()>0;
+ if(!free){if(S.oro<b.cost){toast("Te falta Oro para la Caja "+tier+" ("+b.cost+")");return;}S.oro-=b.cost;}
+ else S.boxes.freeClaimed++;
+ var prizes=[boxPrize(tier),boxPrize(tier),boxPrize(tier)];
+ var lines=[],big="";
+ prizes.forEach(function(p,i){var isBig=i===2;var line="";
+  if(p.kind==="oro"){S.oro+=p.amt;line="🪙 +"+p.amt+" Oro";}
+  else if(p.kind==="plata"){S.plata+=p.amt;line="🥈 +"+p.amt+" Plata";}
+  else{var key=p.amt.replace(/ /g,"").toLowerCase();
+   if(S.items[key]){var val=Math.round((BOX_ITEM_VAL[p.amt]||500)*0.5);S.oro+=val;line="🔁 "+p.amt+" repetido → +"+val+" Oro (50% del valor)";}
+   else{S.items[key]=true;line="✨ ¡"+p.amt+"!";}}
+  if(isBig)big=line;lines.push((isBig?"🌟 GRAN PREMIO: ":"· ")+line);});
+ S.boxes.opened[tier]=(S.boxes.opened[tier]||0)+1;
+ save();syncTop();renderBoxes();
+ var res=document.getElementById("boxResult");
+ if(res){res.innerHTML='<b>'+b.label+' — se abrió con sacudida y luz ✨</b><p>'+lines.join("<br>")+'</p><p class="small" style="color:var(--gold)">'+big+'</p>';res.classList.add("boxGlow");setTimeout(function(){res.classList.remove("boxGlow")},2500);}
+ toast("🎁 ¡Caja "+tier+" abierta! 3 premios");}
+function renderBoxes(){dailyReset();var fw=freeWoodAvailable();
+ var ft=document.getElementById("boxFreeTxt");if(ft)ft.textContent="Caja Madera GRATIS cada 3 carreras por día: llevás "+S.boxes.racesToday+" carreras hoy · gratis disponibles: "+fw+(S.items.cajaAzul?" · 🎁 Tenés una CAJA AZUL por escapar 5 veces seguidas de la policía — abrila gratis:":"");
+ var g=document.getElementById("boxGrid");if(!g)return;
+ g.innerHTML=Object.keys(BOXES).map(function(t){var b=BOXES[t];var isFree=t==="MADERA"&&fw>0;
+  return '<div class="card center" id="box-'+t+'"><div style="font-size:40px">'+(t==="MADERA"?"🪵":t==="AZUL"?"💙":t==="DORADA"?"💛":t==="NEGRA"?"🖤":"👑")+'</div><b>CAJA '+t+'</b><p class="small">'+(isFree?"GRATIS ahora 🎁":b.cost+" Oro")+' · Abiertas: '+(S.boxes.opened[t]||0)+'</p><button class="btn gold" onclick="openBox(\''+t+'\')">ABRIR</button></div>';}).join("")+
+ (S.items.cajaAzul?'<div class="card center boxGlow"><div style="font-size:40px">💙</div><b>CAJA AZUL · REY DE LA CALLE</b><p class="small">Premio por 5 escapes seguidos</p><button class="btn gold" onclick="openBox(\'AZUL\');S.items.cajaAzul=false;save()">ABRIR GRATIS</button></div>':"");}
+
+/* ---- CAR MEET ---- */
+function renderMeet(){var el=document.getElementById("meetCard");if(!el)return;
+ el.innerHTML='<div class="small">TU AUTO EN EL MEET · '+CARS[S.car].type+' · '+CARS[S.car].hp+' HP'+(S.livery?' · <span class="liveryTag">'+S.livery+'</span>':'')+'</div><div class="center">'+carSVG(S.car,300)+'</div><b style="font-size:22px">'+S.car+'</b><p class="small">Mostralo una vez por día. Con sponsor +20% likes. Garaje LEYENDA +25% Oro. ZENITH: likes dobles.</p><button class="btn gold" onclick="doCarMeet()">📸 MOSTRAR AUTO EN EL MEET</button>';
+ var r=document.getElementById("meetResult");
+ if(r&&S.meet.lastLikes)r.innerHTML='<b>Último meet</b><p>'+S.meet.lastLikes+' likes · +'+S.meet.lastOro+' Oro</p>';}
+function doCarMeet(){if(S.meet.shownDay===S.day){toast("Ya mostraste el auto hoy — volvé mañana 📸");return;}
+ var likes=100+Math.floor(Math.random()*901);
+ if(S.livery)likes=Math.round(likes*1.2);
+ if(S.car==="ZENITH"||S.car==="ZENITH_LEYENDA")likes*=2;
+ var oro=likes;if(S.garageLv>=5)oro=Math.round(oro*1.25);
+ S.meet.shownDay=S.day;S.meet.lastLikes=likes;S.meet.lastOro=oro;S.meet.likes+=likes;S.oro+=oro;
+ if(likes>=600&&S.sponsors.active&&S.sponsors.active.brand==="PIZZA RÁPIDA"){S.sponsors.progress=1;completeSponsor();}
+ save();syncTop();renderMeet();
+ toast("📸 ¡"+likes+" likes! +"+oro+" Oro en el Car Meet");}
+
+/* ---- MERCADO ---- */
+var NPC_LISTINGS=[{car:"TIGRE",hp:130,parts:"Turbo N1",paint:"Verde lima",tires:80,motor:85,susp:90,price:4200,seller:"Lucía"},{car:"CONDOR",hp:175,parts:"Radiador N2",paint:"Gris",tires:70,motor:80,susp:85,price:6800,seller:"Diego"},{car:"FALCON",hp:260,parts:"Alerón Carbono",paint:"Naranja",tires:90,motor:92,susp:88,price:17500,seller:"Bruno"}];
+function sellPrice(k){return Math.round(((S.spent[k]||CARS[k].price||0))*0.6);}
+function listCarForSale(k){if(!canSellCar(k)){toast("🔒 Ese auto no se puede vender (jefe, nivel 10/20/30/50 o quitado por la policía)");return;}
+ if(S.owned.indexOf(k)<0){toast("No tenés ese auto");return;}
+ if(S.car===k){toast("No podés vender el auto que estás usando — cambiá de auto primero");return;}
+ var price=sellPrice(k);
+ S.mercado.push({car:k,price:price,mine:true});S.owned.splice(S.owned.indexOf(k),1);save();renderGarage();renderMercado();toast("🏪 "+CARS[k].name+" publicado en el Mercado por "+price+" Oro (60% de lo gastado)");}
+function renderMercado(){var mine=document.getElementById("mercMine");if(!mine)return;
+ mine.innerHTML=S.mercado.length?S.mercado.map(function(l,i){return '<div class="card center"><b>'+CARS[l.car].name+'</b>'+carSVG(l.car,200)+'<div class="small">HP '+CARS[l.car].hp+' · Gomas '+Math.round(S.tires)+'% · Motor '+Math.round(S.motor)+'% · Suspensión '+S.susp+'</div><b style="color:var(--gold)">'+l.price+' Oro</b><p class="tiny">Si se vende, cobrás el 90% ('+Math.round(l.price*0.9)+' Oro) · 10% comisión</p><button class="btn ghost" onclick="unlistCar('+i+')">RETIRAR</button></div>'}).join(""):'<p class="small">No tenés autos publicados. Vendé uno desde el Garaje.</p>';
+ document.getElementById("mercGrid").innerHTML=NPC_LISTINGS.map(function(l,i){return '<div class="card center"><b>'+CARS[l.car].name+'</b> <span class="small">de '+l.seller+'</span>'+carSVG(l.car,200)+'<div class="small">HP '+l.hp+' · Partes: '+l.parts+' · Pintura: '+l.paint+' · Gomas '+l.tires+'% · Motor '+l.motor+'% · Suspensión '+l.susp+'%</div><b style="color:var(--gold)">'+l.price+' Oro</b><button class="btn sky" onclick="buyListing('+i+')">COMPRAR</button></div>'}).join("");}
+function unlistCar(i){var l=S.mercado[i];if(!l)return;S.owned.push(l.car);S.mercado.splice(i,1);save();renderMercado();renderGarage();toast("Retiraste "+CARS[l.car].name+" del Mercado");}
+function buyListing(i){var l=NPC_LISTINGS[i];if(!l)return;
+ if(ownedNormalCount()>=garageSlots()){toast("🚗 Garaje lleno ("+garageSlots()+" autos) — subí el nivel del Garaje");return;}
+ if(S.oro<l.price){toast("Te falta Oro");return;}
+ S.oro-=l.price;S.owned.push(l.car);S.spent[l.car]=l.price;NPC_LISTINGS.splice(i,1);save();syncTop();renderMercado();toast("🏪 Compraste "+CARS[l.car].name+" en el Mercado");}
+function maybeMercadoSale(){if(!S.mercado.length)return;if(Math.random()<0.5){var l=S.mercado.shift();var pay=Math.round(l.price*0.9);S.oro+=pay;S.mercadoSold++;save();toast("🏪 ¡VENDIDO! Tu "+CARS[l.car].name+" se vendió por "+l.price+" Oro — cobrás "+pay+" Oro (90%, 10% comisión)");}}
+
+/* ---- BATTLE PASS ---- */
+function bpTier(){return Math.min(30,Math.floor(S.bp.xp/100)+1);}
+function bpAddXp(n){S.bp.xp+=n;save();syncTop();}
+function bpReward(t){if(t===30)return{free:{car:"LEON_HABANA",oro:0,txt:"🚗 LEÓN HABANA — auto exclusivo, nunca vuelve"},gold:{oro:10000,txt:"+10.000 Oro"}};
+ if(t%5===0)return{free:{oro:2000,txt:"+2.000 Oro"},gold:{oro:4000,txt:"+4.000 Oro"}};
+ if(t%3===0)return{free:{item:"Turbo N1",txt:"Turbo N1"},gold:{item:"Motor Dorado N3",txt:"Motor Dorado N3"}};
+ return{free:{oro:500,txt:"+500 Oro"},gold:{oro:1000,txt:"+1.000 Oro"}};}
+function renderBP(){var tier=bpTier();
+ var lt=document.getElementById("bpLevelTxt");if(lt)lt.textContent="Nivel "+tier+"/30 · XP "+S.bp.xp+" · Día "+S.bp.seasonDay+"/30";
+ var gt=document.getElementById("bpGoldTxt");if(gt)gt.textContent=S.bp.gold?"👑 PASE GOLD ACTIVO (premios dobles)":"Pase FREE";
+ var g=document.getElementById("bpGrid");if(!g)return;
+ var html="";
+ for(var t=1;t<=30;t++){var r=bpReward(t);var unlocked=t<=tier;var cf=S.bp.claimedF.indexOf(t)>=0;var cg=S.bp.claimedG.indexOf(t)>=0;
+  html+='<div class="card" style="'+(unlocked?"":"opacity:.55")+'"><b>Nivel '+t+'</b><p class="small">FREE: '+r.free.txt+'</p>'+(S.bp.gold?'<p class="small" style="color:var(--gold)">GOLD: '+r.gold.txt+'</p>':"")+
+  (unlocked?(cf?"<p style='color:#22c55e'>✔ FREE reclamado</p>":'<button class="btn gold" onclick="claimBP('+t+',false)">RECLAMAR FREE</button>'):"<p class='tiny'>🔒 Llegá al nivel "+t+"</p>")+
+  (S.bp.gold&&unlocked?(cg?"<p style='color:#22c55e'>✔ GOLD reclamado</p>":'<button class="btn gold" style="margin-top:6px" onclick="claimBP('+t+',true)">RECLAMAR GOLD</button>'):"")+'</div>';}
+ g.innerHTML=html;}
+function claimBP(t,gold){var tier=bpTier();if(t>tier){toast("🔒 Todavía no llegaste al nivel "+t);return;}
+ if(gold&&!S.bp.gold){toast("El track GOLD necesita el Pase Gold 👑");return;}
+ var claimed=gold?S.bp.claimedG:S.bp.claimedF;if(claimed.indexOf(t)>=0){toast("Ya reclamaste ese premio");return;}
+ var r=bpReward(t);var p=gold?r.gold:r.free;
+ if(p.car){if(S.owned.indexOf(p.car)<0)S.owned.push(p.car);S.spent[p.car]=0;toast("🚗 ¡"+CARS[p.car].name+" es tuyo! Auto exclusivo del Pase — nunca vuelve");}
+ if(p.oro)S.oro+=p.oro;
+ if(p.item){var key=p.item.replace(/ /g,"").toLowerCase();if(S.items[key]){S.oro+=Math.round((BOX_ITEM_VAL[p.item]||500)*0.5);toast("🔁 "+p.item+" repetido → 50% en Oro");}else S.items[key]=true;}
+ claimed.push(t);save();syncTop();renderBP();toast("🎫 Premio del Pase nivel "+t+" reclamado: "+p.txt);}
+function buyGoldPass(){if(S.bp.gold){toast("Ya tenés el Pase Gold 👑");return;}if(S.oro<2000){toast("Te falta Oro para el Pase Gold");return;}
+ S.oro-=2000;S.bp.gold=true;save();syncTop();renderBP();toast("👑 ¡PASE GOLD! Premios dobles en los 30 niveles");}
+
+/* ---- RECOMPENSAS DE NIVEL (CAJAS) ---- */
+var LEVEL_REWARDS={2:{box:"MADERA",oro:1000,item:"Turbo N1",txt:"Caja Madera · Turbo N1 + 1.000 Oro"},5:{box:"AZUL",oro:2000,item:"Llanta Dorada",txt:"Caja Azul · Llanta Dorada + 2.000 Oro"},10:{box:"AZUL",oro:5000,car:"SAMURAI",txt:"Caja Azul+ · SAMURAI R34 + 5.000 Oro"},15:{box:"DORADA",oro:0,item:"Motor Dorado N3",extra:"Nitro Morado",txt:"Caja Dorada · Motor Dorado N3 + Nitro Morado"},20:{box:"DORADA",oro:10000,car:"PANTERA",txt:"Caja Dorada+ · PANTERA + 10.000 Oro"},30:{box:"NEGRA",oro:20000,car:"ZENITH",billetes:10,txt:"Caja Negra · ZENITH + 20.000 Oro + 10 Billetes"},50:{box:"DIOS",oro:0,item:"Pintura Fuego",extra:"Alerón GT",txt:"Caja Dios · Pintura Fuego + Alerón GT + todo dorado"}};
+function levelUp(){S.nivel++;checkLevelRewards();toast("⭐ ¡Subiste a Nivel "+S.nivel+"!");}
+function checkLevelRewards(){var rw=LEVEL_REWARDS[S.nivel];if(!rw||S.levelRewards[S.nivel])return;S.levelRewards[S.nivel]=true;
+ if(rw.oro)S.oro+=rw.oro;if(rw.billetes)S.billetes+=rw.billetes;
+ if(rw.item){var key=rw.item.replace(/ /g,"").toLowerCase();if(S.items[key])S.oro+=250;else S.items[key]=true;}
+ if(rw.extra){var ek=rw.extra.replace(/ /g,"").toLowerCase();if(S.items[ek])S.oro+=250;else S.items[ek]=true;}
+ if(rw.car&&S.owned.indexOf(rw.car)<0){S.owned.push(rw.car);S.spent[rw.car]=0;}
+ if(S.nivel===50){S.items.pinturaFuego=true;S.items.aleronGT=true;}
+ toast("🎁 ¡NIVEL "+S.nivel+"! "+rw.txt+" (Caja "+rw.box+")");save();}
+
+/* ---- CARRERAS SECUNDARIAS (las 7) ---- */
+function playSec(id){
+ if(id==="entrega"){startCustomRace({kind:"sec",id:"entrega",label:"ENTREGA RÁPIDA · 1/4 milla < 8 s",rivalName:"RELOJ ⏱️",opp:22,oppCar:"FENIX",track:"Aeropuerto",bumps:0,weather:"Día",prize:150,winMsg:"¡1/4 de milla en menos de 8 segundos! +150 Oro",loseMsg:"Más de 8 s — el paquete llegó tarde."});return;}
+ if(id==="burnout"){show("s-burnout");BURN={v:0,holding:false,over:false};document.getElementById("burnTxt").textContent="Apretá y mantené el botón…";return;}
+ if(id==="cambio"){show("s-shift");document.getElementById("shiftTitle").textContent="⚙️ CAMBIO PERFECTO";document.getElementById("shiftSub").textContent="5 cambios perfectos seguidos en la zona verde. Premio: 200 Oro.";document.getElementById("shiftNitroBtn").style.display="none";document.getElementById("shiftSurrender").style.display="inline-flex";document.getElementById("shiftTimer").style.display="none";PG={kind:"cambio",needle:10,dir:1,perfect:0,nitro:false,time:999,over:false};document.getElementById("shiftProg").textContent="Cambios perfectos seguidos: 0/5";document.getElementById("shiftMsg2").textContent="Esperando tu primer cambio…";shiftGameLoop();return;}
+ if(id==="baches"){startCustomRace({kind:"sec",id:"baches",label:"ESQUIVA BACHES · La Habana, 10 baches",rivalName:"RIVAL HABANERO",opp:38,oppCar:"FALCON",track:"La Habana",bumps:10,weather:"Día",prize:180,winMsg:"Esquivaste los 10 baches y ganaste. +180 Oro"});return;}
+ if(id==="callejera"){var opp=30+Math.floor(Math.random()*25);var cars=["PUMA","TIGRE","CONDOR","LEON"];startCustomRace({kind:"sec",id:"callejera",label:"CARRERA CALLEJERA · Rival de tu nivel",rivalName:"RIVAL RANDOM",opp:opp,oppCar:cars[Math.floor(Math.random()*cars.length)],track:"Ciudad Noche",bumps:0,weather:"Noche",prize:250,losePrize:100,winMsg:"Ganaste la callejera. +250 Oro",loseMsg:"Perdiste… pero te llevás 100 Oro por correr."});return;}
+ if(id==="clima"){startCustomRace({kind:"sec",id:"clima",label:"DESAFÍO DE CLIMA · Tokio: seco → lluvia",rivalName:"RIVAL TOKIO",opp:44,oppCar:"DRAGON",track:"Tokio",bumps:0,weather:"Día → Lluvia",weatherChange:true,prize:300,winMsg:"Ganaste bajo la lluvia de Tokio. +300 Oro"});return;}
+ if(id==="sponsor"){if(!S.sponsors.active){toast("Necesitás un sponsor activo para el Reto del Sponsor 🤝");show("s-sponsor");renderSponsors();return;}
+  startCustomRace({kind:"sec",id:"sponsor",label:"RETO DEL SPONSOR · "+S.sponsors.active.brand,rivalName:"RIVAL DEL SPONSOR",opp:46,oppCar:"HALCON",track:"Tokio",bumps:0,weather:"Día",prize:500,winMsg:"¡Reto del sponsor completado! +500 Oro + reputación",loseMsg:"El sponsor no quedó contento…"});if(R&&R.custom){R.custom.sponsorBonus=true;}return;}
+}
+var BURN=null;
+function burnStart(){if(!BURN||BURN.over)return;BURN.holding=true;var iv=setInterval(function(){if(!BURN||!BURN.holding||BURN.over){clearInterval(iv);return;}BURN.v+=2.2;if(BURN.v>100)BURN.v=100;var n=document.getElementById("burnNeedle");if(n)n.style.left=BURN.v+"%";if(BURN.v>=100){clearInterval(iv);burnFail("💥 ¡REVENTASTE LA GOMA! Llegaste al rojo.");}},50);}
+function burnStop(){if(!BURN||BURN.over||!BURN.holding)return;BURN.holding=false;
+ if(BURN.v>=55&&BURN.v<=75){BURN.over=true;S.tires=Math.max(0,S.tires-2);S.oro+=100;S.plata+=50;S.crew+=0.5;S.exp+=10;bpAddXp(25);save();syncTop();document.getElementById("burnTxt").textContent="🔥 ¡BURNOUT PERFECTO en la zona verde! +100 Oro + 50 Plata";toast("🔥 Burnout perfecto: +100 Oro + 50 Plata");}
+ else if(BURN.v<55){document.getElementById("burnTxt").textContent="Muy corto… mantené más tiempo. Probá de nuevo.";}
+ else burnFail("💥 Te pasaste de la zona verde — la goma sufrió.");}
+function burnFail(msg){if(!BURN||BURN.over)return;BURN.over=true;S.tires=Math.max(0,S.tires-2);save();syncTop();document.getElementById("burnTxt").textContent=msg+" (−2% gomas)";toast(msg);}
+function cambioPerfectoWon(){if(!PG||PG.over)return;PG.over=true;S.tires=Math.max(0,S.tires-2);S.oro+=Math.round(200*DIFFM[S.diff]*(1+collBonus()));S.crew+=0.5;S.exp+=10;S.perfectShifts+=5;bpAddXp(25);save();syncTop();show("s-sec");toast("⚙️ ¡5 CAMBIOS PERFECTOS SEGUIDOS! +"+Math.round(200*DIFFM[S.diff]*(1+collBonus()))+" Oro");}
+
+/* ---- FOTO / REPLAY ---- */
+function openPhoto(caption){S.lastPhoto={car:S.car,caption:caption||"CARRERA",date:new Date().toLocaleDateString("es-UY")};save();
+ document.getElementById("photoCaption").textContent="📸 "+(caption||"FOTO / REPLAY");
+ document.getElementById("photoCard").innerHTML='<div class="small">'+CARS[S.car].type+' · '+CARS[S.car].hp+' HP · '+S.lastPhoto.date+'</div><div class="center">'+carSVG(S.car,320)+'</div><b style="font-size:24px">'+S.car+'</b><p><b>'+caption+'</b></p><p class="small">Corredor: '+S.name+' · Nivel '+S.nivel+' · Victorias '+S.wins+'</p>';
+ show("s-photo");}
+
 load();syncTop();setInterval(function(){if(S&&S.name)save()},5000);
 </script>
 </body>
