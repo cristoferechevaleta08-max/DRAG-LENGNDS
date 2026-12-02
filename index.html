@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>DRAG LEGENDS — STUDIO FURUKAWA</title>
+<style>
+:root{
+  --bg:#0b0d12; --panel:#1A1D24; --panel2:#22262f; --line:#333a47;
+  --orange:#FF9F45; --blue:#3B82F6; --teal:#2DD4BF; --lime:#A3E635; --sky:#38BDF8; --gold:#FACC15; --red:#EF4444;
+  --txt:#eef1f6; --mut:#9aa3b2;
+  --facil:#22c55e; --normal:#3B82F6; --dificil:#EF4444; --leyenda:#FACC15;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#05060a;color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+input,select{font-family:inherit;min-height:44px}
+h1,h2,h3{margin:.2em 0}
+.small{font-size:12px;color:var(--mut)} .tiny{font-size:11px;color:var(--mut)}
+/* ===== FRAME 16:9 ===== */
+#stage{max-width:1180px;margin:0 auto;padding:10px}
+#frame{position:relative;background:radial-gradient(1200px 500px at 20% -10%,#1d2a44 0%,transparent 55%),radial-gradient(900px 500px at 90% 0%,#2a1a3a 0%,transparent 50%),var(--bg);border:1px solid #2a3040;border-radius:18px;overflow:hidden;min-height:560px}
+@media (min-width:900px){ #frame{aspect-ratio:16/9;min-height:0} }
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #262c38;background:rgba(10,12,18,.75);flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.14em;font-size:13px}
+.brand b{color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#141821;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}
+.screen{display:none;padding:16px}
+.screen.on{display:block}
+.center{text-align:center}
+.logoBig{font-size:clamp(38px,7vw,72px);font-weight:1000;letter-spacing:.04em;line-height:.95;text-align:center}
+.logoBig span{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;border:2px solid;padding:12px 18px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:rgba(26,29,36,.92);color:var(--txt);font-size:15px;transition:.15s;width:100%}
+.btn:active{transform:scale(.98);filter:brightness(1.25)}
+.btn.orange{border-color:var(--orange);color:var(--orange);box-shadow:0 0 18px rgba(255,159,69,.25)}
+.btn.blue{border-color:var(--blue);color:#7db3ff;box-shadow:0 0 18px rgba(59,130,246,.25)}
+.btn.teal{border-color:var(--teal);color:var(--teal)}
+.btn.lime{border-color:var(--lime);color:var(--lime)}
+.btn.sky{border-color:var(--sky);color:var(--sky)}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+.btn.red{border-color:var(--red);color:#ff8a8a}
+.btn.ghost{border-color:var(--line);color:var(--mut)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#1e222c,#151922);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card.sel{outline:2px solid var(--gold)}
+.diff{border-radius:16px;padding:16px;border:2px solid;text-align:left;width:100%;background:#141821;color:var(--txt)}
+.bar{height:12px;background:#0d1016;border:1px solid #2c3342;border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;transition:width .3s}
+input[type=text]{width:100%;background:#0f1218;border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px 14px;font-size:18px;text-align:center}
+/* MENU */
+.menuBtns{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+@media(max-width:800px){.menuBtns{grid-template-columns:repeat(2,1fr)}}
+.heroCar{background:linear-gradient(180deg,#2a2118,#141821);border:1px solid #3a3325;border-radius:18px;padding:10px;overflow:hidden}
+/* RACE */
+#track{position:relative;height:230px;background:linear-gradient(180deg,#0e1a33 0%,#1a2b4d 45%,#232936 46%,#2A2E37 100%);border-radius:14px;overflow:hidden;border:1px solid #2c3342}
+#track .stands{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;color:#7dd3fc;opacity:.8}
+.lane{position:absolute;left:0;right:0;height:74px}
+.lane1{bottom:78px}.lane2{bottom:6px}
+.laneLine{position:absolute;left:0;right:0;bottom:0;border-top:2px dashed rgba(255,255,255,.35)}
+.carWrap{position:absolute;left:4%;width:210px;transition:none;will-change:transform}
+.carLabel{font-size:11px;font-weight:800;background:rgba(0,0,0,.65);display:inline-block;padding:2px 7px;border-radius:999px;margin-bottom:2px}
+.bache{position:absolute;bottom:2px;width:34px;height:10px;background:#0a0a0a;border-radius:50%;border:1px solid #444}
+.finish{position:absolute;right:6%;top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,#fff 0 10px,#111 10px 20px)}
+#rpmWrap{background:#0d1016;border:1px solid #2c3342;border-radius:12px;padding:10px;margin-top:10px}
+#rpmBar{position:relative;height:26px;background:linear-gradient(90deg,#14532d 0 55%,#22c55e 55% 72%,#7f1d1d 72% 100%);border-radius:8px;overflow:hidden}
+#rpmNeedle{position:absolute;top:0;bottom:0;width:5px;background:#fff;box-shadow:0 0 10px #fff;left:0%}
+.lights{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.light{width:26px;height:26px;border-radius:50%;background:#222;border:2px solid #444}
+.light.onR{background:#ef4444;box-shadow:0 0 16px #ef4444}.light.onG{background:#22c55e;box-shadow:0 0 16px #22c55e}
+.raceBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:640px){.raceBtns{grid-template-columns:1fr 1fr}}
+.modeSw{display:flex;gap:6px;flex-wrap:wrap}
+.modeSw button{flex:1;border-radius:999px;border:2px solid var(--line);background:#12151c;color:var(--mut);font-weight:900;padding:10px}
+.modeSw button.on[data-m="AUTO"]{border-color:#22c55e;color:#22c55e}.modeSw button.on[data-m="SEMI"]{border-color:var(--gold);color:var(--gold)}.modeSw button.on[data-m="MANUAL"]{border-color:var(--orange);color:var(--orange)}
+.toast{position:absolute;left:50%;transform:translateX(-50%);top:64px;background:#000;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:999px;font-weight:900;display:none;z-index:5;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #2c3342;font-size:14px}
+.phone{background:#111;border:2px solid #3a4152;border-radius:18px;padding:12px;max-width:360px;margin:0 auto}
+.phoneScr{background:#A3E635;color:#111;border-radius:10px;padding:12px;font-family:ui-monospace,monospace;font-weight:700;min-height:110px}
+.bubble{background:#fff;color:#111;border-radius:12px;padding:9px 11px;margin:8px 0;font-size:14px}
+#rotate{display:none}
+@media (orientation:portrait) and (max-width:760px){
+  #rotate{display:flex;position:fixed;inset:0;background:#05060a;z-index:99;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:12px}
+}
+.flash{animation:fl .5s infinite alternate}
+@keyframes fl{from{opacity:1}to{opacity:.35}}
+.shake{animation:sh .18s 3}
+@keyframes sh{0%{transform:translateX(0)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}
+footer{padding:12px 14px;border-top:1px solid #262c38;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a{color:var(--sky)}
+</style>
+</head>
+<body>
+<div id="rotate"><div style="font-size:44px">📱↻</div><h2>Gira el celular para jugar</h2><p class="small">DRAG LEGENDS se juega en horizontal 16:9.<br>STUDIO FURUKAWA</p></div>
+
+<div id="stage"><div id="frame">
+  <div class="topbar">
+    <div class="brand">STUDIO <b>FURUKAWA</b></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="pill">🪙 <span id="uiOro">0</span> Oro</span>
+      <span class="pill">🥈 <span id="uiPlata">0</span> Plata</span>
+      <span class="pill">🎫 <span id="uiBil">0</span></span>
+      <span class="pill">⭐ Nv <span id="uiNv">1</span></span>
+      <span class="pill" id="uiDiff">—</span>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <!-- CARGA -->
+  <section class="screen on" id="s-load">
+    <div class="center" style="padding:34px 10px">
+      <div class="small" style="letter-spacing:.3em">STUDIO FURUKAWA</div>
+      <div class="logoBig">DRAG<br><span>LEGENDS</span></div>
+      <p><b>STUDIO FURUKAWA presenta: DRAG LEGENDS</b><br><span class="small">Por Kesly Furukawa y el equipo de STUDIO FURUKAWA</span></p>
+      <div class="bar" style="max-width:420px;margin:18px auto"><i id="loadBar" style="width:5%;background:var(--orange)"></i></div>
+      <p class="tiny" id="loadTxt">Cargando Okinawa…</p>
+      <button class="btn orange" style="max-width:340px;margin:10px auto" onclick="startFlow()">▶ &nbsp;JUGAR</button>
+      <p class="tiny">Sin login · Guardado automático · Cap. 1 completo · Okinawa + Tokio · v2</p>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="screen" id="s-name">
+    <h2>🏁 Creá tu perfil de corredor</h2><p class="small">Capítulo 1 · Okinawa / Tokio · Tío Joe te espera en el taller.</p>
+    <div class="card" style="max-width:520px;margin:14px auto">
+      <label class="small">PONÉ TU NOMBRE DE CORREDOR</label>
+      <input type="text" id="inpName" maxlength="18" placeholder="Ej: Daniel" value="">
+      <button class="btn orange" style="margin-top:12px" onclick="toDiff()">CONTINUAR →</button>
+    </div>
+  </section>
+
+  <!-- DIFICULTAD -->
+  <section class="screen" id="s-diff">
+    <h2>⚠️ ¿QUÉ TAN BUENO SOS?</h2>
+    <p class="small">Elegí bien, porque después no podés cambiar tan fácil. <b>La dificultad es FIJA del perfil</b>, no de cada carrera. Solo se puede cambiar 1 vez cada 7 días.</p>
+    <div class="grid g2" style="margin-top:12px">
+      <button class="diff" style="border-color:var(--facil)" onclick="pickDiff('FACIL')"><b style="color:var(--facil);font-size:20px">FÁCIL · VERDE</b><br>“Soy nuevo, quiero aprender tranquilo”<br><span class="small">Rivales lentos · Zona verde gigante · Premio 70% Oro · Gomas −2% · Solo hasta Jefe 6</span></button>
+      <button class="diff" style="border-color:var(--normal)" onclick="pickDiff('NORMAL')"><b style="color:#7db3ff;font-size:20px">NORMAL · AZUL</b><br>“Ya jugué algo, quiero jugar normal”<br><span class="small">Zona verde normal · Premio 100% Oro · Gomas −4% · Hasta Jefe 6</span></button>
+      <button class="diff" style="border-color:var(--dificil)" onclick="pickDiff('DIFICIL')"><b style="color:#ff8a8a;font-size:20px">DIFÍCIL · ROJO</b><br>“Soy bueno, quiero reto”<br><span class="small">Rivales perfectos · Zona verde chiquita · Premio 150% Oro · Gomas −6% · Título MAESTRO · Hasta Jefe 9</span></button>
+      <button class="diff" style="border-color:var(--leyenda);opacity:.75" onclick="pickDiff('LEYENDA')"><b style="color:var(--leyenda);font-size:20px">🔒 LEYENDA · DORADO</b><br>“Soy pro, quiero sufrir”<br><span class="small">Bloqueado hasta Nivel 20 + ganarle a Mia (Jefe 6) · Premio 250% Oro · Título LEYENDA SUPREMA + Caja Dios</span></button>
+    </div>
+  </section>
+
+  <!-- DESGUACE / TUTORIAL AUTO -->
+  <section class="screen" id="s-junk">
+    <h2>🔧 DESGUACE — Elegí tu primer auto</h2>
+    <p class="small">Tutorial · Min 5: Tío Joe (55 años, mecánico y ex corredor) te regala un N1 chocado. Lo arreglás en el Taller y es tuyo.</p>
+    <div class="grid g3" id="junkGrid"></div>
+  </section>
+
+  <!-- MENU -->
+  <section class="screen" id="s-menu">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
+      <div><div class="small">STUDIO FURUKAWA · CAP 1 — TOKIO</div><h2 style="font-size:28px">Hola, <span id="menuName">Corredor</span> 👋</h2>
+      <p class="small" id="menuSub">Sponsor activo: <b style="color:var(--gold)">NEON COLA</b> · Próximo jefe: Paco, El Chatarra (56 años)</p></div>
+      <button class="btn gold" style="width:auto" onclick="show('s-phone')">📱 CELULAR <span id="phoneDot" style="color:#f87171">●</span></button>
+    </div>
+    <div class="heroCar" id="heroCar"></div>
+    <div class="menuBtns">
+      <button class="btn orange" onclick="openRaceSelect()">🏁 JUGAR</button>
+      <button class="btn teal" onclick="show('s-taller');renderTaller()">🔧 TALLER</button>
+      <button class="btn lime" onclick="show('s-garage');renderGarage()">🚗 GARAJE</button>
+      <button class="btn sky" onclick="show('s-tienda');renderTienda()">🛒 TIENDA</button>
+      <button class="btn gold" onclick="claimCaja()">🎁 CAJAS</button>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <button class="btn ghost" onclick="show('s-sec')">⚡ SECUNDARIAS</button>
+      <button class="btn ghost" onclick="show('s-sponsor')">🤝 SPONSORS</button>
+      <button class="btn ghost" onclick="show('s-about')">ℹ️ ACERCA DE STUDIO FURUKAWA</button>
+    </div>
+    <div class="card" style="margin-top:12px"><b>📋 Tutorial — Primeros 15 minutos</b><div id="tutList" style="margin-top:8px"></div></div>
+  </section>
+
+  <!-- GARAJE -->
+  <section class="screen" id="s-garage">
+    <h2>🚗 GARAJE <span class="small">Nivel 1 · Chatarra · Guardás 3 autos + Vitrina de Leyendas para los 10 autos de jefe (no ocupan lugar)</span></h2>
+    <p class="small">Colección de jefes: <b id="bossColl">0/10</b> · 3 autos +5% Oro · 6 autos +10% · 10 autos +20% siempre. Los autos de jefe no se venden, no se compran en Concesionario ni te los quita la policía. Si les sacás la pintura original, pierden su bonus.</p>
+    <div class="grid g3" id="garageGrid"></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button>
+  </section>
+
+  <!-- TALLER -->
+  <section class="screen" id="s-taller">
+    <h2 style="color:var(--teal)">🔧 TALLER DE TÍO JOE</h2>
+    <p class="small">Elevador al centro · Reparás, tuneás y revisás GOMAS, MOTOR y SUSPENSIÓN antes de correr.</p>
+    <div class="grid g2">
+      <div class="card"><h3>🛞 Gomas</h3><div class="kv"><span>Estado</span><b id="tTireTxt"></b></div><div class="bar"><i id="tTireBar"></i></div>
+        <div class="grid g3" style="margin-top:10px"><button class="btn ghost" onclick="buyTires('CALLE')">CALLE<br><span class="tiny">300 Plata</span></button><button class="btn ghost" onclick="buyTires('SLICK')">SLICK +20%<br><span class="tiny">800 Plata</span></button><button class="btn ghost" onclick="buyTires('LLUVIA')">LLUVIA<br><span class="tiny">600 Plata</span></button></div>
+        <p class="tiny">Si la goma tiene una rayita roja, está trucada — Tío Joe.</p></div>
+      <div class="card"><h3>🌡️ Motor / Temperatura</h3><div class="kv"><span>Vida del motor</span><b id="tMotorTxt"></b></div><div class="bar"><i id="tMotorBar" style="background:#f97316"></i></div>
+        <button class="btn teal" style="margin-top:10px" id="tRepMotor" onclick="repair('motor')">REPARAR MOTOR · 400 Plata</button>
+        <button class="btn ghost" style="margin-top:8px" onclick="toast('Radiador N2 instalado: se calienta más lento ❄️');S.radiator=2;save();renderTaller()">RADIADOR N2 · 900 Plata</button></div>
+      <div class="card"><h3>🌀 Suspensión</h3><p class="small">Elegí según la pista: lisa = BLANDA · con baches = DURA.</p>
+        <div class="grid g3"><button class="btn" style="border-color:#22c55e;color:#22c55e" onclick="setSusp('BLANDA')">BLANDA</button><button class="btn" style="border-color:var(--blue);color:#7db3ff" onclick="setSusp('MEDIA')">MEDIA</button><button class="btn" style="border-color:var(--red);color:#ff8a8a" onclick="setSusp('DURA')">DURA</button></div>
+        <div class="kv"><span>Actual</span><b id="tSuspTxt"></b></div><div class="kv"><span>Desgaste suspensión</span><b id="tSuspWear"></b></div>
+        <button class="btn teal" style="margin-top:8px" id="tRepSusp" onclick="repair('susp')">REPARAR SUSPENSIÓN · 300 Plata</button></div>
+      <div class="card"><h3>📊 DYNO</h3><div id="dynoTxt"></div>
+        <label class="small">TURBO <span id="turboVal"></span></label><input type="range" id="turboRange" min="0" max="100" value="50" style="width:100%" oninput="S.turbo=+this.value;save();renderTaller()">
+        <p class="tiny">Con Turbo alto el motor se calienta más rápido. En Desierto/Volcán, +20% más rápido.</p></div>
+    </div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button>
+  </section>
+
+  <!-- TIENDA -->
+  <section class="screen" id="s-tienda"><h2 style="color:var(--sky)">🛒 TIENDA DE PIEZAS — PARTS SHOP</h2><div class="grid g3" id="tiendaGrid"></div><button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- SELECT RIVAL -->
+  <section class="screen" id="s-select">
+    <h2>🏁 ELEGÍ RIVAL — Serie Cap. 1</h2>
+    <div class="grid g2" id="rivalGrid"></div>
+    <div class="card" style="margin-top:12px"><b>Modo de manejo</b><p class="small">Distinto de la dificultad (que es fija). AUTO 100% · SEMI 120% · MANUAL 150% + 20% EXP de premio.</p><div class="modeSw" id="modeSw"></div></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button>
+  </section>
+
+  <!-- CARRERA -->
+  <section class="screen" id="s-race">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b id="raceTitle">VS PACO</b><span class="pill">🌤️ <span id="raceWeather">Despejado</span></span><span class="pill">⏱️ <span id="raceTime">0.00</span>s</span><span class="pill">📏 <span id="raceDist">0</span> / 402 m</span></div>
+    <div class="lights"><div class="light" id="l1"></div><div class="light" id="l2"></div><div class="light" id="l3"></div></div>
+    <div id="track"><div class="stands" id="raceStands">CIUDAD NOCHE · OKINAWA — TRIBUNA · NEON COLA · TALLER JOE · DRAG MOTORS</div><div class="finish"></div>
+      <div class="lane lane1"><div class="carWrap" id="carOpp"></div><div class="laneLine"></div></div>
+      <div class="lane lane2"><div class="carWrap" id="carYou"></div><div class="laneLine"></div></div>
+      <div id="baches"></div>
+    </div>
+    <div class="grid g3" style="margin-top:10px">
+      <div><div class="small">🛞 GOMAS <span id="rTireTxt"></span></div><div class="bar"><i id="rTireBar" style="background:#22c55e"></i></div></div>
+      <div><div class="small">🌡️ TEMP. MOTOR <span id="rTempTxt"></span></div><div class="bar"><i id="rTempBar" style="background:#22c55e"></i></div></div>
+      <div><div class="small">🌀 SUSPENSIÓN <span id="rSuspTxt"></span></div><div class="bar"><i id="rSuspBar" style="background:#38bdf8"></i></div></div>
+    </div>
+    <div id="rpmWrap"><div style="display:flex;justify-content:space-between"><b>🎛️ RPM — Marcha <span id="gearTxt">N</span></b><span class="small">Zona verde = cambio PERFECTO (+50 Oro)</span></div>
+      <div id="rpmBar"><div id="rpmNeedle"></div></div><div class="small" id="shiftMsg">Esperá el semáforo…</div></div>
+    <div class="raceBtns">
+      <button class="btn blue" id="btnNitro" onclick="useNitro()">💨 NITRO</button>
+      <button class="btn orange" id="btnShift" onclick="doShift()">⚙️ CAMBIO</button>
+      <button class="btn gold" id="btnLaunch" onclick="doLaunch()">🚀 SALIDA PERFECTA</button>
+      <button class="btn red" id="btnClutch" style="display:none" onclick="doClutch()">🦶 EMBRAGUE</button>
+      <button class="btn teal" id="btnGas" onclick="holdGas()">🔥 APRETÁ PARA ACELERAR</button>
+      <button class="btn ghost" onclick="endRace(false,'Abandonaste la carrera')">SALIR</button>
+    </div>
+    <p class="tiny">En MANUAL: apretá EMBRAGUE + CAMBIO juntos en la zona verde. Si te pasás de RPM, el motor se rompe. Soltá 1 seg para enfriar si llega a rojo.</p>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="screen" id="s-result"><div class="center" style="padding:16px"><h2 id="resTitle" style="font-size:34px"></h2><p id="resSub"></p><div class="card" style="max-width:520px;margin:14px auto;text-align:left" id="resBox"></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn orange" style="width:auto" onclick="show('s-menu')">🏠 MENÚ</button><button class="btn gold" style="width:auto" onclick="toast('📸 Foto guardada: DRAG LEGENDS — STUDIO FURUKAWA')">📸 FOTO / REPLAY</button><button class="btn teal" style="width:auto" onclick="show('s-taller');renderTaller()">🔧 TALLER</button></div>
+  <div id="resActions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px"></div></div></section>
+
+  <!-- CELULAR -->
+  <section class="screen" id="s-phone"><h2 class="center">📱 CELULAR DE TAPITA</h2><div class="phone"><div class="phoneScr">DRAG LEGENDS<br>1 mensaje nuevo · Batería 98%</div>
+    <div class="bubble"><b>Paco:</b> “Che, hay una clandestina esta noche en Ciudad Noche, ¿venís? Premio 5.000 Oro.”</div>
+    <div class="bubble"><b>Tío Joe:</b> “Si vas, cuidado con la policía.”<br>“Si te agarran, pagás fianza o perdés el auto.”</div>
+    <div class="bubble"><b>Lucía:</b> “Te dejé un Nitro en el taller, no le digas a nadie.”</div>
+    <div style="display:flex;gap:8px"><button class="btn" style="border-color:#22c55e;color:#22c55e" onclick="toast('📞 Atendiste: clandestina desbloqueada esta noche 🌙')">📞 ATENDER</button><button class="btn red" onclick="show('s-menu')">📕 CORTAR</button></div></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- SECUNDARIAS -->
+  <section class="screen" id="s-sec"><h2>⚡ CARRERAS SECUNDARIAS</h2><p class="small">Rápidas, sin presión, solo −2% de gomas. Perfectas para farmear y probar el auto.</p><div class="grid g2" id="secGrid"></div><button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- SPONSORS -->
+  <section class="screen" id="s-sponsor"><h2>🤝 SPONSORS</h2><p class="small">Solo 1 activo a la vez. Poné su logo en tu auto (Livery) para cobrar. En clandestinas no pagan.</p>
+  <div class="grid g3"><div class="card"><h3>🥤 NEON COLA</h3><p class="small">Ganá 5 carreras con su pintura.</p><b style="color:var(--gold)">Premio: 5.000 Oro</b><button class="btn gold" style="margin-top:8px" onclick="toast('Sponsor NEON COLA activo ✅')">ACTIVAR</button></div>
+  <div class="card"><h3>🌀 TURBO MAX</h3><p class="small">Usá su Turbo en 10 carreras.</p><b style="color:var(--gold)">Premio: Turbo N3 gratis</b><button class="btn gold" style="margin-top:8px" onclick="toast('Sponsor TURBO MAX activo ✅')">ACTIVAR</button></div>
+  <div class="card"><h3>🍕 PIZZA RÁPIDA</h3><p class="small">Quedá Top 3 en Car Meet.</p><b style="color:var(--gold)">Premio: 2.000 Oro</b><button class="btn gold" style="margin-top:8px" onclick="toast('Sponsor PIZZA RÁPIDA activo ✅')">ACTIVAR</button></div></div>
+  <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <!-- ABOUT -->
+  <section class="screen" id="s-about"><h2>ℹ️ ACERCA DE STUDIO FURUKAWA</h2><div class="card">
+    <p><b>DRAG LEGENDS</b><br>Creado por <b>STUDIO FURUKAWA</b></p>
+    <div class="kv"><span>Kesly Furukawa</span><b>Fundador y Desarrollador Principal</b></div>
+    <div class="kv"><span>Halo Furukawa</span><b>Cofundador y Desarrollo Creativo</b></div>
+    <div class="kv"><span>Travis Furukawa</span><b>Desarrollo y Arte</b></div>
+    <div class="kv"><span>Kevin Furukawa</span><b>Desarrollo y Soporte</b></div>
+    <div class="kv"><span>Vladimir Fox</span><b>Desarrollador y Programador Colaborador Clave</b></div>
+    <p class="small">Diseño, Arte y Programación: STUDIO FURUKAWA · Sonido: STUDIO FURUKAWA<br>© 2026 STUDIO FURUKAWA — Todos los derechos reservados · Un juego de STUDIO FURUKAWA</p></div>
+    <button class="btn ghost" style="margin-top:12px" onclick="show('s-menu')">← MENÚ</button></section>
+
+  <footer><span class="tiny">© 2026 STUDIO FURUKAWA — Todos los derechos reservados</span><span class="tiny">Un juego de STUDIO FURUKAWA · Guardado automático 💾 <span id="saveTxt"></span></span></footer>
+</div></div>
+
+<script>
+/* ============ DATA ============ */
+var CARS={
+ FENIX:{name:"FENIX",type:"Kei",hp:110,color:"#22d3ee",price:2000,desc:"Liviano, se levanta mucho al acelerar. Suena agudo."},
+ PUMA:{name:"PUMA",type:"Compact",hp:120,color:"#a855f7",price:3500,desc:"El favorito de Paco. Equilibrado para Ciudad Noche."},
+ TIGRE:{name:"TIGRE",type:"Hatch",hp:130,color:"#a3e635",price:5000,desc:"El de Lucía. Ideal con Nitro. Verde lima."},
+ CONDOR:{name:"CÓNDOR",type:"Sedán N2",hp:175,color:"#9ca3af",price:8000,desc:"Auto de Diego, El Profesor."},
+ LEON:{name:"LEÓN",type:"Sedán N2",hp:190,color:"#2dd4bf",price:12000,desc:"Auto de Valentina, Reina del Desierto."},
+ FALCON:{name:"FALCON GT",type:"GT N4",hp:260,color:"#f97316",price:20000,desc:"GT N4 de calle. V8 ronco, hecho para La Habana."},
+ DRAGON:{name:"DRAGON S",type:"Deportivo N3",hp:230,color:"#7c3aed",price:16000,desc:"Deportivo N3. El que Mía dejó atrás… casi."},
+ SAMURAI:{name:"SAMURAI R34",type:"Deportivo N4",hp:280,color:"#f8fafc",price:26000,desc:"R34 de calle. Blanco, rápido y filoso."},
+ HALCON:{name:"HALCÓN",type:"Deportivo N3",hp:240,color:"#facc15",price:22000,desc:"Deportivo N3 con corazón dorado."},
+ CABALLO:{name:"CABALLO NEGRO",type:"Super N5",hp:320,color:"#111827",price:40000,desc:"Super N5 negro mate. Casi un fantasma."},
+ ZENITH:{name:"ZENITH",type:"Hiper N6",hp:750,color:"#facc15",price:999999,desc:"Hiper N6 de 750 HP. La leyenda hecha auto."},
+ /* ---- AUTOS DE JEFE (únicos: no se venden en Concesionario, no se pueden vender, la policía no te los quita) ---- */
+ PUMA_CHATARRA:{name:"PUMA - EL CHATARRA",type:"Compact N1 · JEFE",hp:120,color:"#8a5a2b",price:0,boss:true,owner:"Paco",bonus:"Ciudad Noche +5% Oro",desc:"El PUMA oxidado de Paco. Suspensión MEDIA, gomas Calle, Turbo N1."},
+ TIGRE_RELAMPAGO:{name:"TIGRE - LA RELÁMPAGO",type:"Hatch N1 · JEFE",hp:130,color:"#18181b",price:0,boss:true,owner:"Lucía",bonus:"De noche +10% velocidad",desc:"Negra con rayo amarillo. BLANDA, Calle, Nitro Azul N2."},
+ CONDOR_PROFESOR:{name:"CÓNDOR - EL PROFESOR",type:"Sedán N2 · JEFE",hp:175,color:"#9ca3af",price:0,boss:true,owner:"Diego",bonus:"Motor N2 tuneado · Caja Larga",desc:"El CÓNDOR de Diego. MEDIA, Calle, Caja Larga, Motor N2 tuneado."},
+ LEON_REINA:{name:"LEÓN - LA REINA",type:"Sedán N2 · JEFE",hp:190,color:"#e78fb3",price:0,boss:true,owner:"Valentina",bonus:"Desierto +15% agarre",desc:"Rosa desierto con corona. DURA, SLICK, Alerón Carbono."},
+ FALCON_TORO:{name:"FALCON GT - EL TORO",type:"GT N4 · JEFE",hp:260,color:"#b91c1c",price:0,boss:true,owner:"Bruno",bonus:"La Habana: mejor agarre y velocidad",desc:"El mejor en La Habana. DURA, Calle, Turbo N3, Motor V8 ronco."},
+ DRAGON_FANTASMA:{name:"DRAGON S - LA FANTASMA",type:"Deportivo N3 · JEFE",hp:230,color:"#6d28d9",price:0,boss:true,owner:"Mía",bonus:"Lluvia +20% agarre · brilla de noche",desc:"Pintura Fantasma que brilla de noche. BLANDA, LLUVIA, Nitro Morado."},
+ SAMURAI_R34:{name:"SAMURAI R34 - EL SAMURAI",type:"Deportivo N4 · JEFE",hp:280,color:"#f8fafc",price:0,boss:true,owner:"Kai",bonus:"Tokio +10% velocidad",desc:"Blanca y roja samurai. MEDIA, SLICK, Caja Corta, Motor N4."},
+ HALCON_INGENIERA:{name:"HALCÓN - LA INGENIERA",type:"Deportivo N3 · JEFE",hp:240,color:"#facc15",price:0,boss:true,owner:"Sofía",bonus:"Motor Dorado N3 +20 HP · nunca se calienta",desc:"BLANDA, SLICK, Motor Dorado N3, Radiador N3."},
+ CABALLO_FANTASMA:{name:"CABALLO NEGRO - EL FANTASMA",type:"Super N5 · JEFE",hp:320,color:"#0f172a",price:0,boss:true,owner:"El Fantasma",bonus:"Estadio Final +20% velocidad",desc:"Negro mate. BLANDA, SLICK, Turbo N5, Nitro Morado, Radiador N3."},
+ ZENITH_LEYENDA:{name:"ZENITH - LA LEYENDA",type:"Hiper N6 · JEFE",hp:750,color:"#facc15",price:0,boss:true,owner:"Don Rafa",bonus:"Verde leyenda con corona dorada · Car Meet doble likes",desc:"Motor N6 750 HP, todo dorado. La corona del drag."}
+};
+var RIVALS=[
+ {id:"paco",n:1,name:"PACO — El Chatarra",age:56,car:"PUMA_CHATARRA",opp:30,series:1,oro:1000,item:"Turbo N1",itemKey:"turboN1",bossCar:"PUMA_CHATARRA",cap:6,quote:"“Mi PUMA oxidado todavía muerde, pibe.”",prize:"1.000 Oro + Turbo N1 + Auto PUMA - EL CHATARRA",races:[{track:"Ciudad Noche",bumps:0,weather:"Noche"}]},
+ {id:"lucia",n:2,name:"LUCÍA — La Relámpago",age:24,car:"TIGRE_RELAMPAGO",opp:36,series:2,oro:1500,item:"Nitro Azul",itemKey:"nitroAzul",bossCar:"TIGRE_RELAMPAGO",cap:6,quote:"“Si parpadeás, ya llegué.”",prize:"1.500 Oro + Nitro Azul + Auto TIGRE - LA RELÁMPAGO",races:[{track:"Ciudad Noche",bumps:0,weather:"Día"},{track:"Ciudad Noche",bumps:0,weather:"Noche"}]},
+ {id:"diego",n:3,name:"DIEGO — El Profesor",age:42,car:"CONDOR_PROFESOR",opp:40,series:2,oro:2000,item:"Secreto de Tuning",itemKey:"secreto",bossCar:"CONDOR_PROFESOR",cap:6,quote:"“El drag es matemática a 200 km/h.”",prize:"2.000 Oro + Secreto de Tuning + CÓNDOR - EL PROFESOR",races:[{track:"Desierto",bumps:3,weather:"Día"},{track:"Ciudad Noche",bumps:0,weather:"Noche"}]},
+ {id:"valentina",n:4,name:"VALENTINA — La Reina del Desierto",age:31,car:"LEON_REINA",opp:44,series:3,oro:2500,item:"Gomas Slick",itemKey:"slick",bossCar:"LEON_REINA",cap:6,quote:"“El desierto es mío. Y mi corona también.”",prize:"2.500 Oro + Gomas Slick + LEÓN - LA REINA",races:[{track:"Desierto",bumps:3,weather:"Día"},{track:"Desierto",bumps:3,weather:"Día"},{track:"La Habana",bumps:5,weather:"Día"}]},
+ {id:"bruno",n:5,name:"BRUNO — El Toro",age:38,car:"FALCON_TORO",opp:48,series:3,oro:5000,item:"Alerón Carbono",itemKey:"aleron",bossCar:"FALCON_TORO",cap:6,quote:"“En La Habana mando yo. Y con tormenta, más.”",prize:"5.000 Oro + Alerón Carbono + FALCON GT - EL TORO",races:[{track:"La Habana",bumps:5,weather:"Día"},{track:"La Habana",bumps:5,weather:"Día"},{track:"La Habana",bumps:5,weather:"Tormenta"}]},
+ {id:"mia",n:6,name:"MÍA — La Fantasma",age:26,car:"DRAGON_FANTASMA",opp:52,series:4,oro:7000,item:"Pintura Fantasma",itemKey:"pinturaFantasma",bossCar:"DRAGON_FANTASMA",cap:6,quote:"“Dicen que no existo. En Tokio de noche, menos.”",prize:"7.000 Oro + Pintura Fantasma + DRAGON S - LA FANTASMA",races:[{track:"Tokio",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Noche · Lluvia"},{track:"Tokio",bumps:0,weather:"Noche · Lluvia"}]},
+ {id:"kai",n:7,name:"KAI — El Samurai",age:29,car:"SAMURAI_R34",opp:56,series:4,oro:10000,item:"",itemKey:"",bossCar:"SAMURAI_R34",cap:9,quote:"“El honor se gana a 300 km/h. Sin ayudas.”",prize:"10.000 Oro + SAMURAI R34 - EL SAMURAI",races:[{track:"Tokio",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Noche"},{track:"Tokio",bumps:0,weather:"Noche",manual:true}]},
+ {id:"sofia",n:8,name:"SOFÍA — La Ingeniera",age:30,car:"HALCON_INGENIERA",opp:60,series:5,oro:12000,item:"Motor Dorado N3",itemKey:"motorDorado",bossCar:"HALCON_INGENIERA",cap:9,quote:"“Mi motor no se calienta. El tuyo sí.”",prize:"12.000 Oro + Motor Dorado N3 + HALCÓN - LA INGENIERA",races:[{track:"Aeropuerto",bumps:0,weather:"Día"},{track:"Aeropuerto",bumps:0,weather:"Día"},{track:"Aeropuerto",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Día"},{track:"Tokio",bumps:0,weather:"Noche",motor100:true}]},
+ {id:"fantasma",n:9,name:"EL FANTASMA",age:42,car:"CABALLO_FANTASMA",opp:64,series:5,oro:20000,item:"Taller recuperado",itemKey:"taller",bossCar:"CABALLO_FANTASMA",cap:9,quote:"“El taller era mío. Vení a buscarlo… si podés.”",prize:"20.000 Oro + Taller recuperado + CABALLO NEGRO - EL FANTASMA",races:[{track:"Estadio Final",bumps:0,weather:"Noche"},{track:"Estadio Final",bumps:0,weather:"Noche"},{track:"Estadio Final",bumps:0,weather:"Noche"},{track:"Estadio Final",bumps:0,weather:"Noche"},{track:"Estadio Final",bumps:0,weather:"Noche",police:true}]},
+ {id:"donrafa",n:10,name:"JEFE DON RAFA — La Leyenda",age:70,car:"ZENITH_LEYENDA",opp:70,series:5,oro:50000,item:"Título LEYENDA SUPREMA + Caja Dios",itemKey:"cajaDios",bossCar:"ZENITH_LEYENDA",cap:10,legendOnly:true,quote:"“70 años. 750 caballos. Una sola leyenda.”",prize:"50.000 Oro + Título LEYENDA SUPREMA + Caja Dios + ZENITH - LA LEYENDA",races:[{track:"Estadio Final Secreto",bumps:0,weather:"Noche"},{track:"Estadio Final Secreto",bumps:0,weather:"Noche"},{track:"Estadio Final Secreto",bumps:0,weather:"Noche"},{track:"Estadio Final Secreto",bumps:0,weather:"Noche"},{track:"Estadio Final Secreto",bumps:5,weather:"Noche · Lluvia"}]}
+];
+var DIFFCAP={FACIL:6,NORMAL:6,DIFICIL:9,LEYENDA:10};
+var DIFFM={FACIL:0.7,NORMAL:1.0,DIFICIL:1.5,LEYENDA:2.5};
+var TIREW={FACIL:2,NORMAL:4,DIFICIL:6,LEYENDA:8};
+var MODEM={AUTO:1.0,SEMI:1.2,MANUAL:1.5};
+var S=null;
+function defState(){return{name:"",diff:"NORMAL",oro:1500,plata:1200,billetes:0,nivel:1,exp:0,car:"FENIX",owned:["FENIX"],tires:92,tireType:"CALLE",motor:88,suspWear:90,susp:"MEDIA",turbo:50,radiator:1,mode:"SEMI",wins:0,losses:0,perfectShifts:0,beaten:{},sponsor:"NEON COLA",tut:{race:false,junk:false,taller:false,semi:false,bache:false,sponsor:false},cajaClaimed:false,series:null,bossCars:{},items:{},title:"",tallerRec:false,cajaDiosClaimed:false};}
+function save(){try{localStorage.setItem("draglegends_v1",JSON.stringify(S));var e=document.getElementById("saveTxt");if(e)e.textContent=new Date().toLocaleTimeString();}catch(e){}}
+function load(){try{var r=localStorage.getItem("draglegends_v1");if(r){S=JSON.parse(r);migrate();return true;}}catch(e){}S=defState();return false;}
+function migrate(){var d=defState();for(var k in d){if(S[k]===undefined)S[k]=d[k];}S.beaten=S.beaten||{};S.tut=S.tut||d.tut;S.bossCars=S.bossCars||{};S.items=S.items||{};
+ /* Partidas v1: si ya le habías ganado a un jefe, su auto de jefe es tuyo (fecha desconocida) */
+ var mig={paco:"PUMA_CHATARRA",lucia:"TIGRE_RELAMPAGO",diego:"CONDOR_PROFESOR"};
+ for(var id in mig){if(S.beaten[id]&&!S.bossCars[mig[id]]){var rn=RIVALS.filter(function(x){return x.id===id})[0];S.bossCars[mig[id]]={from:rn.name.split(" — ")[0].replace("JEFE ",""),date:"—",paintOriginal:true};if(S.owned.indexOf(mig[id])<0)S.owned.push(mig[id]);}}
+}
+function seriesNeed(r){return Math.floor(r.series/2)+1;}
+function bossCount(){return Object.keys(CARS).filter(function(k){return CARS[k].boss&&S.owned.indexOf(k)>=0;}).length;}
+function collBonus(){var n=bossCount();return n>=10?0.20:n>=6?0.10:n>=3?0.05:0;}
+function bossBonus(key,cfg){var out={speed:1,grip:1,oro:1,heat:1};if(!key||!CARS[key]||!CARS[key].boss)return out;var rec=S.bossCars[key];if(rec&&rec.paintOriginal===false)return out; /* repintado: pierde el bonus */
+ var t=(cfg&&cfg.track)||"",w=(cfg&&cfg.weather)||"";
+ if(key==="PUMA_CHATARRA"&&t.indexOf("Ciudad Noche")>=0)out.oro=1.05;
+ if(key==="TIGRE_RELAMPAGO"&&w.indexOf("Noche")>=0)out.speed=1.10;
+ if(key==="LEON_REINA"&&t.indexOf("Desierto")>=0)out.grip=1.15;
+ if(key==="FALCON_TORO"&&t.indexOf("La Habana")>=0){out.grip=1.10;out.speed=1.05;}
+ if(key==="DRAGON_FANTASMA"&&w.indexOf("Lluvia")>=0)out.grip=1.20;
+ if(key==="SAMURAI_R34"&&t.indexOf("Tokio")>=0)out.speed=1.10;
+ if(key==="HALCON_INGENIERA")out.heat=0.4;
+ if(key==="CABALLO_FANTASMA"&&t.indexOf("Estadio Final")>=0)out.speed=1.20;
+ return out;}
+function carSVG(c,scale){var col=CARS[c]?CARS[c].color:"#888";return '<svg viewBox="0 0 320 92" width="'+(scale||210)+'" aria-label="Auto '+c+' de perfil mirando a la derecha"><ellipse cx="160" cy="84" rx="140" ry="6" fill="rgba(0,0,0,.45)"/><path d="M12 62 L38 58 L62 34 Q70 26 92 25 L168 24 Q196 24 214 38 L238 52 L292 56 Q308 58 308 66 L308 72 L12 72 Z" fill="'+col+'" stroke="#0b0d12" stroke-width="2"/><path d="M78 32 L100 28 L150 28 L150 50 L74 52 Z M158 28 L182 28 Q198 30 208 42 L214 50 L158 50 Z" fill="#cbd5e1" opacity=".85" stroke="#111" stroke-width="1.5"/><rect x="18" y="58" width="26" height="6" rx="3" fill="#fef08a"/><rect x="282" y="58" width="18" height="6" rx="3" fill="#f87171"/><circle cx="72" cy="72" r="17" fill="#111" stroke="#6b7280" stroke-width="3"/><circle cx="248" cy="72" r="17" fill="#111" stroke="#6b7280" stroke-width="3"/><g stroke="#9ca3af" stroke-width="2"><line x1="72" y1="60" x2="72" y2="84"/><line x1="60" y1="72" x2="84" y2="72"/><line x1="248" y1="60" x2="248" y2="84"/><line x1="236" y1="72" x2="260" y2="72"/></g></svg>';}
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});document.getElementById(id).classList.add("on");syncTop();window.scrollTo(0,0);}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600);}
+function syncTop(){if(!S)return;uiOro.textContent=S.oro;uiPlata.textContent=S.plata;uiBil.textContent=S.billetes;uiNv.textContent=S.nivel;var d=uiDiff;d.textContent=S.diff||"—";d.style.borderColor=S.diff==="FACIL"?"#22c55e":S.diff==="DIFICIL"?"#ef4444":S.diff==="LEYENDA"?"#facc15":"#3B82F6";var mn=document.getElementById("menuName");if(mn)mn.textContent=S.name||"Corredor";
+ var ms=document.getElementById("menuSub");if(ms){var nx=RIVALS.filter(function(r){return !S.beaten[r.id]})[0];var bc=bossCount();ms.innerHTML="Cap. 1: <b>"+bc+"/10 jefes</b> · Bonus colección +"+Math.round(collBonus()*100)+"% Oro · "+(S.title?("🏆 "+S.title+" · "):"")+(nx?("Próximo jefe: "+nx.name+" ("+nx.age+" años)"):("🎉 ¡CAP. 1 COMPLETO!"))+" · Sponsor: <b style='color:var(--gold)'>"+S.sponsor+"</b>";}
+ var hc=document.getElementById("heroCar");if(hc&&S.car)hc.innerHTML='<div class="small">TU AUTO ACTUAL · '+CARS[S.car].type+' · '+CARS[S.car].hp+' HP · Suspensión '+S.susp+' · Gomas '+S.tireType+' '+Math.round(S.tires)+'%</div><div class="center">'+carSVG(S.car,300)+'</div><div class="center"><b style="font-size:22px">'+S.car+'</b> <span class="small">'+CARS[S.car].desc+'</span></div>';renderTut();}
+function renderTut(){var el=document.getElementById("tutList");if(!el||!S)return;var items=[["race","Min 0–2 · Primera carrera en Okinawa (APRETÁ PARA ACELERAR)"],["junk","Min 5 · Desguace: elegir FENIX, PUMA o TIGRE"],["taller","Min 10 · Taller: gomas, motor y suspensión"],["semi","Min 12 · Aprender modo SEMI"],["bache","Min 13 · Bache en La Habana: soltar antes y usar DURA"],["sponsor","Min 14 · Sponsor NEON COLA"]];el.innerHTML=items.map(function(i){return '<div class="kv"><span>'+(S.tut[i[0]]?"✅ ":"⬜ ")+i[1]+'</span></div>'}).join("");}
+var li=0;var lt=setInterval(function(){li+=20;if(li>100){li=100;clearInterval(lt)}loadBar.style.width=li+"%";loadTxt.textContent=li<50?"Cargando Okinawa…":li<90?"Calentando motor…":"¡Listo!";},180);
+function startFlow(){if(load()&&S.name&&S.diff){show("s-menu");toast("💾 Partida guardada cargada — ¡Hola de nuevo, "+S.name+"!");}else{S=defState();show("s-name");}}
+function toDiff(){var v=inpName.value.trim();if(!v){toast("Poné tu nombre de corredor 🏁");return}S.name=v;save();show("s-diff");}
+function pickDiff(d){if(d==="LEYENDA"){toast("🔒 LEYENDA se desbloquea en Nivel 20 + ganarle a Mia");return}S.diff=d;save();renderJunk();show("s-junk");toast("Dificultad FIJA: "+d+" — queda para todo el perfil");}
+function renderJunk(){junkGrid.innerHTML=["FENIX","PUMA","TIGRE"].map(function(k){var c=CARS[k];return '<div class="card center"><b style="color:'+c.color+';font-size:20px">'+c.name+'</b><div class="small">'+c.type+' · '+c.hp+' HP · N1</div>'+carSVG(k,230)+'<p class="small">'+c.desc+'</p><p class="tiny">Chocado: abollado, vidrio roto, rueda pinchada. Se repara en el Taller.</p><button class="btn orange" onclick="pickCar(\''+k+'\')">ELEGIR '+c.name+'</button></div>'}).join("");}
+function pickCar(k){S.car=k;if(S.owned.indexOf(k)<0)S.owned.push(k);S.tut.junk=true;S.tut.race=true;save();show("s-menu");toast("🚗 ¡"+k+" es tuyo! Tío Joe lo dejó como nuevo en el Taller.");}
+function renderGarage(){var bc=bossCount();bossColl.textContent=bc+"/10";
+ garageGrid.innerHTML=Object.keys(CARS).map(function(k){var c=CARS[k],own=S.owned.indexOf(k)>=0;var rec=S.bossCars[k];
+  var label=c.boss?c.name+" (de "+(rec?rec.from:c.owner)+")":c.name;
+  var sub=c.boss?("🏆 Auto de jefe · Ganado el "+(rec?rec.date:"—")+" · "+(rec&&rec.paintOriginal===false?"⚠️ Repintado: bonus perdido":"🎨 Pintura original · Bonus: "+c.bonus)):c.type+" · "+c.hp+" HP";
+  var btns="";
+  if(own){btns='<button class="btn teal" onclick="S.car=\''+k+'\';save();renderGarage();syncTop()">'+(S.car===k?"✔ EN USO":"USAR ESTE AUTO")+"</button>";
+   if(c.boss&&rec)btns+='<button class="btn ghost" style="margin-top:8px" onclick="repaintBoss(\''+k+'\')">'+(rec.paintOriginal?"🎨 REPINTAR (PIERDE EL BONUS)":"🎨 RESTAURAR PINTURA ORIGINAL")+"</button>";}
+  else if(c.boss){btns='<p class="small">🔒 Auto de jefe único — no se vende en Concesionario, no se puede vender y la policía no te lo quita. Ganale a '+c.owner+' para ganarlo.</p>';}
+  else{btns='<button class="btn ghost" onclick="buyCar(\''+k+'\')">COMPRAR · '+c.price+' Oro</button>';}
+  return '<div class="card center '+(S.car===k?"sel":"")+'" style="'+(own?"":"opacity:.6")+";"+(c.boss&&own?"border-color:var(--gold)":"")+'"><b style="color:'+c.color+'">'+label+'</b><div class="small">'+sub+'</div>'+carSVG(k,210)+'<p class="small">'+(own?c.desc:"🔒 Se consigue en Concesionario / ganándole a su dueño")+'</p>'+btns+'</div>';}).join("");}
+function repaintBoss(k){var rec=S.bossCars[k];if(!rec)return;rec.paintOriginal=!rec.paintOriginal;save();renderGarage();toast(rec.paintOriginal?"🎨 Pintura original restaurada — bonus activo de nuevo":"⚠️ Repintaste el auto de jefe: perdió su bonus. Restaurá la pintura para recuperarlo");}
+function buyCar(k){var c=CARS[k];if(c.boss){toast("🔒 Los autos de jefe no se venden en Concesionario — hay que ganarlos en la pista");return}if(S.oro<c.price){toast("Te falta Oro 🪙");return}S.oro-=c.price;S.owned.push(k);S.car=k;save();renderGarage();syncTop();toast("🚗 Compraste "+k+" en DRAG MOTORS");}
+function tireState(p){return p>=80?["NUEVO","#22c55e"]:p>=50?["USADO −5% agarre","#eab308"]:p>=25?["GASTADO −15% agarre","#f97316"]:p>0?["PELADO −30% agarre","#ef4444"]:["REVENTADO","#ef4444"];}
+function renderTaller(){var ts=tireState(S.tires);tTireTxt.textContent=Math.round(S.tires)+"% · "+S.tireType+" · "+ts[0];tTireBar.style.width=S.tires+"%";tTireBar.style.background=ts[1];tMotorTxt.textContent=Math.round(S.motor)+"%";tMotorBar.style.width=S.motor+"%";tSuspTxt.textContent=S.susp;tSuspWear.textContent=Math.round(S.suspWear)+"%";turboVal.textContent=S.turbo+"%";turboRange.value=S.turbo;
+ var rm=document.getElementById("tRepMotor"),rs=document.getElementById("tRepSusp");if(rm)rm.textContent="REPARAR MOTOR · "+(S.tallerRec?200:400)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");if(rs)rs.textContent="REPARAR SUSPENSIÓN · "+(S.tallerRec?150:300)+" Plata"+(S.tallerRec?" (Taller recuperado −50%)":"");var car=CARS[S.car];dynoTxt.innerHTML='<div class="kv"><span>Auto</span><b>'+S.car+' · '+car.hp+' HP</b></div><div class="kv"><span>0–100 estimado</span><b>'+(9.5-car.hp/60-S.turbo/50).toFixed(1)+' s</b></div><div class="kv"><span>1/4 milla (402 m)</span><b>'+(15.5-car.hp/55).toFixed(1)+' s</b></div><div class="kv"><span>Motor aguanta a Turbo '+S.turbo+'%</span><b>'+Math.max(4,Math.round(22-S.turbo/6+(S.radiator-1)*6))+' seg</b></div><div class="kv"><span>En Desierto con BLANDA</span><b>−0,3 s por bache · Con DURA −0,1 s</b></div><div class="kv"><span>Se levanta al acelerar</span><b>'+Math.round(car.hp/38)+'°</b></div>';}
+function buyTires(t){var cost=t==="CALLE"?300:t==="SLICK"?800:600;if(S.plata<cost){toast("Te falta Plata 🥈");return}S.plata-=cost;S.tireType=t;S.tires=100;save();renderTaller();syncTop();toast("🛞 Gomas "+t+" nuevas — 100%");}
+function setSusp(s){S.susp=s;save();renderTaller();toast("Suspensión "+s+" instalada");}
+function repair(w){var mult=S.tallerRec?0.5:1;if(w==="motor"){var cm=Math.round(400*mult);if(S.plata<cm)return toast("Te falta Plata");S.plata-=cm;S.motor=100;}else{var cs=Math.round(300*mult);if(S.plata<cs)return toast("Te falta Plata");S.plata-=cs;S.suspWear=100;}save();renderTaller();syncTop();toast("🔧 Reparado al 100%"+(S.tallerRec?" · Taller recuperado: 50% de descuento":""));}
+function renderTienda(){var items=[["Turbo N1",600,"oro","🌀"],["Nitro Azul N2",900,"oro","💨"],["Radiador N2",900,"plata","❄️"],["Alerón Carbono",2500,"oro","🪽"],["Motor Dorado N3",8000,"oro","🥇"],["Luces Neón de Piso",500,"oro","🌈"]];tiendaGrid.innerHTML=items.map(function(i){return '<div class="card center"><div style="font-size:30px">'+i[3]+'</div><b>'+i[0]+'</b><p class="small">'+i[1]+' '+(i[2]==="oro"?"Oro":"Plata")+'</p><button class="btn sky" onclick="buyPart(\''+i[0]+'\','+i[1]+',\''+i[2]+'\')">COMPRAR</button></div>'}).join("");}
+function buyPart(n,c,cur){if(cur==="oro"&&S.oro<c)return toast("Te falta Oro");if(cur==="plata"&&S.plata<c)return toast("Te falta Plata");if(cur==="oro")S.oro-=c;else S.plata-=c;save();syncTop();toast("✔ "+n+" instalado en tu "+S.car);}
+function claimCaja(){if(S.cajaClaimed)return toast("Ya abriste tu Caja Madera de hoy 🎁 Volvé mañana");S.cajaClaimed=true;var g=1000,msg="🎁 ¡CAJA MADERA! +1.000 Oro + Turbo N1";if(S.items.cajaDios&&!S.cajaDiosClaimed){S.cajaDiosClaimed=true;g+=10000;msg="🎁 ¡CAJA DIOS! +10.000 Oro + Turbo N1 — la corona de Don Rafa";}S.oro+=Math.round(g*(1+collBonus()));save();syncTop();toast(msg);}
+var secData=[["ENTREGA RÁPIDA","1/4 milla en menos de 8 s, solo",150],["PRUEBA DE BURNOUT","Burnout más largo sin reventar",100],["CAMBIO PERFECTO","5 cambios seguidos en verde",200],["ESQUIVA BACHES","La Habana, 10 baches",180],["CARRERA CALLEJERA","Rival random de tu nivel",250],["DESAFÍO DE CLIMA","Tokio: empieza seco, termina lloviendo",300],["RETO DEL SPONSOR","La carrera que pide NEON COLA",500]];
+secGrid.innerHTML=secData.map(function(s){return '<div class="card"><b>'+s[0]+'</b><p class="small">'+s[1]+'</p><b style="color:var(--gold)">Paga '+s[2]+' Oro</b><button class="btn orange" style="margin-top:8px" onclick="quickSec('+s[2]+',\''+s[0]+'\')">JUGAR</button></div>'}).join("");
+function quickSec(pay,name){S.tires=Math.max(0,S.tires-2);S.oro+=Math.round(pay*DIFFM[S.diff]*(1+collBonus()));S.exp+=10;save();syncTop();toast("⚡ "+name+": +"+Math.round(pay*DIFFM[S.diff]*(1+collBonus()))+" Oro · Gomas −2%");}
+/* ============ RACE ============ */
+var R=null,raf=null,lastT=0;
+function renderModes(){modeSw.innerHTML=["AUTO","SEMI","MANUAL"].map(function(m){return '<button data-m="'+m+'" class="'+(S.mode===m?"on":"")+'" onclick="S.mode=\''+m+'\';save();renderModes()">'+m+'</button>'}).join("");}
+function openRaceSelect(){renderModes();rivalGrid.innerHTML=RIVALS.map(function(r,i){var prev=i>0?RIVALS[i-1]:null;var seqLocked=prev&&!S.beaten[prev.id];var capLocked=r.n>DIFFCAP[S.diff];var legLocked=r.legendOnly&&S.diff!=="LEYENDA";var locked=seqLocked||capLocked||legLocked;var ser=(S.series&&S.series.rival===r.id)?S.series:null;
+ var lockMsg=legLocked?"🔒 SOLO aparece en dificultad LEYENDA — cambiá a LEYENDA (Nv 20 + ganarle a Mía)":capLocked?("🔒 En "+S.diff+" solo llegás hasta Jefe "+DIFFCAP[S.diff]+" ("+RIVALS[DIFFCAP[S.diff]-1].name.split(" — ")[0]+")"):seqLocked?("🔒 Ganale a "+prev.name+" primero"):"";
+ var racesHtml=r.races.map(function(rc,idx){return "<div class='kv'><span>Carrera "+(idx+1)+"</span><b>"+rc.track+" · "+rc.weather+(rc.bumps?" · "+rc.bumps+" baches":" · Lisa")+(rc.manual?" · SOLO MANUAL":"")+(rc.motor100?" · Motor de Sofía al 100%":"")+(rc.police?" · 🚨 CLANDESTINA CON POLICÍA":"")+"</b></div>"}).join("");
+ var serHtml=ser?("<p style='color:var(--gold)'><b>📊 Serie en curso: "+ser.wins+"–"+ser.losses+" · faltan "+(seriesNeed(r)-ser.wins)+" victoria(s) · próxima: carrera "+(ser.wins+ser.losses+1)+"</b></p>"):"";
+ var beatenHtml=S.beaten[r.id]?'<p style="color:#22c55e"><b>✔ YA LE GANASTE — su auto es tuyo</b> · Si le volvés a ganar, te llevás 5.000 Oro en vez del auto</p>':"";
+ return '<div class="card" style="'+(locked?"opacity:.6":"")+'"><b style="font-size:18px">JEFE '+r.n+' · '+r.name+'</b> <span class="pill">'+r.age+' años</span><p class="small">Auto: '+CARS[r.car].name+' · Serie: '+r.series+' carrera(s) · Gana quien llegue a '+seriesNeed(r)+' victorias · Si perdés la serie, empezás de cero</p><p>'+r.quote+'</p>'+racesHtml+serHtml+beatenHtml+'<p class="small">🏆 '+r.prize+'</p>'+(lockMsg?'<p style="color:#f87171"><b>'+lockMsg+'</b></p>':"")+'<button class="btn orange" '+(locked?"disabled":"")+' onclick="startRace(\''+r.id+'\')">'+(ser?"▶ CONTINUAR SERIE — CARRERA "+(ser.wins+ser.losses+1):"🏁 CORRER VS "+CARS[r.car].name)+'</button></div>'}).join("");show("s-select");}
+function startRace(rid){var rv=RIVALS.filter(function(x){return x.id===rid})[0];if(S.tires<=0){toast("🛞 ¡Gomas reventadas! Cambialas en el Taller");show("s-taller");renderTaller();return}
+ if(S.series&&S.series.rival!==rid&&(S.series.wins+S.series.losses)>0){toast("⚠️ Dejaste la serie vs "+S.series.rival.toUpperCase()+" — si volvés, empezás de cero");}
+ if(!S.series||S.series.rival!==rid)S.series={rival:rid,wins:0,losses:0};
+ var idx=S.series.wins+S.series.losses;var cfg=rv.races[Math.min(idx,rv.races.length-1)];
+ var mode=S.mode;if(cfg.manual){mode="MANUAL";toast("⚔️ Esta carrera es SOLO MANUAL — como un samurai");}
+ R={rv:rv,cfg:cfg,mode:mode,t:0,dist:0,opp:0,speed:0,oppSpeed:0,rpm:0,gear:0,started:false,over:false,nitro:100,temp:18,perfect:0,clutch:false,gas:false,bumpIdx:0,startBonus:0,police:!!cfg.police,policeWarned:false,bumpPos:[]};
+ show("s-race");raceTitle.textContent="VS "+rv.name+" · Carrera "+(idx+1)+"/"+rv.series+" · Serie "+S.series.wins+"–"+S.series.losses+" · "+cfg.track;raceWeather.textContent=cfg.weather+(cfg.police?" · 🚨 POLICÍA":"");
+ var rs=document.getElementById("raceStands");if(rs)rs.textContent=cfg.track.toUpperCase()+" · "+cfg.weather.toUpperCase()+" — TRIBUNA · NEON COLA · TALLER JOE · DRAG MOTORS";
+ carYou.innerHTML='<span class="carLabel" style="color:#7dd3fc">VOS · '+CARS[S.car].name+'</span>'+carSVG(S.car,210);
+ carOpp.innerHTML='<span class="carLabel" style="color:#fca5a5">'+rv.name.split(" — ")[0]+' · '+CARS[rv.car].name+'</span>'+carSVG(rv.car,210);
+ btnClutch.style.display=mode==="MANUAL"?"inline-flex":"none";btnShift.style.display=mode==="AUTO"?"none":"inline-flex";
+ var bw="",pos=[30,45,58,70,82];for(var b=0;b<cfg.bumps;b++){bw+='<div class="bache" style="left:'+pos[b%pos.length]+'%"></div>';R.bumpPos.push(402*pos[b%pos.length]/100);}baches.innerHTML=bw;
+ ["l1","l2","l3"].forEach(function(id){document.getElementById(id).className="light"});
+ shiftMsg.textContent=cfg.motor100?"⚙️ Motor de Sofía al 100% — va a fondo todo el tiempo":cfg.manual?"⚔️ SOLO MANUAL: embrague + cambio en la zona verde":S.diff==="FACIL"?"FÁCIL: el semáforo te avisa 1 seg antes ⏰":"Esperá el verde…";
+ var seq=[["l1","onR",600],["l2","onR",1400],["l3","onG",2200]];
+ if(S.diff==="FACIL")toast("⏰ ¡Sale en 1 segundo!");
+ seq.forEach(function(s){setTimeout(function(){if(!R||R.over)return;document.getElementById(s[0]).className="light "+s[1];if(s[1]==="onG"){R.started=true;R.gear=1;shiftMsg.textContent="¡YA! 🔥 APRETÁ PARA ACELERAR y cambiá en la zona verde";toast("🟢 ¡SALIDA! Si apretás SALIDA PERFECTA ahora, +100 Oro");}},s[2]);});
+ lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+function holdGas(){if(R)R.gas=true;}
+function doLaunch(){if(!R||R.over)return;if(R.started&&R.t<1.2){R.startBonus=14;R.perfect++;S.oro+=100;toast("🚀 ¡SALIDA PERFECTA! +100 Oro");shiftMsg.textContent="¡SALIDA PERFECTA! 🚀";}else{R.speed*=0.6;shiftMsg.textContent="Salida mala 😖 −10% gomas extra";S.tires=Math.max(0,S.tires-10);}save();}
+function doClutch(){if(R)R.clutch=true;setTimeout(function(){if(R)R.clutch=false},450);}
+function doShift(){if(!R||!R.started||R.over)return;var inGreen=R.rpm>=55&&R.rpm<=72;
+ if(R.mode==="MANUAL"&&!R.clutch){shiftMsg.textContent="🦶 ¡Faltó el EMBRAGUE! Cambio lento…";R.speed*=0.85;R.rpm=30;return}
+ if(inGreen){R.perfect++;R.gear=Math.min(5,R.gear+1);R.speed+=16;R.rpm=34;shiftMsg.textContent="✔ ¡CAMBIO PERFECTO! POP 💥 +50 Oro";carYou.classList.add("shake");setTimeout(function(){carYou.classList.remove("shake")},400);}
+ else if(R.rpm>88){R.temp=Math.min(100,R.temp+22);R.speed*=0.55;shiftMsg.textContent="💥 ¡TE PASASTE! El motor se ahoga y se calienta";if(R.temp>=100){endRace(false,"El motor se rompió por temperatura 🌡️ Andás al 50% — reparalo en el Taller");S.motor=Math.max(20,S.motor-30);save();return}}
+ else{R.speed*=0.9;R.rpm=32;shiftMsg.textContent="Cambio lento… esperá la zona verde 🟢";}
+ save();}
+function useNitro(){if(!R||!R.started||R.over)return;if(R.nitro<=0){shiftMsg.textContent="Sin Nitro 💨";return}R.nitro-=28;R.speed+=S.items.nitroAzul?34:26;R.temp=Math.min(100,R.temp+9);shiftMsg.textContent="💨 ¡NITRO"+(S.items.nitroAzul?" AZUL":"")+"! El auto se agacha atrás y sale disparado";if(R.temp>=100){endRace(false,"Nitro + Turbo al límite: motor roto 🌡️");S.motor=Math.max(20,S.motor-30);save();}}
+function loop(now){if(!R||R.over)return;var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ if(R.started){R.t+=dt;
+  var bb=bossBonus(S.car,R.cfg);
+  var grip=S.tireType==="SLICK"?1.2:1.0; if(S.tires<25)grip*=0.7; else if(S.tires<50)grip*=0.85;
+  if(R.cfg.weather.indexOf("Lluvia")>=0)grip*=S.tireType==="LLUVIA"?1.0:0.85;
+  if(R.cfg.weather==="Tormenta")grip*=0.8;
+  if(S.items.slick&&S.tireType==="SLICK")grip*=1.05;
+  if(S.items.pinturaFantasma&&R.cfg.weather.indexOf("Noche")>=0)grip*=1.05;
+  grip*=bb.grip;
+  var target=(R.gas?1:0.45)*(46+CARS[S.car].hp/9+S.turbo/6)*grip*bb.speed+R.startBonus;
+  if(S.items.turboN1)target+=4; if(S.items.aleron)target+=3;
+  R.speed+=(target-R.speed)*dt*1.4; R.dist+=R.speed*dt*3.1;
+  var oppBase=R.rv.opp; if(S.diff==="FACIL")oppBase*=0.8; if(S.diff==="DIFICIL")oppBase*=1.12; if(S.diff==="LEYENDA")oppBase*=1.22;
+  if(R.cfg.motor100)oppBase*=1.08; if(R.cfg.weather.indexOf("Lluvia")>=0||R.cfg.weather==="Tormenta")oppBase*=0.95;
+  R.oppSpeed+=(oppBase-R.oppSpeed)*dt; R.opp+=R.oppSpeed*dt*3.1;
+  R.rpm=28+((R.t*38+R.gear*7)%72); if(R.mode==="AUTO"&&R.rpm>70){R.gear=Math.min(5,R.gear+1);R.rpm=34}
+  var heatMul=bb.heat*(S.items.motorDorado?0.7:1);
+  R.temp=Math.min(100,R.temp+dt*(S.turbo/14+(S.radiator===2?-1.2:0)+2)*heatMul); if(!R.gas)R.temp=Math.max(15,R.temp-dt*7);
+  // Baches de la pista (Desierto 3, La Habana 5, Estadio Final Secreto 5)
+  if(R.bumpIdx<R.bumpPos.length&&R.dist>R.bumpPos[R.bumpIdx]){R.bumpIdx++;var loss=S.susp==="DURA"?0.1:S.susp==="MEDIA"?0.2:0.3;R.speed*=S.susp==="DURA"?0.95:S.susp==="MEDIA"?0.88:0.8;S.tut.bache=true;shiftMsg.textContent="🕳️ ¡BACHE! Perdiste "+loss.toFixed(1)+" s — con DURA perdés menos";carYou.classList.add("shake");setTimeout(function(){carYou.classList.remove("shake")},500);}
+  if(R.police&&!R.policeWarned&&R.t>2){R.policeWarned=true;toast("🚨 ¡POLICÍA! Clandestina en el Estadio Final — si ganás, escapás limpio +500 Oro");}
+  if(R.dist>=402)return endRace(true); if(R.opp>=402)return endRace(false,R.rv.name.split(" — ")[0]+" llegó primero a los 402 m");
+ }
+ // render
+ var px=function(d){return 4+Math.min(78,d/402*78)};
+ carYou.style.left=px(R.dist)+"%";carOpp.style.left=px(R.opp)+"%";
+ var lift=R.started?-(R.speed/22):0; carYou.style.transform="rotate("+lift+"deg)"; carOpp.style.transform="rotate("+(-R.oppSpeed/26)+"deg)";
+ rpmNeedle.style.left=R.rpm+"%";gearTxt.textContent=R.started?R.gear:"N";raceTime.textContent=R.t.toFixed(2);raceDist.textContent=Math.floor(R.dist);
+ rTireTxt.textContent=Math.round(S.tires)+"%";rTireBar.style.width=S.tires+"%";rTempTxt.textContent=Math.round(R.temp)+"°";rTempBar.style.width=R.temp+"%";rTempBar.style.background=R.temp>80?"#ef4444":R.temp>55?"#f97316":"#22c55e";if(R.temp>82)rTempTxt.innerHTML+=' <span class="flash">🔴 ¡SOLTÁ!</span>';
+ rSuspTxt.textContent=S.susp;rSuspBar.style.width=S.suspWear+"%";
+ raf=requestAnimationFrame(loop);}
+function endRace(won,reason){if(!R||R.over)return;R.over=true;cancelAnimationFrame(raf);S.tut.race=true;if(R.mode==="SEMI")S.tut.semi=true;S.tut.taller=true;S.tut.sponsor=true;
+ var wear=TIREW[S.diff]*(R.mode==="MANUAL"?1.25:R.mode==="SEMI"?1.12:1); S.tires=Math.max(0,S.tires-wear); S.motor=Math.max(5,S.motor-(R.temp>80?10:4)); S.suspWear=Math.max(5,S.suspWear-(R.cfg.bumps?3+R.cfg.bumps:3));
+ var bb=bossBonus(S.car,R.cfg),cb=collBonus();
+ var raceBase=200,total=0,plata=0,seriesHtml="";
+ var ser=S.series||{rival:R.rv.id,wins:0,losses:0};
+ if(won){total=Math.round(raceBase*DIFFM[S.diff]*MODEM[R.mode]*bb.oro*(1+cb))+R.perfect*50;plata=200;S.wins++;S.exp+=R.mode==="MANUAL"?120:100;ser.wins++;
+   if(R.police){total+=500;seriesHtml+='<div class="kv"><span>🚨 Huida limpia</span><b>+500 Oro — la policía no te agarró</b></div>';}
+   if(S.exp>=200){S.nivel++;S.exp-=200;toast("⭐ ¡Subiste a Nivel "+S.nivel+"!")}
+ }else{total=150;plata=100;S.losses++;ser.losses++;}
+ var need=seriesNeed(R.rv),seriesDone=false,seriesWon=false;
+ if(ser.wins>=need){seriesDone=true;seriesWon=true;}
+ else if(ser.losses>R.rv.series-need){seriesDone=true;seriesWon=false;}
+ if(seriesDone&&seriesWon){
+   var sOro=Math.round(R.rv.oro*DIFFM[S.diff]*(1+cb)*(S.items.secreto?1.02:1));
+   total+=sOro;
+   var carMsg="";
+   if(S.owned.indexOf(R.rv.bossCar)<0){S.owned.push(R.rv.bossCar);S.bossCars[R.rv.bossCar]={from:R.rv.name.split(" — ")[0].replace("JEFE ",""),date:new Date().toLocaleDateString("es-UY"),paintOriginal:true};carMsg="🚗 ¡GANASTE EL AUTO! "+CARS[R.rv.bossCar].name+" — único, no se vende ni te lo quita la policía";}
+   else{total+=5000;carMsg="🔁 Ya tenías su auto: +5.000 Oro en vez del auto";}
+   S.beaten[R.rv.id]=true;
+   if(R.rv.itemKey){S.items[R.rv.itemKey]=true;if(R.rv.itemKey==="taller")S.tallerRec=true;if(R.rv.itemKey==="cajaDios")S.title="LEYENDA SUPREMA";}
+   seriesHtml+='<div class="kv"><span style="color:var(--gold)">🏆 PREMIO DE SERIE</span><b style="color:var(--gold)">+'+sOro+' Oro · '+R.rv.prize+'</b></div><div class="kv"><span>🚗 Auto de jefe</span><b>'+carMsg+'</b></div><div class="kv"><span>📊 Colección de jefes</span><b>'+bossCount()+'/10 · Bonus Oro +'+Math.round(collBonus()*100)+'% siempre</b></div>';
+   S.series=null;
+ }else if(seriesDone&&!seriesWon){
+   seriesHtml+='<div class="kv"><span>💔 Serie perdida</span><b>Perdiste la serie '+ser.wins+'–'+ser.losses+' contra '+R.rv.name.split(" — ")[0]+' — empezás de cero. Andá al Taller y volvé con todo.</b></div>';
+   S.series=null;
+ }else{
+   seriesHtml+='<div class="kv"><span>📊 Serie</span><b>'+ser.wins+'–'+ser.losses+' · te faltan '+(need-ser.wins)+' victoria(s) · podés pasar por el Taller antes de la próxima carrera</b></div>';
+   S.series=ser;save();
+ }
+ S.oro+=total;S.plata+=plata;save();
+ resTitle.textContent=won?(seriesDone&&seriesWon?"🏆 ¡SERIE GANADA!":"🏆 ¡GANASTE!"):"🏁 PERDISTE";resTitle.style.color=won?"var(--gold)":"#f87171";
+ resSub.textContent=reason||(won?("Le ganaste una carrera a "+R.rv.name+" en "+R.cfg.track+" ("+R.cfg.weather+")"):("Serie vs "+R.rv.name+" — entre carreras podés ir al Taller y reintentar"));
+ resBox.innerHTML='<div class="kv"><span>Fórmula carrera</span><b>Base '+raceBase+' × Dificultad '+S.diff+' ('+DIFFM[S.diff]+') × Modo '+R.mode+' ('+MODEM[R.mode]+')'+(bb.oro>1?" × Bonus auto +5%":"")+' × Colección +'+Math.round(cb*100)+'%</b></div><div class="kv"><span>Cambios perfectos</span><b>'+R.perfect+' × 50 Oro</b></div><div class="kv"><span style="color:var(--gold)">PREMIO TOTAL</span><b style="color:var(--gold)">+'+total+' Oro · +'+plata+' Plata</b></div><div class="kv"><span>Desgaste</span><b>Gomas −'+wear.toFixed(1)+'% · Motor '+Math.round(S.motor)+'% · Suspensión '+Math.round(S.suspWear)+'%</b></div>'+seriesHtml+'<p class="tiny">DRAG LEGENDS — STUDIO FURUKAWA · Foto/Replay disponible</p>';
+ var act=document.getElementById("resActions");
+ if(act){if(!seriesDone){act.innerHTML='<button class="btn orange" style="width:auto" onclick="startRace(\''+R.rv.id+'\')">▶ SIGUIENTE CARRERA ('+(ser.wins+ser.losses+1)+'/'+R.rv.series+')</button><button class="btn teal" style="width:auto" onclick="show(\'s-taller\');renderTaller()">🔧 TALLER</button>';}else{act.innerHTML='<button class="btn gold" style="width:auto" onclick="openRaceSelect()">🏁 ELEGIR PRÓXIMO JEFE</button>';}}
+ show("s-result");syncTop();}
+load();syncTop();setInterval(function(){if(S&&S.name)save()},5000);
+</script>
+</body>
+</html>
